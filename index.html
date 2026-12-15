@@ -412,6 +412,23 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
+  /* Anti-Theft Media Protection (Block drag-save, long-press save & accidental selection) */
+  img, video, model-viewer {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .lb-watermark {
+    position: absolute; inset: 0; pointer-events: none; z-index: 6;
+    display: flex; align-items: flex-end; justify-content: flex-end; padding: 14px 18px;
+  }
+  .lb-watermark span {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: rgba(248, 250, 252, 0.42); background: rgba(10, 12, 16, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.18); padding: 4px 10px; border-radius: 6px;
+  }
+
   /* Responsive */
   @media (max-width: 1120px) {
     .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -478,7 +495,7 @@
       <div class="hero-btns">
         <a class="btn-primary" href="#showreel">Watch 60s Showreel</a>
         <a class="btn-ghost" href="#live-3d">Inspect Live 3D (.GLB)</a>
-        <a class="btn-ghost" href="#resumes">Download 3-Track Resumes</a>
+        <a class="btn-ghost" href="#resumes">View 3-Track Resumes</a>
         <a class="btn-ghost" href="https://github.com/666346" target="_blank" rel="noopener">GitHub: 666346</a>
       </div>
     </div>
@@ -511,15 +528,13 @@
         <h2>2026 Commercial 3D &amp; CAD Showreel (v2 Director's Cut)</h2>
         <p class="sec-sub">Fast-cut overview featuring pixel-locked wireframe-to-beauty wipes, 42-part hypercar exploded animation, 11-layer hardware DFM cutaways, 4k-tri game PBR baking, and ISO 2D shop drawings.</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn-ghost" href="demo_reel_2026.mp4" download="Yu_Chen_3D_CAD_Showreel_2026_1080p.mp4">Download 1080p MP4 (11.3 MB)</a>
-      </div>
+      <span class="badge-mono">STREAM ONLY · VIEW-PROTECTED</span>
     </div>
     <div class="reel-shell">
-      <div class="reel-player-wrap">
-        <video id="demoReelVideo" controls playsinline preload="metadata" poster="demo_reel_2026_poster.jpg">
+      <div class="reel-player-wrap" oncontextmenu="return false;">
+        <video id="demoReelVideo" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" poster="demo_reel_2026_poster.jpg" oncontextmenu="return false;">
           <source src="demo_reel_2026.mp4" type="video/mp4">
-          Your browser does not support HTML5 video. <a href="demo_reel_2026.mp4">Download the 1080p Showreel MP4</a>.
+          Your browser does not support HTML5 video playback.
         </video>
       </div>
       <div class="reel-chapters" id="reelChapters">
@@ -564,7 +579,6 @@
             <button class="ctrl-btn" onclick="activateModel('stageMailbox')">Activate 3D</button>
             <button class="ctrl-btn" onclick="toggleRotate('stageMailbox')">Toggle Auto-Rotate</button>
             <button class="ctrl-btn" onclick="resetView('stageMailbox')">Reset View</button>
-            <a class="ctrl-btn" href="models/vintage_mailbox_game_pbr.glb" download>Download .GLB</a>
           </div>
         </div>
       </div>
@@ -589,7 +603,6 @@
             <button class="ctrl-btn" onclick="activateModel('stageHypercar')">Activate 3D</button>
             <button class="ctrl-btn" onclick="toggleRotate('stageHypercar')">Toggle Auto-Rotate</button>
             <button class="ctrl-btn" onclick="resetView('stageHypercar')">Reset View</button>
-            <a class="ctrl-btn" href="models/hypercar_v12_exploded.glb" download>Download .GLB</a>
           </div>
         </div>
       </div>
@@ -1182,15 +1195,15 @@
     </main>
   </section>
 
-  <!-- SECTION 5: 3-TRACK RESUME DOWNLOAD CENTER -->
+  <!-- SECTION 5: 3-TRACK RESUME CENTER -->
   <section class="sec" id="resumes">
     <div class="sec-head">
       <div>
         <span class="eyebrow cyan">Role-Specific Resumes &amp; Visual Cards (2026 v4)</span>
-        <h2>3-Track Resume Download Center</h2>
+        <h2>3-Track Resume Center (View Online)</h2>
         <p class="sec-sub">Each discipline track ships as a clean single-page ATS-parsed PDF plus a matching 4-work Visual Executive Card for art directors, producers, and engineering leads.</p>
       </div>
-      <a class="btn-ghost" href="Showcase_Sheets/00_Master_Portfolio_Overview.png" target="_blank" rel="noopener">Open 2K Master Overview Sheet &#8599;</a>
+      <button type="button" class="btn-ghost" onclick="openLbByIdx(50)">Inspect 2K Master Overview Sheet</button>
     </div>
     <div class="res-grid">
       <div class="res-card">
@@ -1198,8 +1211,8 @@
         <h3>ArchViz, Hospitality &amp; Broadcast Stages</h3>
         <p>Tailored for architectural studios, hospitality designers, and experiential/TV broadcast stage teams seeking Blender Cycles / 3ds Max realism and CAD-to-render coordination.</p>
         <div class="res-links">
-          <a class="btn-primary" href="resumes/01_Yu_Chen_ArchViz_Retail_SI_ATS.pdf" target="_blank" rel="noopener"><span>Download ATS Resume (PDF)</span><span>&#8595;</span></a>
-          <a class="btn-ghost" href="resumes/02_Yu_Chen_ArchViz_Retail_SI_VisualCard.pdf" target="_blank" rel="noopener"><span>Download Visual Portfolio Card</span><span>&#8595;</span></a>
+          <a class="btn-primary" href="resumes/01_Yu_Chen_ArchViz_Retail_SI_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
+          <a class="btn-ghost" href="resumes/02_Yu_Chen_ArchViz_Retail_SI_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
         </div>
       </div>
 
@@ -1208,8 +1221,8 @@
         <h3>Technical 3D, Game PBR &amp; Python Pipelines</h3>
         <p>Tailored for game art outsourcers, indie/AA studios, and 3D automation teams requiring low-poly high-to-low normal baking, 2K PBR props, watertight STLs, and bpy automation.</p>
         <div class="res-links">
-          <a class="btn-primary" href="resumes/03_Yu_Chen_Technical_3D_CAD_AI_ATS.pdf" target="_blank" rel="noopener"><span>Download ATS Resume (PDF)</span><span>&#8595;</span></a>
-          <a class="btn-ghost" href="resumes/04_Yu_Chen_Technical_3D_CAD_AI_VisualCard.pdf" target="_blank" rel="noopener"><span>Download Visual Portfolio Card</span><span>&#8595;</span></a>
+          <a class="btn-primary" href="resumes/03_Yu_Chen_Technical_3D_CAD_AI_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
+          <a class="btn-ghost" href="resumes/04_Yu_Chen_Technical_3D_CAD_AI_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
         </div>
       </div>
 
@@ -1218,8 +1231,8 @@
         <h3>Mechanical CAD, DFM &amp; 2D Shop Drawings</h3>
         <p>Tailored for hardware startups, CNC/injection-molding engineers, and architectural fabricators needing parametric .STEP assemblies, 90&deg; DFM cutaways, ISO A3 drawings &amp; 1:1 die-cuts.</p>
         <div class="res-links">
-          <a class="btn-primary" href="resumes/05_Yu_Chen_Mechanical_CAD_DFM_Drawings_ATS.pdf" target="_blank" rel="noopener"><span>Download ATS Resume (PDF)</span><span>&#8595;</span></a>
-          <a class="btn-ghost" href="resumes/06_Yu_Chen_Mechanical_CAD_DFM_Drawings_VisualCard.pdf" target="_blank" rel="noopener"><span>Download Visual Portfolio Card</span><span>&#8595;</span></a>
+          <a class="btn-primary" href="resumes/05_Yu_Chen_Mechanical_CAD_DFM_Drawings_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
+          <a class="btn-ghost" href="resumes/06_Yu_Chen_Mechanical_CAD_DFM_Drawings_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
         </div>
       </div>
     </div>
@@ -1292,12 +1305,12 @@
         <button class="lb-btn" onclick="stepLb(-1)">&#8592; Prev</button>
         <button class="lb-btn" onclick="stepLb(1)">Next &#8594;</button>
         <button class="lb-btn" id="lbZoomBtn" onclick="toggleLbZoom()">Zoom 200%</button>
-        <a class="lb-btn" id="lbOrigLink" href="#" target="_blank" rel="noopener">Open HD &#8599;</a>
         <button class="lb-btn" onclick="closeLb()">Close &#10005;</button>
       </div>
     </div>
-    <div class="lb-stage" id="lbStage">
-      <img id="lbImg" alt="" onclick="toggleLbZoom()">
+    <div class="lb-stage" id="lbStage" oncontextmenu="return false;">
+      <img id="lbImg" alt="" draggable="false" onclick="toggleLbZoom()">
+      <div class="lb-watermark"><span>&copy; YU CHEN · VIEW-ONLY PREVIEW</span></div>
     </div>
     <div class="lb-cap">
       <div>
@@ -1404,10 +1417,11 @@ function activateModel(stageId) {
     mv.setAttribute('environment-image', 'neutral');
     mv.setAttribute('touch-action', 'pan-y');
     mv.setAttribute('interaction-prompt', 'none');
+    mv.addEventListener('contextmenu', e => e.preventDefault());
     stage.innerHTML = '';
     stage.appendChild(mv);
   }).catch(() => {
-    if (pill) pill.textContent = 'Viewer CDN blocked — click Download .GLB below';
+    if (pill) pill.textContent = '3D WebGL viewer unavailable on this network — inspect HD views below';
   });
 }
 function toggleRotate(stageId) {
@@ -1482,12 +1496,15 @@ function renderLb() {
   document.getElementById('lbTitle').textContent = item.title;
   document.getElementById('lbDesc').textContent = item.desc;
   document.getElementById('lbMeta').textContent = item.meta;
-  document.getElementById('lbOrigLink').href = item.src;
   const pad = n => String(n).padStart(2, '0');
   document.getElementById('lbCounter').textContent = pad(currentLbPos + 1) + ' / ' + pad(visibleIdxs.length);
 }
 function openLbByIdx(idx) {
-  const pos = visibleIdxs.indexOf(idx);
+  let pos = visibleIdxs.indexOf(idx);
+  if (pos < 0) {
+    visibleIdxs = GALLERY_ITEMS.map(x => x.idx);
+    pos = visibleIdxs.indexOf(idx);
+  }
   currentLbPos = pos >= 0 ? pos : 0;
   renderLb();
   document.getElementById('lb').classList.add('open');
@@ -1510,11 +1527,28 @@ function closeLb() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    showToast('Protected portfolio — media downloads are disabled');
+    return;
+  }
   const open = document.getElementById('lb').classList.contains('open');
   if (!open) return;
   if (e.key === 'Escape') closeLb();
   else if (e.key === 'ArrowLeft') stepLb(-1);
   else if (e.key === 'ArrowRight') stepLb(1);
+});
+
+/* Anti-Theft Guards: block right-click & drag-save on portfolio images, video & 3D viewers */
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('img, video, model-viewer, .reel-player-wrap, .viewer-stage, .lb-stage, .ba-stage, .thumb')) {
+    e.preventDefault();
+  }
+});
+document.addEventListener('dragstart', e => {
+  if (e.target.closest('img, video, model-viewer')) {
+    e.preventDefault();
+  }
 });
 </script>
 </body>
