@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta property="og:title" content="Yu Chen — 3D Visualization, Game PBR &amp; Parametric CAD Studio (50 Works + Live 3D)">
-<meta property="og:description" content="55+ Commercial 3D/CAD Projects: Photoreal ArchViz &amp; 15m LED Stages, 160+ Parametric STEP Hardware Assemblies, Game-Ready Baked 2K PBR Props, 700+ Watertight STL Sculpts &amp; ISO A3 Shop Drawings.">
+<title>Yu Chen | 3D Visualization, Game PBR, Unity Rigging &amp; Parametric CAD Portfolio</title>
+<meta name="description" content="Independent 3D &amp; CAD studio portfolio by Yu Chen: 64+ commercial projects, 250+ parametric STEP assemblies, 1,100+ watertight STLs, Unity rigged characters, Marmoset 4 PBR props, wearable exoskeleton &amp; watch CAD, and ISO A3 blueprints.">
+<link rel="canonical" href="https://666346.github.io/3d-portfolio/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10' stroke='%23d4a373' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%23d4a373'%3EYC%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Yu Chen | Commercial 3D, Game PBR &amp; Parametric CAD Studio (56 Works + 4 Live 3D)">
+<meta property="og:description" content="64+ Commercial 3D/CAD Projects: Photoreal ArchViz &amp; 15m LED Stages, 250+ STEP Hardware &amp; Watch Assemblies, Unity Rigged Characters, 1,100+ Watertight STLs &amp; ISO A3 Shop Drawings.">
 <meta property="og:image" content="https://666346.github.io/3d-portfolio/demo_reel_2026_poster.jpg">
+<meta property="og:url" content="https://666346.github.io/3d-portfolio/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<title>Yu Chen — 3D Visualization, Game PBR &amp; Parametric CAD Portfolio</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yu Chen", "jobTitle": "Commercial 3D Visualization, Game PBR & Parametric CAD Specialist", "url": "https://666346.github.io/3d-portfolio/", "email": "mailto:ying103890@gmail.com", "sameAs": ["https://github.com/666346", "https://www.cadcrowd.com/profile/293564-yuc2"], "knowsAbout": ["3D Architectural Visualization", "Parametric CAD & STEP Engineering", "Game-Ready 2K PBR & Unity Humanoid Rigging", "3D Printable Watertight STL Sculpting", "ISO A3 Shop Drawings & Packaging Die-Cuts"]}</script>
 <style>
   :root {
     --bg: #0a0c10;
@@ -24,6 +29,7 @@
     --bronze-soft: rgba(212, 163, 115, 0.14);
     --cyan: #38bdf8;
     --cyan-soft: rgba(56, 189, 248, 0.13);
+    --green: #4ade80;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
   }
@@ -35,7 +41,7 @@
     font-family: var(--sans);
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 90% 420px at 50% -80px, rgba(212, 163, 115, 0.08), transparent 72%),
+      radial-gradient(ellipse 90% 420px at 50% -80px, rgba(212, 163, 115, 0.085), transparent 72%),
       radial-gradient(ellipse 65% 360px at 85% 22%, rgba(56, 189, 248, 0.055), transparent 70%),
       linear-gradient(to right, rgba(148, 163, 184, 0.032) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(148, 163, 184, 0.032) 1px, transparent 1px);
@@ -49,7 +55,7 @@
   .topbar {
     position: sticky; top: 0; z-index: 60;
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    background: rgba(10, 12, 16, 0.84);
+    background: rgba(10, 12, 16, 0.86);
     border-bottom: 1px solid rgba(34, 43, 59, 0.85);
   }
   .topbar-inner {
@@ -94,12 +100,12 @@
   }
   .btn-ghost:hover { border-color: var(--cyan); color: #fff; background: #192231; }
 
-  .wrap { max-width: 1380px; margin: 0 auto; padding: 40px 24px 88px; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 38px 24px 88px; }
 
   /* Hero */
   .hero {
     display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);
-    gap: 28px; align-items: end; padding-bottom: 30px; border-bottom: 1px solid var(--border);
+    gap: 28px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--border);
   }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
@@ -109,10 +115,10 @@
   .eyebrow::before { content: ""; width: 22px; height: 1.5px; background: var(--bronze); display: inline-block; }
   .eyebrow.cyan { color: var(--cyan); }
   .eyebrow.cyan::before { background: var(--cyan); }
-  h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 850; letter-spacing: -0.028em; line-height: 1.1; color: #f8fafc; }
+  h1 { font-size: clamp(30px, 3.9vw, 47px); font-weight: 850; letter-spacing: -0.028em; line-height: 1.1; color: #f8fafc; }
   h1 .hl { color: var(--bronze); }
-  .lead { color: var(--muted); max-width: 760px; margin-top: 14px; font-size: 15.5px; line-height: 1.62; }
-  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .lead { color: var(--muted); max-width: 760px; margin-top: 14px; font-size: 15.2px; line-height: 1.62; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .hero-status {
     background: linear-gradient(180deg, #131924 0%, #0f141d 100%);
     border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
@@ -123,7 +129,7 @@
     background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.28);
     padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
   }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
   .status-list { list-style: none; display: grid; gap: 7px; font-size: 13px; color: var(--text-soft); }
   .status-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed rgba(50,65,89,0.5); padding-bottom: 6px; }
   .status-list li:last-child { border-bottom: none; padding-bottom: 0; }
@@ -131,19 +137,45 @@
   .status-list strong { color: #f8fafc; font-weight: 600; text-align: right; }
 
   /* Metrics Ribbon */
-  .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 24px 0 42px; }
+  .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 22px 0 16px; }
   .metric {
     background: linear-gradient(180deg, #131822 0%, #0f131b 100%);
-    border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
     position: relative; overflow: hidden;
   }
   .metric::before {
     content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--bronze), var(--cyan)); opacity: 0.55;
+    background: linear-gradient(90deg, var(--bronze), var(--cyan)); opacity: 0.58;
   }
   .metric .num { font-family: var(--mono); font-size: 22px; font-weight: 800; color: #f8fafc; letter-spacing: -0.02em; }
   .metric .num span { color: var(--cyan); }
   .metric .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+  /* Verified Global Track Record Strip + Above-the-Fold Discipline Jump */
+  .trust-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(19, 24, 34, 0.78); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 14px;
+  }
+  .trust-items { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 12.5px; color: var(--text-soft); }
+  .trust-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+  .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); flex-shrink: 0; }
+  .trust-dot.cyan { background: var(--cyan); }
+
+  .jump-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 40px;
+  }
+  .jump-lbl {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); font-weight: 700; margin-right: 4px;
+  }
+  .jump-pill {
+    background: #121824; color: #e2e8f0; border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .jump-pill span { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+  .jump-pill:hover { border-color: var(--bronze); background: var(--bronze-soft); color: #fff; transform: translateY(-1px); }
 
   /* Section Titles */
   .sec { margin-bottom: 58px; scroll-margin-top: 78px; }
@@ -152,7 +184,7 @@
     gap: 14px; margin-bottom: 18px;
   }
   .sec-head h2 { font-size: clamp(22px, 2.5vw, 29px); font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
-  .sec-sub { color: var(--muted); font-size: 14px; max-width: 680px; margin-top: 5px; }
+  .sec-sub { color: var(--muted); font-size: 14px; max-width: 700px; margin-top: 5px; }
 
   /* Showreel */
   .reel-shell {
@@ -173,7 +205,7 @@
   .ch-btn span { color: var(--cyan); margin-right: 6px; font-family: var(--mono); font-size: 12px; }
   .ch-btn:hover, .ch-btn.active { border-color: var(--cyan); background: rgba(56,189,248,0.14); color: #fff; }
 
-  /* Live 3D Inspector */
+  /* Live 3D Inspector (2x2 Grid for 4 On-Demand Models) */
   .viewer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .viewer-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
@@ -201,7 +233,7 @@
   }
   .mv-launch-pill {
     display: inline-flex; align-items: center; gap: 9px;
-    background: rgba(10, 14, 22, 0.9); color: #f8fafc;
+    background: rgba(10, 14, 22, 0.92); color: #f8fafc;
     border: 1.5px solid var(--cyan); border-radius: 999px;
     padding: 10px 20px; font-size: 13.5px; font-weight: 700;
     box-shadow: 0 8px 28px rgba(0,0,0,0.45);
@@ -210,18 +242,18 @@
   .mv-poster-btn:hover .mv-launch-pill { background: var(--cyan); color: #08121c; transform: translateY(-2px); }
   .mv-launch-sub {
     font-family: var(--mono); font-size: 11.5px; color: #e2e8f0;
-    background: rgba(10,12,16,0.78); padding: 4px 10px; border-radius: 6px;
+    background: rgba(10,12,16,0.8); padding: 4px 10px; border-radius: 6px;
   }
   .viewer-info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .viewer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .viewer-head h3 { font-size: 17px; font-weight: 750; color: #f8fafc; }
+  .viewer-head h3 { font-size: 16.5px; font-weight: 750; color: #f8fafc; }
   .badge-mono {
     font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--cyan);
     background: var(--cyan-soft); border: 1px solid rgba(56,189,248,0.28);
     padding: 3px 8px; border-radius: 6px; white-space: nowrap;
   }
   .badge-mono.bronze { color: var(--bronze); background: var(--bronze-soft); border-color: rgba(212,163,115,0.32); }
-  .viewer-info p { font-size: 13.5px; color: var(--muted); flex: 1; }
+  .viewer-info p { font-size: 13.3px; color: var(--muted); flex: 1; }
   .viewer-ctrls { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid #1e2636; }
   .ctrl-btn {
     background: #171e2b; color: var(--text-soft); border: 1px solid #2a354b;
@@ -350,7 +382,7 @@
     color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
 
-  /* Upgraded Engineering Lightbox with Prev/Next & 2x Zoom */
+  /* Engineering Lightbox */
   .lb {
     position: fixed; inset: 0; background: rgba(5, 7, 11, 0.95);
     display: none; align-items: center; justify-content: center; padding: 18px; z-index: 120;
@@ -412,21 +444,15 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  /* Anti-Theft Media Protection (Block drag-save, long-press save & accidental selection) */
+  /* Anti-Theft Protection */
   img, video, model-viewer {
     -webkit-user-drag: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
-  .lb-watermark {
-    position: absolute; inset: 0; pointer-events: none; z-index: 6;
-    display: flex; align-items: flex-end; justify-content: flex-end; padding: 14px 18px;
-  }
-  .lb-watermark span {
-    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-    color: rgba(248, 250, 252, 0.42); background: rgba(10, 12, 16, 0.45);
-    border: 1px solid rgba(148, 163, 184, 0.18); padding: 4px 10px; border-radius: 6px;
+  @media print {
+    body { display: none !important; }
   }
 
   /* Responsive */
@@ -473,15 +499,15 @@
     </a>
     <div class="nav-links">
       <a href="#showreel">Showreel</a>
-      <a href="#live-3d">Live 3D</a>
+      <a href="#live-3d">Live 3D (4)</a>
       <a href="#before-after">Before / After</a>
-      <a href="#portfolio">Portfolio (50)</a>
+      <a href="#portfolio">Portfolio (56)</a>
       <a href="#resumes">Resumes</a>
       <a href="#services">Services</a>
     </div>
     <div class="nav-actions">
       <button class="btn-copy" onclick="copyEmail()">Copy <span class="hide-sm">Email</span></button>
-      <a class="btn-primary" href="mailto:ying103890@gmail.com">Hire / Contact</a>
+      <a class="btn-primary" href="mailto:ying103890@gmail.com?subject=3D%20%2F%20CAD%20Project%20Inquiry">Hire / Contact</a>
     </div>
   </div>
 </nav>
@@ -489,12 +515,12 @@
 <div class="wrap" id="top">
   <header class="hero">
     <div>
-      <span class="eyebrow">Commercial 3D Visualization · Game PBR · Mechanical CAD</span>
-      <h1>Production 3D &amp; Engineering CAD — <span class="hl">Verified Down to the Wireframe.</span></h1>
-      <p class="lead">100% original commercial assets built for architecture studios, broadcast stages, game pipelines, and hardware startups. Every deliverable ships with clean topology, DFM cutaways, high-to-low baked 2K PBR maps, watertight STLs, or ISO A3 / 1:1 mm shop drawings — zero AI-generated geometry.</p>
+      <span class="eyebrow">Commercial 3D Visualization · Game PBR &amp; Rigging · Mechanical CAD</span>
+      <h1>Production 3D &amp; Engineering CAD, <span class="hl">Verified Down to the Wireframe.</span></h1>
+      <p class="lead">100% manual commercial assets built for architecture studios, game pipelines, tabletop publishers, and hardware teams. Every project ships with clean quad topology, DFM cutaways, baked 2K PBR maps, Unity humanoid rigs, watertight STLs, or ISO A3 / 1:1 mm shop drawings (zero AI-generated geometry).</p>
       <div class="hero-btns">
         <a class="btn-primary" href="#showreel">Watch 60s Showreel</a>
-        <a class="btn-ghost" href="#live-3d">Inspect Live 3D (.GLB)</a>
+        <a class="btn-ghost" href="#live-3d">Inspect 4 Live 3D Models</a>
         <a class="btn-ghost" href="#resumes">View 3-Track Resumes</a>
         <a class="btn-ghost" href="https://github.com/666346" target="_blank" rel="noopener">GitHub: 666346</a>
       </div>
@@ -505,27 +531,48 @@
         <li><span>Location / TZ</span><strong>Guangzhou · UTC+8</strong></li>
         <li><span>Collaboration</span><strong>Async Written EN &amp; Markups</strong></li>
         <li><span>First Preview</span><strong>24 – 48 Hours</strong></li>
-        <li><span>Core Stack</span><strong>Blender 5.3 · 3ds Max · FreeCAD</strong></li>
+        <li><span>Core Stack</span><strong>Blender 5.3 · 3ds Max · FreeCAD · Unity</strong></li>
         <li><span>Settlement</span><strong>B2B Invoice · Payoneer · PayPal · Deel</strong></li>
       </ul>
     </aside>
   </header>
 
   <section class="metrics" aria-label="Verified commercial output">
-    <div class="metric"><div class="num">55<span>+</span></div><div class="lbl">Commercial Projects Delivered</div></div>
-    <div class="metric"><div class="num">160<span>+</span></div><div class="lbl">Parametric .STEP Assemblies</div></div>
-    <div class="metric"><div class="num">700<span>+</span></div><div class="lbl">Watertight .STL Print Models</div></div>
-    <div class="metric"><div class="num">180<span>+</span></div><div class="lbl">Production .BLEND Scenes</div></div>
-    <div class="metric"><div class="num">35<span>+</span></div><div class="lbl">ISO .DXF / .DWG Blueprints</div></div>
-    <div class="metric"><div class="num">24–48<span>h</span></div><div class="lbl">First-Pass Client Previews</div></div>
+    <div class="metric"><div class="num">64<span>+</span></div><div class="lbl">Commercial Projects Delivered</div></div>
+    <div class="metric"><div class="num">250<span>+</span></div><div class="lbl">Parametric .STEP Assemblies</div></div>
+    <div class="metric"><div class="num">1,100<span>+</span></div><div class="lbl">Watertight .STL / .3MF Models</div></div>
+    <div class="metric"><div class="num">280<span>+</span></div><div class="lbl">Production .BLEND Scenes</div></div>
+    <div class="metric"><div class="num">45<span>+</span></div><div class="lbl">ISO .DXF / .DWG Blueprints</div></div>
+    <div class="metric"><div class="num">145<span>+</span></div><div class="lbl">Real-Time .GLB Assets</div></div>
   </section>
+
+  <!-- VERIFIED GLOBAL TRACK RECORD STRIP -->
+  <div class="trust-strip" aria-label="Verified credentials">
+    <div class="trust-items">
+      <span class="trust-item"><span class="trust-dot"></span>Cad Crowd Top 5.7% Ranked Designer</span>
+      <span class="trust-item"><span class="trust-dot cyan"></span>Winner Nomination (8-Piece FDM Tabletop Series)</span>
+      <span class="trust-item"><span class="trust-dot"></span>Marmoset Toolbag 4 · Unity · Cycles · OCCT STEP</span>
+      <span class="trust-item"><span class="trust-dot cyan"></span>Strict NDA &amp; Watertight Manifold QA</span>
+    </div>
+  </div>
+
+  <!-- ABOVE-THE-FOLD DISCIPLINE QUICK-JUMP (DEEP-LINK ENABLED) -->
+  <div class="jump-bar" aria-label="Jump to portfolio discipline">
+    <span class="jump-lbl">Jump by discipline:</span>
+    <button type="button" class="jump-pill" onclick="jumpToCat('04')">Hardware, Robotics &amp; Watch CAD <span>(19)</span></button>
+    <button type="button" class="jump-pill" onclick="jumpToCat('05')">Game PBR, Marmoset &amp; Unity Rig <span>(7)</span></button>
+    <button type="button" class="jump-pill" onclick="jumpToCat('01')">ArchViz &amp; Hospitality <span>(11)</span></button>
+    <button type="button" class="jump-pill" onclick="jumpToCat('03')">3D Print STL &amp; Miniatures <span>(10)</span></button>
+    <button type="button" class="jump-pill" onclick="jumpToCat('06')">Luxury CGI, Packaging &amp; 2D CAD <span>(4)</span></button>
+    <button type="button" class="jump-pill" onclick="jumpToCat('02')">LED Stages &amp; Civil 3D <span>(5)</span></button>
+  </div>
 
   <!-- SECTION 1: SHOWREEL V2 -->
   <section class="sec" id="showreel">
     <div class="sec-head">
       <div>
         <span class="eyebrow cyan">Featured 1080p 30fps Showreel · 1:00</span>
-        <h2>2026 Commercial 3D &amp; CAD Showreel (v2 Director's Cut)</h2>
+        <h2>2026 Commercial 3D &amp; CAD Showreel (Director's Cut)</h2>
         <p class="sec-sub">Fast-cut overview featuring pixel-locked wireframe-to-beauty wipes, 42-part hypercar exploded animation, 11-layer hardware DFM cutaways, 4k-tri game PBR baking, and ISO 2D shop drawings.</p>
       </div>
       <span class="badge-mono">STREAM ONLY · VIEW-PROTECTED</span>
@@ -549,32 +596,81 @@
     </div>
   </section>
 
-  <!-- SECTION 2: LIVE 3D INSPECTOR -->
+  <!-- SECTION 2: 4 LIVE 3D INSPECTORS (2x2 GRID) -->
   <section class="sec" id="live-3d">
     <div class="sec-head">
       <div>
         <span class="eyebrow">Real-Time WebGL Inspection · Zero AI-Slop Proof</span>
-        <h2>Inspect Production 3D Models Live (360° Orbit)</h2>
-        <p class="sec-sub">Click either poster to load the real exported <code>.GLB</code> asset on demand (zero initial page-load delay). Drag to orbit 360° and scroll to zoom into baked relief, silhouettes, and sub-assembly clearances.</p>
+        <h2>Inspect 4 Production 3D Models Live (360&deg; Orbit)</h2>
+        <p class="sec-sub">Click any poster below to load the interactive WebGL <code>.GLB</code> viewer on demand (zero initial page-load penalty). Drag to inspect silhouette flow, baked lettering, character topology, and mechanical clearances.</p>
       </div>
+      <span class="badge-mono bronze">INTERACTIVE VIEW-ONLY · NO DOWNLOADS</span>
     </div>
     <div class="viewer-grid">
       <div class="viewer-card">
-        <div class="viewer-stage" id="stageMailbox" data-glb="models/vintage_mailbox_game_pbr.glb" data-alt="Game-Ready Vintage Wall-Mounted Mailbox 3D Model" data-exposure="1.05">
-          <button type="button" class="mv-poster-btn" onclick="activateModel('stageMailbox')" aria-label="Load Vintage Mailbox 3D Model">
-            <img src="thumbs_webp/hd/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp" alt="Vintage Mailbox 2K PBR Preview">
+        <div class="viewer-stage" id="stageCat" data-glb="models/cream_cat_unity_rigged.glb" data-alt="Unity Humanoid Rigged Cream Cat Game Character 3D Model" data-exposure="1.05">
+          <button type="button" class="mv-poster-btn" onclick="activateModel('stageCat')" aria-label="Load Unity Rigged Character 3D Model">
+            <img src="thumbs_webp/hd/47_cat_poster.webp" alt="Unity Humanoid Rigged Cat Preview">
             <div class="mv-launch-overlay">
-              <span class="mv-launch-pill">&#9654; Load Interactive 3D (.GLB · 4.58 MB)</span>
-              <span class="mv-launch-sub">~4,000 Tris · High-to-Low Normal Bake · 2K PBR</span>
+              <span class="mv-launch-pill">&#9654; Load Interactive 3D (4.65 MB)</span>
+              <span class="mv-launch-sub">Unity Humanoid Rig · Clean All-Quad Mesh · 2K Fur PBR</span>
             </div>
           </button>
         </div>
         <div class="viewer-info">
           <div class="viewer-head">
-            <h3>Vintage Wall-Mounted Mailbox — Game-Ready PBR</h3>
+            <h3>Cream Cat Character | Unity Humanoid Rig</h3>
+            <span class="badge-mono">UNITY RIG · ALL-QUAD</span>
+          </div>
+          <p>Production stylized game character featuring clean deformation-ready quad loops, painted Unity Humanoid skeleton weights, and baked 2K PBR fur maps.</p>
+          <div class="viewer-ctrls">
+            <button class="ctrl-btn" onclick="activateModel('stageCat')">Activate 3D</button>
+            <button class="ctrl-btn" onclick="toggleRotate('stageCat')">Toggle Auto-Rotate</button>
+            <button class="ctrl-btn" onclick="resetView('stageCat')">Reset View</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-card">
+        <div class="viewer-stage" id="stageCable" data-glb="models/cable_organizer_cad.glb" data-alt="Spring-Retractable Cable Organizer Parametric CAD 3D Model" data-exposure="1.05">
+          <button type="button" class="mv-poster-btn" onclick="activateModel('stageCable')" aria-label="Load Cable Organizer Parametric CAD 3D Model">
+            <img src="thumbs_webp/hd/51_cable_poster.webp" alt="Retractable Cable Organizer CAD Preview">
+            <div class="mv-launch-overlay">
+              <span class="mv-launch-pill">&#9654; Load Interactive 3D (0.49 MB)</span>
+              <span class="mv-launch-sub">Instant Load · Parametric STEP Enclosure &amp; Slide Gate</span>
+            </div>
+          </button>
+        </div>
+        <div class="viewer-info">
+          <div class="viewer-head">
+            <h3>Retractable Cable Organizer | Parametric CAD</h3>
+            <span class="badge-mono bronze">0.49 MB · STEP CAD</span>
+          </div>
+          <p>Consumer hardware enclosure built natively in parametric CAD for a flat-coil spring retraction mechanism, complete with ribbed thumb gate and snap-fit seams.</p>
+          <div class="viewer-ctrls">
+            <button class="ctrl-btn" onclick="activateModel('stageCable')">Activate 3D</button>
+            <button class="ctrl-btn" onclick="toggleRotate('stageCable')">Toggle Auto-Rotate</button>
+            <button class="ctrl-btn" onclick="resetView('stageCable')">Reset View</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-card">
+        <div class="viewer-stage" id="stageMailbox" data-glb="models/vintage_mailbox_game_pbr.glb" data-alt="Game-Ready Vintage Wall-Mounted Mailbox 3D Model" data-exposure="1.05">
+          <button type="button" class="mv-poster-btn" onclick="activateModel('stageMailbox')" aria-label="Load Vintage Mailbox 3D Model">
+            <img src="thumbs_webp/hd/38_mailbox_pbr.webp" alt="Vintage Mailbox 2K PBR Preview">
+            <div class="mv-launch-overlay">
+              <span class="mv-launch-pill">&#9654; Load Interactive 3D (4.58 MB)</span>
+              <span class="mv-launch-sub">~4,000 Tris · High-to-Low Bake · Marmoset 4 &amp; UE5 PBR</span>
+            </div>
+          </button>
+        </div>
+        <div class="viewer-info">
+          <div class="viewer-head">
+            <h3>Vintage Wall-Mounted Mailbox | Game PBR</h3>
             <span class="badge-mono">~4K TRIS · 2K PBR</span>
           </div>
-          <p>Single manifold low-poly prop with high-to-low baked embossed lettering, beveled hinges, layered chipped paint &amp; oxidation calibrated for Unreal Engine 5 / Unity.</p>
+          <p>Single manifold low-poly prop with high-to-low baked embossed lettering, beveled hinges, layered paint chips &amp; oxidation verified in Marmoset Toolbag 4.</p>
           <div class="viewer-ctrls">
             <button class="ctrl-btn" onclick="activateModel('stageMailbox')">Activate 3D</button>
             <button class="ctrl-btn" onclick="toggleRotate('stageMailbox')">Toggle Auto-Rotate</button>
@@ -586,16 +682,16 @@
       <div class="viewer-card">
         <div class="viewer-stage" id="stageHypercar" data-glb="models/hypercar_v12_exploded.glb" data-alt="Concept Hypercar V12 42-Part Exploded Assembly 3D Model" data-exposure="1.08">
           <button type="button" class="mv-poster-btn" onclick="activateModel('stageHypercar')" aria-label="Load Concept Hypercar Exploded 3D Model">
-            <img src="thumbs_webp/hd/04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.webp" alt="Concept Hypercar Exploded Preview">
+            <img src="thumbs_webp/hd/25_hypercar_exploded.webp" alt="Concept Hypercar Exploded Preview">
             <div class="mv-launch-overlay">
-              <span class="mv-launch-pill">&#9654; Load Interactive 3D (.GLB · 2.61 MB)</span>
+              <span class="mv-launch-pill">&#9654; Load Interactive 3D (2.61 MB)</span>
               <span class="mv-launch-sub">37 Separated Sub-Assemblies · Hard-Surface Quad Flow</span>
             </div>
           </button>
         </div>
         <div class="viewer-info">
           <div class="viewer-head">
-            <h3>Concept Hypercar V12 — Exploded Assembly</h3>
+            <h3>Concept Hypercar V12 | Exploded Assembly</h3>
             <span class="badge-mono bronze">37 PARTS · HARD-SURFACE</span>
           </div>
           <p>Multi-part automotive concept featuring carbon monocoque, floating aero fenders, canopy glass, wheel assemblies &amp; rear diffuser exported directly from Blender 5.3.</p>
@@ -615,14 +711,14 @@
       <div>
         <span class="eyebrow cyan">Interactive Engineering Verification</span>
         <h2>Drag to Inspect Topology, Baking &amp; Cutaway Alignment</h2>
-        <p class="sec-sub">Camera-locked before/after comparisons — drag the cyan handle left or right to verify quad edge flow, high-to-low normal baking, and internal structural geometry.</p>
+        <p class="sec-sub">Camera-locked comparisons. Drag the cyan handle left or right to verify quad edge flow, high-to-low normal baking, and internal structural alignment.</p>
       </div>
     </div>
     <div class="ba-grid">
       <div class="ba-card">
         <div class="ba-stage contain-mode" data-ba>
-          <img class="ba-before" src="thumbs_webp/hd/05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.webp" alt="Mailbox 4k-Tri Wireframe and Normal Bake" loading="lazy">
-          <img class="ba-after" src="thumbs_webp/hd/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp" alt="Mailbox 2K Weathered PBR Render" loading="lazy">
+          <img class="ba-before" src="thumbs_webp/hd/39_mailbox_wire.webp" alt="Mailbox 4k-Tri Wireframe and Normal Bake" loading="lazy">
+          <img class="ba-after" src="thumbs_webp/hd/38_mailbox_pbr.webp" alt="Mailbox 2K Weathered PBR Render" loading="lazy">
           <span class="ba-pill left">4K-TRI WIREFRAME</span>
           <span class="ba-pill right">2K BAKED PBR</span>
           <div class="ba-divider"><div class="ba-knob">&lt;&gt;</div></div>
@@ -636,8 +732,8 @@
 
       <div class="ba-card">
         <div class="ba-stage" data-ba>
-          <img class="ba-before" src="thumbs_webp/hd/04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.webp" alt="Concept Hypercar V12 Quad Wireframe" loading="lazy">
-          <img class="ba-after" src="thumbs_webp/hd/04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.webp" alt="Concept Hypercar V12 Cycles Studio Hero" loading="lazy">
+          <img class="ba-before" src="thumbs_webp/hd/24_hypercar_wire.webp" alt="Concept Hypercar V12 Quad Wireframe" loading="lazy">
+          <img class="ba-after" src="thumbs_webp/hd/23_hypercar_hero.webp" alt="Concept Hypercar V12 Cycles Studio Hero" loading="lazy">
           <span class="ba-pill left">QUAD WIREFRAME</span>
           <span class="ba-pill right">CYCLES HERO</span>
           <div class="ba-divider"><div class="ba-knob">&lt;&gt;</div></div>
@@ -651,8 +747,8 @@
 
       <div class="ba-card">
         <div class="ba-stage" data-ba>
-          <img class="ba-before" src="thumbs_webp/hd/02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.webp" alt="Hydroelectric Dam Civil 3D Exterior" loading="lazy">
-          <img class="ba-after" src="thumbs_webp/hd/02_Commercial_Retail_Civil/14_Hydroelectric_Dam_XRay_Gallery.webp" alt="Hydroelectric Dam X-Ray Internal Gallery Cutaway" loading="lazy">
+          <img class="ba-before" src="thumbs_webp/hd/13_dam_ext.webp" alt="Hydroelectric Dam Civil 3D Exterior" loading="lazy">
+          <img class="ba-after" src="thumbs_webp/hd/14_dam_xray.webp" alt="Hydroelectric Dam X-Ray Internal Gallery Cutaway" loading="lazy">
           <span class="ba-pill left">CIVIL 3D EXTERIOR</span>
           <span class="ba-pill right">X-RAY BIM CUTAWAY</span>
           <div class="ba-divider"><div class="ba-knob">&lt;&gt;</div></div>
@@ -666,25 +762,25 @@
     </div>
   </section>
 
-  <!-- SECTION 4: CURATED PORTFOLIO GALLERY -->
+  <!-- SECTION 4: CURATED PORTFOLIO GALLERY (56 WORKS + 6 SHEETS) -->
   <section class="sec" id="portfolio">
     <div class="sec-head">
       <div>
-        <span class="eyebrow">Selected Production Works · 50 Projects + 6 2K Sheets</span>
+        <span class="eyebrow">Selected Production Works · 56 Projects + 6 2K Sheets</span>
         <h2>Full Commercial Portfolio Archive</h2>
-        <p class="sec-sub">Fast WebP preview thumbnails with full-resolution lightbox inspection (supports keyboard <code>&larr;/&rarr;</code> navigation and <strong>200% zoom</strong> for reading ISO A3 &amp; 1:1 mm blueprint tolerances).</p>
+        <p class="sec-sub">Fast WebP thumbnails opening into watermarked HD lightbox views (keyboard <code>&larr;/&rarr;</code> navigation and <strong>200% zoom</strong> for reading ISO A3 &amp; 1:1 mm tolerances). Share any discipline directly via URL hash (e.g. <code>#cat=04</code>).</p>
       </div>
     </div>
 
-    <nav class="filters" aria-label="Portfolio categories">
-      <button class="fbtn active" onclick="filterCat('all', this)">All Works (50)</button>
-      <button class="fbtn" onclick="filterCat('05', this)">Game PBR &amp; Breakdowns (6)</button>
-      <button class="fbtn" onclick="filterCat('04', this)">Hardware, Auto &amp; Mech CAD (15)</button>
-      <button class="fbtn" onclick="filterCat('06', this)">2D Drawings &amp; Packaging (3)</button>
-      <button class="fbtn" onclick="filterCat('01', this)">Interior &amp; Hospitality (11)</button>
-      <button class="fbtn" onclick="filterCat('02', this)">Stage, Facade &amp; Civil 3D (5)</button>
-      <button class="fbtn" onclick="filterCat('03', this)">3D Print STL &amp; Relief (10)</button>
-      <button class="fbtn" onclick="filterCat('sheets', this)">2K Contact Sheets (6)</button>
+    <nav class="filters" id="portfolioFilters" aria-label="Portfolio categories">
+      <button class="fbtn active" data-filter="all" onclick="filterCat('all', this)">All Works (56)</button>
+      <button class="fbtn" data-filter="04" onclick="filterCat('04', this)">Hardware, Robotics &amp; Watch CAD (19)</button>
+      <button class="fbtn" data-filter="05" onclick="filterCat('05', this)">Game PBR, Rigging &amp; Breakdowns (7)</button>
+      <button class="fbtn" data-filter="06" onclick="filterCat('06', this)">Luxury CGI, Packaging &amp; 2D CAD (4)</button>
+      <button class="fbtn" data-filter="01" onclick="filterCat('01', this)">Interior &amp; Hospitality (11)</button>
+      <button class="fbtn" data-filter="02" onclick="filterCat('02', this)">Stage, Facade &amp; Civil 3D (5)</button>
+      <button class="fbtn" data-filter="03" onclick="filterCat('03', this)">3D Print STL &amp; Relief (10)</button>
+      <button class="fbtn" data-filter="sheets" onclick="filterCat('sheets', this)">2K Contact Sheets (6)</button>
     </nav>
 
     <main class="grid" id="portfolioGrid">
@@ -707,24 +803,78 @@
         </div>
       </article>
       <article class="card" data-cat="04" data-idx="2" onclick="openLbByIdx(2)">
-        <div class="thumb" style="background:#302d2a;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/33_Smart_Thermal_Device_11Layer_Exploded_CAD.webp" alt="Smart Thermal Device — 11-Layer Exploded CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="thumb" style="background:#302d2a;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/33_Smart_Thermal_Device_11Layer_Exploded_CAD.webp" alt="Smart Thermal Device: 11-Layer Exploded CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Consumer Hardware · Exploded CAD</span>
-          <h3>Smart Thermal Device — 11-Layer Exploded CAD</h3>
+          <h3>Smart Thermal Device: 11-Layer Exploded CAD</h3>
           <p>15-part consumer electronics DFM assembly detailing SMD PCB, battery cradle, fan rotor, gaskets &amp; brass heating cup</p>
           <div class="tools">FreeCAD / STEP / STL / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="3" onclick="openLbByIdx(3)">
-        <div class="thumb" style="background:#bebebc;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/34_Smart_Thermal_Device_90Deg_Cutaway_DFM.webp" alt="Smart Thermal Device — 90° Section Cutaway" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="05" data-idx="3" onclick="openLbByIdx(3)">
+        <div class="thumb" style="background:#0b0e14;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/47_BD05_Unity_Humanoid_Character_Rig_Breakdown.webp" alt="Case Study: Unity Humanoid Character Rig &amp; Quad Topology" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="meta">
+          <span class="tag">Game Character · Unity Humanoid Rig</span>
+          <h3>Case Study: Unity Humanoid Character Rig &amp; Quad Topology</h3>
+          <p>4-stage game character pipeline: stylized 2K PBR fur hero, clean all-quad topology, Unity Humanoid rig &amp; weight-painted action pose</p>
+          <div class="tools">Blender 5.3 / Unity Rig / FBX / GLB</div>
+        </div>
+      </article>
+      <article class="card" data-cat="04" data-idx="4" onclick="openLbByIdx(4)">
+        <div class="thumb" style="background:#ebe8e2;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/48_Wearable_Exoskeleton_Hardware_Assembly.webp" alt="Wearable Lower-Limb Exoskeleton Hardware Assembly" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="meta">
+          <span class="tag">Wearable Robotics · Hardware Assembly</span>
+          <h3>Wearable Lower-Limb Exoskeleton Hardware Assembly</h3>
+          <p>Multi-part ergonomic robotics harness with hip actuator housings, adjustable webbing buckles, padded thigh/ankle cuffs &amp; watertight STL parts</p>
+          <div class="tools">Blender 5.3 Cycles / CAD / 16 STLs</div>
+        </div>
+      </article>
+      <article class="card" data-cat="04" data-idx="5" onclick="openLbByIdx(5)">
+        <div class="thumb" style="background:#14171d;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/50_AETHER45_Mechanical_Watch_STEP_CAD.webp" alt="AETHER-45 Mechanical Watch: STEP CAD &amp; Sapphire Macro" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="meta">
+          <span class="tag">Precision Horology · Parametric STEP CAD</span>
+          <h3>AETHER-45 Mechanical Watch: STEP CAD &amp; Sapphire Macro</h3>
+          <p>Original parametric timepiece modeled natively in CAD with hex bezel bolts, integrated bracelet lugs, knurled crown &amp; blued steel hands</p>
+          <div class="tools">FreeCAD / STEP / Blender Cycles 4K</div>
+        </div>
+      </article>
+      <article class="card" data-cat="06" data-idx="6" onclick="openLbByIdx(6)">
+        <div class="thumb" style="background:#d6d3ce;"><img class="cover" src="thumbs_webp/06_2D_CAD_Drawings_and_Packaging/49_Optical_Resin_Botanical_GoldLeaf_Art.webp" alt="Optical Resin Botanical Gold-Leaf &amp; Pearl Art Object" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="meta">
+          <span class="tag">Luxury Product CGI · Optical Caustics</span>
+          <h3>Optical Resin Botanical Gold-Leaf &amp; Pearl Art Object</h3>
+          <p>High-refraction transparent block encapsulating delicate gilded fern geometry, suspended micro-crystals &amp; pearl beads with STEP/DXF specs</p>
+          <div class="tools">Blender 5.3 Cycles / STEP / STL / DXF</div>
+        </div>
+      </article>
+      <article class="card" data-cat="04" data-idx="7" onclick="openLbByIdx(7)">
+        <div class="thumb" style="background:#e4e6e9;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/51_Spring_Retractable_Cable_Organizer_CAD.webp" alt="Spring-Retractable Cable Organizer: Exploded CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="meta">
+          <span class="tag">Consumer Mechanism · Exploded STEP</span>
+          <h3>Spring-Retractable Cable Organizer: Exploded CAD</h3>
+          <p>Precision 7-part retractable reel assembly proving flat-coil torsion spring pocket, split spools, ribbed slide gate &amp; snap-fit housing tolerances</p>
+          <div class="tools">FreeCAD / STEP / Live 0.5MB GLB</div>
+        </div>
+      </article>
+      <article class="card" data-cat="04" data-idx="8" onclick="openLbByIdx(8)">
+        <div class="thumb" style="background:#868c96;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/52_CNC_Dual_Pivot_StopPin_Macro.webp" alt="CNC Dual-Pivot Hardware: Counterbore &amp; Stop-Pin Macro" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+        <div class="meta">
+          <span class="tag">CNC Precision · Macro Tolerance Proof</span>
+          <h3>CNC Dual-Pivot Hardware: Counterbore &amp; Stop-Pin Macro</h3>
+          <p>Close-up verification of anodized stepped bevels, chamfered lightening pockets, counterbored pivot seats &amp; blade stop-pin contact geometry</p>
+          <div class="tools">FreeCAD / STEP / CNC Tolerance QA</div>
+        </div>
+      </article>
+      <article class="card" data-cat="04" data-idx="9" onclick="openLbByIdx(9)">
+        <div class="thumb" style="background:#bebebc;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/34_Smart_Thermal_Device_90Deg_Cutaway_DFM.webp" alt="Smart Thermal Device: 90° Section Cutaway" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">DFM Cutaway · Mechanical CAD</span>
-          <h3>Smart Thermal Device — 90° Section Cutaway</h3>
+          <h3>Smart Thermal Device: 90° Section Cutaway</h3>
           <p>Engineering quarter-section proving uniform wall thickness, snap-wall ribs, thermal air path &amp; bayonet tolerance</p>
           <div class="tools">FreeCAD / STEP / Blender Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="05" data-idx="4" onclick="openLbByIdx(4)">
+      <article class="card" data-cat="05" data-idx="10" onclick="openLbByIdx(10)">
         <div class="thumb" style="background:#0c0f16;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/40_BD01_Game_Ready_PBR_Mailbox_Breakdown.webp" alt="Case Study: Game-Ready PBR Mailbox Breakdown" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Game PBR · Anti-AI Breakdown</span>
@@ -733,7 +883,7 @@
           <div class="tools">Blender / High-to-Low Bake / 2K PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="06" data-idx="5" onclick="openLbByIdx(5)">
+      <article class="card" data-cat="06" data-idx="11" onclick="openLbByIdx(11)">
         <div class="thumb" style="background:#ffffff;"><img class="contain" src="thumbs_webp/06_2D_CAD_Drawings_and_Packaging/44_ISO_A3_Frameless_Glass_Railing_Shop_Drawing.webp" alt="ISO A3 Frameless Glass Railing Shop Drawing" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2D Shop Drawing · Architectural CAD</span>
@@ -742,7 +892,7 @@
           <div class="tools">AutoCAD DXF / ISO A3 Vector PDF</div>
         </div>
       </article>
-      <article class="card" data-cat="05" data-idx="6" onclick="openLbByIdx(6)">
+      <article class="card" data-cat="05" data-idx="12" onclick="openLbByIdx(12)">
         <div class="thumb" style="background:#0c0f16;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/41_BD02_Consumer_Hardware_DFM_Breakdown.webp" alt="Case Study: Consumer Hardware DFM Breakdown" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Hardware DFM · Engineering Breakdown</span>
@@ -751,7 +901,7 @@
           <div class="tools">FreeCAD / STEP / STL / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="05" data-idx="7" onclick="openLbByIdx(7)">
+      <article class="card" data-cat="05" data-idx="13" onclick="openLbByIdx(13)">
         <div class="thumb" style="background:#0c0f16;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/42_BD03_Dual_Pivot_CNC_Mechanism_Breakdown.webp" alt="Case Study: CNC Dual-Pivot Mechanism Breakdown" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Precision CNC · Kinematic Breakdown</span>
@@ -760,7 +910,7 @@
           <div class="tools">FreeCAD / OCCT / STEP / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="05" data-idx="8" onclick="openLbByIdx(8)">
+      <article class="card" data-cat="05" data-idx="14" onclick="openLbByIdx(14)">
         <div class="thumb" style="background:#0c0f16;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/43_BD04_Luxury_Packaging_DieCut_Breakdown.webp" alt="Case Study: Luxury Packaging &amp; 1:1 Die-Cut" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Structural Packaging · Die-Cut CAD</span>
@@ -769,7 +919,7 @@
           <div class="tools">Python CAD / DXF / SVG / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="9" onclick="openLbByIdx(9)">
+      <article class="card" data-cat="01" data-idx="15" onclick="openLbByIdx(15)">
         <div class="thumb" style="background:#1e1e1e;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/11_Sculptural_Spiral_GRG_Pavilion_Column.webp" alt="3.3m Sculptural Spiral GRG Pavilion Column" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Parametric Architecture · Hospitality</span>
@@ -778,7 +928,7 @@
           <div class="tools">Blender 5.3 Cycles / OBJ / STL</div>
         </div>
       </article>
-      <article class="card" data-cat="02" data-idx="10" onclick="openLbByIdx(10)">
+      <article class="card" data-cat="02" data-idx="16" onclick="openLbByIdx(16)">
         <div class="thumb" style="background:#e8e9ec;"><img class="contain" src="thumbs_webp/02_Commercial_Retail_Civil/16_Parametric_Perforated_Concrete_Wall_11384Holes.webp" alt="11,384-Hole Parametric Curved Concrete Wall" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Computational CAD · Parametric Facade</span>
@@ -787,7 +937,7 @@
           <div class="tools">Python CAD / Rhino 3DM / DXF / DWG</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="11" onclick="openLbByIdx(11)">
+      <article class="card" data-cat="03" data-idx="17" onclick="openLbByIdx(17)">
         <div class="thumb" style="background:#666a70;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/23_Swan_Lake_Ballerina_Collectible_STL.webp" alt="Swan-Lake Ballerina Collectible Figurine" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">3D Print STL · Fine Art Sculpt</span>
@@ -796,25 +946,25 @@
           <div class="tools">ZBrush / Blender / Manifold STL</div>
         </div>
       </article>
-      <article class="card" data-cat="05" data-idx="12" onclick="openLbByIdx(12)">
-        <div class="thumb" style="background:#16191e;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp" alt="Vintage Wall-Mounted Mailbox — 2K PBR Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="05" data-idx="18" onclick="openLbByIdx(18)">
+        <div class="thumb" style="background:#16191e;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp" alt="Vintage Wall-Mounted Mailbox: 2K PBR Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Game-Ready Prop · 2K PBR</span>
-          <h3>Vintage Wall-Mounted Mailbox — 2K PBR Hero</h3>
+          <h3>Vintage Wall-Mounted Mailbox: 2K PBR Hero</h3>
           <p>Game-ready ~4,000-tri prop featuring 5-year layered paint chips, oxidation &amp; surface pitting at 1024px/m texel</p>
-          <div class="tools">Blender / FBX / GLB / 2K PBR</div>
+          <div class="tools">Blender / Marmoset 4 / FBX / GLB / 2K PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="05" data-idx="13" onclick="openLbByIdx(13)">
-        <div class="thumb" style="background:#16191e;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.webp" alt="Vintage Mailbox — 4k-Tri Wireframe &amp; Normal Bake" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="05" data-idx="19" onclick="openLbByIdx(19)">
+        <div class="thumb" style="background:#16191e;"><img class="contain" src="thumbs_webp/05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.webp" alt="Vintage Mailbox: 4k-Tri Wireframe &amp; Normal Bake" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Game Topology · Normal Bake Proof</span>
-          <h3>Vintage Mailbox — 4k-Tri Wireframe &amp; Normal Bake</h3>
+          <h3>Vintage Mailbox: 4k-Tri Wireframe &amp; Normal Bake</h3>
           <p>Optimized low-poly game topology demonstrating crisp high-to-low baked lettering, bevels &amp; surface relief</p>
           <div class="tools">Blender / FBX / UV Unwrap</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="14" onclick="openLbByIdx(14)">
+      <article class="card" data-cat="01" data-idx="20" onclick="openLbByIdx(20)">
         <div class="thumb" style="background:#1c1a18;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/10_Classical_Fireplace_Gilded_Detail.webp" alt="Heritage Fireplace &amp; Gilded Sculpture Detail" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">ArchViz · Material &amp; Lighting Study</span>
@@ -823,7 +973,7 @@
           <div class="tools">Blender 5.3 Cycles / 3ds Max</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="15" onclick="openLbByIdx(15)">
+      <article class="card" data-cat="03" data-idx="21" onclick="openLbByIdx(21)">
         <div class="thumb" style="background:#64686e;"><img class="cover" src="thumbs_webp/03_3D_Print_Sculpt_Art/24_High_Relief_Bodhisattva_Medallion_CNC_STL.webp" alt="60mm High-Relief Medallion Plaque (CNC/STL)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">CNC Relief · Watertight STL</span>
@@ -832,16 +982,16 @@
           <div class="tools">ZBrush / Blender / STEP / STL</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="16" onclick="openLbByIdx(16)">
-        <div class="thumb" style="background:#888e98;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/35_Dual_Pivot_CNC_Trainer_Exploded_STEP.webp" alt="CNC Dual-Pivot Balisong Trainer — 7-Part CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="22" onclick="openLbByIdx(22)">
+        <div class="thumb" style="background:#888e98;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/35_Dual_Pivot_CNC_Trainer_Exploded_STEP.webp" alt="CNC Dual-Pivot Balisong Trainer: 7-Part CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Precision CNC · Mechanical CAD</span>
-          <h3>CNC Dual-Pivot Balisong Trainer — 7-Part CAD</h3>
+          <h3>CNC Dual-Pivot Balisong Trainer: 7-Part CAD</h3>
           <p>Precision sandwich construction with anodized stepped grip scales, liners, spacers &amp; stop-pin mechanical clearances</p>
           <div class="tools">FreeCAD / 72 STEP Revisions / STL</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="17" onclick="openLbByIdx(17)">
+      <article class="card" data-cat="04" data-idx="23" onclick="openLbByIdx(23)">
         <div class="thumb" style="background:#181a1e;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/36_Translucent_Acrylic_Sandscape_CAD_Hero.webp" alt="Translucent Acrylic Optical Sandscape Frame" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Industrial Product · Optical CAD</span>
@@ -850,16 +1000,16 @@
           <div class="tools">FreeCAD / OCCT / STEP / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="18" onclick="openLbByIdx(18)">
-        <div class="thumb" style="background:#535d6a;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/37_Handheld_Shell_Translucent_PCB_Clearance.webp" alt="Handheld Ergonomic Shell — PCB Clearance Audit" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="24" onclick="openLbByIdx(24)">
+        <div class="thumb" style="background:#535d6a;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/37_Handheld_Shell_Translucent_PCB_Clearance.webp" alt="Handheld Ergonomic Shell: PCB Clearance Audit" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Enclosure DFM · PCB Clearance</span>
-          <h3>Handheld Ergonomic Shell — PCB Clearance Audit</h3>
+          <h3>Handheld Ergonomic Shell: PCB Clearance Audit</h3>
           <p>Class-A C2 surface reconstruction overlaid with internal PCB &amp; connector stack-up verifying &gt;=2.0mm wall clearance</p>
           <div class="tools">Rhino / FreeCAD / STEP / STL</div>
         </div>
       </article>
-      <article class="card" data-cat="06" data-idx="19" onclick="openLbByIdx(19)">
+      <article class="card" data-cat="06" data-idx="25" onclick="openLbByIdx(25)">
         <div class="thumb" style="background:#faf9f5;"><img class="contain" src="thumbs_webp/06_2D_CAD_Drawings_and_Packaging/45_Luxury_Diffuser_Packaging_1to1mm_DieCut_EN.webp" alt="1:1 mm Luxury Diffuser Packaging Die-Cut" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Structural Packaging · 1:1 DXF/SVG</span>
@@ -868,43 +1018,43 @@
           <div class="tools">Python CAD / DXF / SVG / PDF</div>
         </div>
       </article>
-      <article class="card" data-cat="06" data-idx="20" onclick="openLbByIdx(20)">
-        <div class="thumb" style="background:#ded6cc;"><img class="cover" src="thumbs_webp/06_2D_CAD_Drawings_and_Packaging/46_Luxury_Hotel_Crystal_Diffuser_Packaging_Hero.webp" alt="Luxury Hotel Crystal Diffuser Packaging — Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="06" data-idx="26" onclick="openLbByIdx(26)">
+        <div class="thumb" style="background:#ded6cc;"><img class="cover" src="thumbs_webp/06_2D_CAD_Drawings_and_Packaging/46_Luxury_Hotel_Crystal_Diffuser_Packaging_Hero.webp" alt="Luxury Hotel Crystal Diffuser Packaging: Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Packaging Design · Cycles Product CGI</span>
-          <h3>Luxury Hotel Crystal Diffuser Packaging — Hero</h3>
+          <h3>Luxury Hotel Crystal Diffuser Packaging: Hero</h3>
           <p>Functional hospitality packaging doubling as a bedside crystal &amp; 2ml essential oil diffuser vessel</p>
           <div class="tools">Blender 5.3 Cycles / DXF / OBJ</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="21" onclick="openLbByIdx(21)">
-        <div class="thumb" style="background:#0c0f16;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.webp" alt="Concept Hypercar V12 — Studio Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="27" onclick="openLbByIdx(27)">
+        <div class="thumb" style="background:#0c0f16;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.webp" alt="Concept Hypercar V12: Studio Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Automotive 3D · Cycles Studio</span>
-          <h3>Concept Hypercar V12 — Studio Hero</h3>
+          <h3>Concept Hypercar V12: Studio Hero</h3>
           <p>Futuristic Vision GT supercar modeled with carbon monocoque, floating fenders &amp; custom studio lighting</p>
           <div class="tools">Blender 5.3 Cycles / PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="22" onclick="openLbByIdx(22)">
-        <div class="thumb" style="background:#151922;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.webp" alt="Hypercar V12 — Clay &amp; Quad Wireframe" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="28" onclick="openLbByIdx(28)">
+        <div class="thumb" style="background:#151922;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.webp" alt="Hypercar V12: Clay &amp; Quad Wireframe" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Topology Proof · Wireframe</span>
-          <h3>Hypercar V12 — Clay &amp; Quad Wireframe</h3>
+          <h3>Hypercar V12: Clay &amp; Quad Wireframe</h3>
           <p>Studio clay and clean quad topology wireframe overlay verifying production hard-surface edge flow &amp; aero paneling</p>
           <div class="tools">Blender 5.3 Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="23" onclick="openLbByIdx(23)">
-        <div class="thumb" style="background:#0c0f16;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.webp" alt="Hypercar V12 — 42-Part Exploded Assembly" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="29" onclick="openLbByIdx(29)">
+        <div class="thumb" style="background:#0c0f16;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.webp" alt="Hypercar V12: 42-Part Exploded Assembly" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Exploded 3D · Hard-Surface</span>
-          <h3>Hypercar V12 — 42-Part Exploded Assembly</h3>
+          <h3>Hypercar V12: 42-Part Exploded Assembly</h3>
           <p>42-part exploded automotive engineering view displaying cockpit, canopy, suspension &amp; rear diffuser</p>
           <div class="tools">Blender 5.3 Cycles / GLB</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="24" onclick="openLbByIdx(24)">
+      <article class="card" data-cat="01" data-idx="30" onclick="openLbByIdx(30)">
         <div class="thumb" style="background:#1a1f2b;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/01_Luxury_Villa_Living_DoubleHeight.webp" alt="Double-Height Luxury Villa Living" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">ArchViz · Interior Rendering</span>
@@ -913,7 +1063,7 @@
           <div class="tools">3ds Max / Blender / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="25" onclick="openLbByIdx(25)">
+      <article class="card" data-cat="01" data-idx="31" onclick="openLbByIdx(31)">
         <div class="thumb" style="background:#1a1f2b;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/02_Luxury_Villa_Courtyard_Living.webp" alt="Villa Living &amp; Tropical Courtyard" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">ArchViz · Interior Rendering</span>
@@ -922,7 +1072,7 @@
           <div class="tools">3ds Max / Blender / PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="26" onclick="openLbByIdx(26)">
+      <article class="card" data-cat="01" data-idx="32" onclick="openLbByIdx(32)">
         <div class="thumb" style="background:#1a1f2b;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/03_Luxury_Villa_Dining_Kitchen.webp" alt="Modern Dining &amp; Travertine Island" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">ArchViz · Kitchen &amp; Dining</span>
@@ -931,7 +1081,7 @@
           <div class="tools">3ds Max / V-Ray / Corona</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="27" onclick="openLbByIdx(27)">
+      <article class="card" data-cat="01" data-idx="33" onclick="openLbByIdx(33)">
         <div class="thumb" style="background:#1a1f2b;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/04_Minimalist_Apartment_Living.webp" alt="Minimalist Apartment Virtual Staging" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Virtual Staging · ArchViz</span>
@@ -940,7 +1090,7 @@
           <div class="tools">Blender / 3ds Max / PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="28" onclick="openLbByIdx(28)">
+      <article class="card" data-cat="01" data-idx="34" onclick="openLbByIdx(34)">
         <div class="thumb" style="background:#1a1f2b;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/05_Minimalist_Open_Kitchen_Stairs.webp" alt="Open Kitchen &amp; Glass Staircase" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">ArchViz · Interior Design</span>
@@ -949,7 +1099,7 @@
           <div class="tools">Blender / 3ds Max</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="29" onclick="openLbByIdx(29)">
+      <article class="card" data-cat="01" data-idx="35" onclick="openLbByIdx(35)">
         <div class="thumb" style="background:#161a22;"><img class="contain" src="thumbs_webp/01_Interior_ArchViz/07_Zen_Wellness_Suite_Overview.webp" alt="Zen Wellness &amp; Sound-Healing Suite" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Hospitality · Commercial Interior</span>
@@ -958,7 +1108,7 @@
           <div class="tools">3ds Max / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="30" onclick="openLbByIdx(30)">
+      <article class="card" data-cat="01" data-idx="36" onclick="openLbByIdx(36)">
         <div class="thumb" style="background:#161a22;"><img class="contain" src="thumbs_webp/01_Interior_ArchViz/08_Zen_Meditation_Alcove_Detail.webp" alt="Meditation Alcove &amp; Fluted Glass" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Interior Detail · Lighting Study</span>
@@ -967,7 +1117,7 @@
           <div class="tools">3ds Max / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="02" data-idx="31" onclick="openLbByIdx(31)">
+      <article class="card" data-cat="02" data-idx="37" onclick="openLbByIdx(37)">
         <div class="thumb" style="background:#d6d8dc;"><img class="cover" src="thumbs_webp/02_Commercial_Retail_Civil/10_Kitchen_Appliances_Retail_Booth.webp" alt="Built-In Kitchen Appliances Booth" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Trade Booth · Product Display</span>
@@ -976,16 +1126,16 @@
           <div class="tools">Blender / Cycles / PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="02" data-idx="32" onclick="openLbByIdx(32)">
-        <div class="thumb" style="background:#243038;"><img class="cover" src="thumbs_webp/02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.webp" alt="Hydroelectric Dam — Civil 3D Model" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="02" data-idx="38" onclick="openLbByIdx(38)">
+        <div class="thumb" style="background:#243038;"><img class="cover" src="thumbs_webp/02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.webp" alt="Hydroelectric Dam: Civil 3D Model" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Civil Engineering · Digital Twin</span>
-          <h3>Hydroelectric Dam — Civil 3D Model</h3>
+          <h3>Hydroelectric Dam: Civil 3D Model</h3>
           <p>Large-scale civil engineering visualization with stepped concrete spillway, terraced slope &amp; penstock</p>
           <div class="tools">Blender / CAD / FBX</div>
         </div>
       </article>
-      <article class="card" data-cat="02" data-idx="33" onclick="openLbByIdx(33)">
+      <article class="card" data-cat="02" data-idx="39" onclick="openLbByIdx(39)">
         <div class="thumb" style="background:#243038;"><img class="cover" src="thumbs_webp/02_Commercial_Retail_Civil/14_Hydroelectric_Dam_XRay_Gallery.webp" alt="Dam X-Ray Internal Gallery Cutaway" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">BIM · Engineering Cutaway</span>
@@ -994,7 +1144,7 @@
           <div class="tools">Blender / Cycles / FBX</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="34" onclick="openLbByIdx(34)">
+      <article class="card" data-cat="03" data-idx="40" onclick="openLbByIdx(40)">
         <div class="thumb" style="background:#686a6f;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/17_Ornate_Koi_Relief_Sculpt.webp" alt="Ornate Koi High-Detail Relief" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Organic Sculpt · 3D Print STL</span>
@@ -1003,16 +1153,16 @@
           <div class="tools">ZBrush / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="35" onclick="openLbByIdx(35)">
-        <div class="thumb" style="background:#686a6f;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/18_Ornate_Koi_Fin_Macro_Detail.webp" alt="Ornate Koi — Macro Fin Detail" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="03" data-idx="41" onclick="openLbByIdx(41)">
+        <div class="thumb" style="background:#686a6f;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/18_Ornate_Koi_Fin_Macro_Detail.webp" alt="Ornate Koi: Macro Fin Detail" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Macro Sculpt · 3D Print STL</span>
-          <h3>Ornate Koi — Macro Fin Detail</h3>
+          <h3>Ornate Koi: Macro Fin Detail</h3>
           <p>Macro sculpting detail showcasing raised pearl beads, floral engraving, and multi-layered tail topology</p>
           <div class="tools">ZBrush / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="36" onclick="openLbByIdx(36)">
+      <article class="card" data-cat="03" data-idx="42" onclick="openLbByIdx(42)">
         <div class="thumb" style="background:#2b303a;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/15_Chibi_Anime_Figurine_3View.webp" alt="15cm Collectible Chibi Figurine" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">3D Print STL · Character Sculpt</span>
@@ -1021,16 +1171,16 @@
           <div class="tools">ZBrush / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="37" onclick="openLbByIdx(37)">
-        <div class="thumb" style="background:#c2c4c7;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/19_Ornamental_Pavilion_Kiosk_Render.webp" alt="Ornamental Pavilion Kiosk — Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="03" data-idx="43" onclick="openLbByIdx(43)">
+        <div class="thumb" style="background:#c2c4c7;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/19_Ornamental_Pavilion_Kiosk_Render.webp" alt="Ornamental Pavilion Kiosk: Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">3D Environment · Prop Asset</span>
-          <h3>Ornamental Pavilion Kiosk — Hero</h3>
+          <h3>Ornamental Pavilion Kiosk: Hero</h3>
           <p>Detailed festival pavilion with sculpted roof koi, gilded cloud reliefs, glowing lanterns &amp; silk drapery</p>
           <div class="tools">Blender / Cycles / PBR</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="38" onclick="openLbByIdx(38)">
+      <article class="card" data-cat="03" data-idx="44" onclick="openLbByIdx(44)">
         <div class="thumb" style="background:#0b1526;"><img class="cover" src="thumbs_webp/03_3D_Print_Sculpt_Art/21_Illuminated_Lotus_Koi_Walkway.webp" alt="Illuminated Lotus &amp; Koi Walkway" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">3D Environment · Installation</span>
@@ -1039,7 +1189,7 @@
           <div class="tools">Blender / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="39" onclick="openLbByIdx(39)">
+      <article class="card" data-cat="03" data-idx="45" onclick="openLbByIdx(45)">
         <div class="thumb" style="background:#0e1118;"><img class="cover" src="thumbs_webp/03_3D_Print_Sculpt_Art/22_Sculptural_Bronze_Award_Trophy.webp" alt="Sculptural Wave-Boat Bronze Award" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Sculptural 3D · Cycles Render</span>
@@ -1048,7 +1198,7 @@
           <div class="tools">ZBrush / Blender Cycles / STL</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="40" onclick="openLbByIdx(40)">
+      <article class="card" data-cat="04" data-idx="46" onclick="openLbByIdx(46)">
         <div class="thumb" style="background:#10141c;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/26_CNC_Housing_Reverse_Eng_CAD.webp" alt="Reverse-Engineered CNC Housing CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Reverse Engineering · STEP CAD</span>
@@ -1057,16 +1207,16 @@
           <div class="tools">STEP / FreeCAD / Blender Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="41" onclick="openLbByIdx(41)">
-        <div class="thumb" style="background:#12151d;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/27_Smart_Robot_Desk_Lamp_PBR_Hero.webp" alt="Smart Robot Desk Lamp — PBR Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="47" onclick="openLbByIdx(47)">
+        <div class="thumb" style="background:#12151d;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/27_Smart_Robot_Desk_Lamp_PBR_Hero.webp" alt="Smart Robot Desk Lamp: PBR Hero" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Industrial Product · Cycles PBR</span>
-          <h3>Smart Robot Desk Lamp — PBR Hero</h3>
+          <h3>Smart Robot Desk Lamp: PBR Hero</h3>
           <p>Consumer electronics product design with matte ceramic housing, brushed aluminum arm &amp; glowing LED visor</p>
           <div class="tools">Blender 5.3 Cycles / CAD</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="42" onclick="openLbByIdx(42)">
+      <article class="card" data-cat="04" data-idx="48" onclick="openLbByIdx(48)">
         <div class="thumb" style="background:#0e1015;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/28_Organic_Ripple_Ceramic_Tray_Hero.webp" alt="Organic Wave-Ripple Ceramic Tray" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Product Surfacing · Cycles PBR</span>
@@ -1075,34 +1225,34 @@
           <div class="tools">Rhino / Blender Cycles / STL</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="43" onclick="openLbByIdx(43)">
-        <div class="thumb" style="background:#b6b9be;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/29_Cabinet_Safety_Latch_Exploded.webp" alt="Safety Latch — Exploded BOM View" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="49" onclick="openLbByIdx(49)">
+        <div class="thumb" style="background:#b6b9be;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/29_Cabinet_Safety_Latch_Exploded.webp" alt="Safety Latch: Exploded BOM View" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Mechanical CAD · DFM Ready</span>
-          <h3>Safety Latch — Exploded BOM View</h3>
+          <h3>Safety Latch: Exploded BOM View</h3>
           <p>Functional engineering CAD assembly showcasing torsion spring, steel pivot pin &amp; countersunk fasteners</p>
           <div class="tools">FreeCAD / STEP / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="44" onclick="openLbByIdx(44)">
-        <div class="thumb" style="background:#a5a8ad;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/31_Modular_Capsule_Organizer_Exploded.webp" alt="Modular Capsule — Exploded CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="50" onclick="openLbByIdx(50)">
+        <div class="thumb" style="background:#a5a8ad;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/31_Modular_Capsule_Organizer_Exploded.webp" alt="Modular Capsule: Exploded CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Exploded CAD · 3D Print STL</span>
-          <h3>Modular Capsule — Exploded CAD</h3>
+          <h3>Modular Capsule: Exploded CAD</h3>
           <p>9-part 3D-printable consumer organizer detailing snap-fit tolerances, pull-out trays &amp; hinged shells</p>
           <div class="tools">STEP / STL / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="45" onclick="openLbByIdx(45)">
-        <div class="thumb" style="background:#90959d;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/32_Articulated_Lamp_Arm_Joint_CAD.webp" alt="Articulated Lamp Arm — Joint CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="51" onclick="openLbByIdx(51)">
+        <div class="thumb" style="background:#90959d;"><img class="contain" src="thumbs_webp/04_Automotive_Industrial_CAD/32_Articulated_Lamp_Arm_Joint_CAD.webp" alt="Articulated Lamp Arm: Joint CAD" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Mechanical CAD · Prototyping</span>
-          <h3>Articulated Lamp Arm — Joint CAD</h3>
+          <h3>Articulated Lamp Arm: Joint CAD</h3>
           <p>High-precision pivot joints, ribbed truss linkage, and clean fillets prepared for rapid prototyping</p>
           <div class="tools">FreeCAD / STEP / Blender</div>
         </div>
       </article>
-      <article class="card" data-cat="01" data-idx="46" onclick="openLbByIdx(46)">
+      <article class="card" data-cat="01" data-idx="52" onclick="openLbByIdx(52)">
         <div class="thumb" style="background:#1a1f2b;"><img class="cover" src="thumbs_webp/01_Interior_ArchViz/06_Minimalist_Curved_Living_Vista.webp" alt="Minimalist Curved Living Room Vista" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">ArchViz · Architectural Curves</span>
@@ -1111,85 +1261,85 @@
           <div class="tools">Blender / 3ds Max / Cycles</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="47" onclick="openLbByIdx(47)">
-        <div class="thumb" style="background:#2b303a;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/16_Chibi_Figurine_4View_Turnaround.webp" alt="15cm Chibi Figurine — 4-View Orthographic" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="03" data-idx="53" onclick="openLbByIdx(53)">
+        <div class="thumb" style="background:#2b303a;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/16_Chibi_Figurine_4View_Turnaround.webp" alt="15cm Chibi Figurine: 4-View Orthographic" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">3D Print STL · Turnaround Proof</span>
-          <h3>15cm Chibi Figurine — 4-View Orthographic</h3>
+          <h3>15cm Chibi Figurine: 4-View Orthographic</h3>
           <p>Front, back &amp; side orthographic sculpt sheet verifying hair silhouette balance, skirt pleats &amp; solid base pegs</p>
           <div class="tools">ZBrush / Blender / Manifold STL</div>
         </div>
       </article>
-      <article class="card" data-cat="03" data-idx="48" onclick="openLbByIdx(48)">
-        <div class="thumb" style="background:#c2c4c7;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/20_Ornamental_Pavilion_Studio_Clay.webp" alt="Ornamental Pavilion — Unshaded Studio Clay" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="03" data-idx="54" onclick="openLbByIdx(54)">
+        <div class="thumb" style="background:#c2c4c7;"><img class="contain" src="thumbs_webp/03_3D_Print_Sculpt_Art/20_Ornamental_Pavilion_Studio_Clay.webp" alt="Ornamental Pavilion: Unshaded Studio Clay" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Geometry Proof · Clay Turntable</span>
-          <h3>Ornamental Pavilion — Unshaded Studio Clay</h3>
+          <h3>Ornamental Pavilion: Unshaded Studio Clay</h3>
           <p>Matte clay geometry pass proving crisp roof-tile layering, cloud carvings &amp; intricate lattice modeling</p>
           <div class="tools">Blender 5.3 Cycles / Clay Pass</div>
         </div>
       </article>
-      <article class="card" data-cat="04" data-idx="49" onclick="openLbByIdx(49)">
-        <div class="thumb" style="background:#b6b9be;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/30_Cabinet_Safety_Latch_Installed.webp" alt="Cabinet Safety Latch — Installed State" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card" data-cat="04" data-idx="55" onclick="openLbByIdx(55)">
+        <div class="thumb" style="background:#b6b9be;"><img class="cover" src="thumbs_webp/04_Automotive_Industrial_CAD/30_Cabinet_Safety_Latch_Installed.webp" alt="Cabinet Safety Latch: Installed State" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">Mechanical CAD · Assembly Fit</span>
-          <h3>Cabinet Safety Latch — Installed State</h3>
+          <h3>Cabinet Safety Latch: Installed State</h3>
           <p>Assembled verification view confirming flush mounting plate alignment, spring hook engagement &amp; screw clearance</p>
           <div class="tools">FreeCAD / STEP / Blender Cycles</div>
         </div>
       </article>
-      <article class="card hide" data-cat="sheets" data-idx="50" onclick="openLbByIdx(50)">
-        <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/00_Master_Portfolio_Overview.webp" alt="Master Portfolio Overview v4 (2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
+      <article class="card hide" data-cat="sheets" data-idx="56" onclick="openLbByIdx(56)">
+        <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/00_Master_Portfolio_Overview_v6.webp" alt="Master Portfolio Overview v6 (8-Discipline 2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2K Showcase Sheet · Master Overview</span>
-          <h3>Master Portfolio Overview v4 (2K Sheet)</h3>
-          <p>Curated 6-discipline flagship sheet: Oval Gallery, 15m Broadcast Stage, Hypercar V12, 11-Layer CAD, Game PBR Mailbox &amp; ISO A3 Blueprint</p>
-          <div class="tools">2400 × 1500 PNG · Click to Inspect Full 2K Sheet</div>
+          <h3>Master Portfolio Overview v6 (8-Discipline 2K Sheet)</h3>
+          <p>Curated 8-discipline flagship sheet: Oval Gallery, 15m LED Stage, Wearable Exoskeleton, AETHER-45 Watch CAD, 11-Layer DFM, Unity Rigged Character, Optical Resin CGI &amp; ISO A3 Blueprint</p>
+          <div class="tools">2400 x 1500 View-Protected Sheet · Click to Inspect 200%</div>
         </div>
       </article>
-      <article class="card hide" data-cat="sheets" data-idx="51" onclick="openLbByIdx(51)">
+      <article class="card hide" data-cat="sheets" data-idx="57" onclick="openLbByIdx(57)">
         <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/01_ArchViz_Interior_Showcase.webp" alt="ArchViz &amp; Hospitality Interiors (2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2K Showcase Sheet · Track A ArchViz</span>
           <h3>ArchViz &amp; Hospitality Interiors (2K Sheet)</h3>
           <p>Classical Oval Gallery, gilded fireplace detail, 3.3m spiral GRG pavilion, double-height villa, Scandinavian staging &amp; zen suite</p>
-          <div class="tools">2400 × 1500 PNG · Click to Inspect Full 2K Sheet</div>
+          <div class="tools">2400 x 1500 View-Protected Sheet · Click to Inspect 200%</div>
         </div>
       </article>
-      <article class="card hide" data-cat="sheets" data-idx="52" onclick="openLbByIdx(52)">
+      <article class="card hide" data-cat="sheets" data-idx="58" onclick="openLbByIdx(58)">
         <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/02_Commercial_Retail_Civil_Showcase.webp" alt="Stage, Parametric Facade &amp; Civil 3D (2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2K Showcase Sheet · Stage &amp; Civil 3D</span>
           <h3>Stage, Parametric Facade &amp; Civil 3D (2K Sheet)</h3>
           <p>15m LED broadcast stage, 11,384-hole curved concrete wall, spiral GRG atrium, trade booth &amp; hydroelectric dam X-Ray BIM cutaway</p>
-          <div class="tools">2400 × 1500 PNG · Click to Inspect Full 2K Sheet</div>
+          <div class="tools">2400 x 1500 View-Protected Sheet · Click to Inspect 200%</div>
         </div>
       </article>
-      <article class="card hide" data-cat="sheets" data-idx="53" onclick="openLbByIdx(53)">
+      <article class="card hide" data-cat="sheets" data-idx="59" onclick="openLbByIdx(59)">
         <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/03_3D_Print_Sculpt_Showcase.webp" alt="3D Print STL &amp; Relief Carving (2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2K Showcase Sheet · STL &amp; CNC Relief</span>
           <h3>3D Print STL &amp; Relief Carving (2K Sheet)</h3>
           <p>Swan-Lake ballerina collectible, 60mm high-relief CNC plaque, 470k-vert koi relief, chibi figurine &amp; bronze wave trophy</p>
-          <div class="tools">2400 × 1500 PNG · Click to Inspect Full 2K Sheet</div>
+          <div class="tools">2400 x 1500 View-Protected Sheet · Click to Inspect 200%</div>
         </div>
       </article>
-      <article class="card hide" data-cat="sheets" data-idx="54" onclick="openLbByIdx(54)">
+      <article class="card hide" data-cat="sheets" data-idx="60" onclick="openLbByIdx(60)">
         <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/04_Automotive_Industrial_CAD_Showcase.webp" alt="Hardware DFM, Auto &amp; Mech CAD (2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2K Showcase Sheet · Mechanical CAD</span>
           <h3>Hardware DFM, Auto &amp; Mech CAD (2K Sheet)</h3>
           <p>11-layer smart hardware BOM, 90° cutaway DFM, CNC dual-pivot 7-part STEP, acrylic optical CAD &amp; V12 hypercar wireframe</p>
-          <div class="tools">2400 × 1500 PNG · Click to Inspect Full 2K Sheet</div>
+          <div class="tools">2400 x 1500 View-Protected Sheet · Click to Inspect 200%</div>
         </div>
       </article>
-      <article class="card hide" data-cat="sheets" data-idx="55" onclick="openLbByIdx(55)">
+      <article class="card hide" data-cat="sheets" data-idx="61" onclick="openLbByIdx(61)">
         <div class="thumb" style="background:#0c0f14;"><img class="cover" src="thumbs_webp/Showcase_Sheets/05_Game_PBR_CAD_Drawings_Showcase.webp" alt="Game PBR, 2D Shop Drawings &amp; Die-Cuts (2K Sheet)" loading="lazy" decoding="async"><span class="thumb-zoom-hint">Inspect HD</span></div>
         <div class="meta">
           <span class="tag">2K Showcase Sheet · Track B &amp; C Proof</span>
           <h3>Game PBR, 2D Shop Drawings &amp; Die-Cuts (2K Sheet)</h3>
           <p>4k-tri normal-baked vintage mailbox + outdoor PBR test, ISO A3 glass railing blueprint &amp; 1:1 structural packaging die-cut</p>
-          <div class="tools">2400 × 1500 PNG · Click to Inspect Full 2K Sheet</div>
+          <div class="tools">2400 x 1500 View-Protected Sheet · Click to Inspect 200%</div>
         </div>
       </article>
     </main>
@@ -1199,11 +1349,11 @@
   <section class="sec" id="resumes">
     <div class="sec-head">
       <div>
-        <span class="eyebrow cyan">Role-Specific Resumes &amp; Visual Cards (2026 v4)</span>
+        <span class="eyebrow cyan">Role-Specific Resumes &amp; Visual Cards (2026 v5)</span>
         <h2>3-Track Resume Center (View Online)</h2>
         <p class="sec-sub">Each discipline track ships as a clean single-page ATS-parsed PDF plus a matching 4-work Visual Executive Card for art directors, producers, and engineering leads.</p>
       </div>
-      <button type="button" class="btn-ghost" onclick="openLbByIdx(50)">Inspect 2K Master Overview Sheet</button>
+      <button type="button" class="btn-ghost" onclick="openLbByIdx(56)">Inspect 2K Master Overview v6</button>
     </div>
     <div class="res-grid">
       <div class="res-card">
@@ -1217,9 +1367,9 @@
       </div>
 
       <div class="res-card">
-        <span class="badge-mono" style="align-self:flex-start;">TRACK B · GAME PBR &amp; TECH 3D</span>
-        <h3>Technical 3D, Game PBR &amp; Python Pipelines</h3>
-        <p>Tailored for game art outsourcers, indie/AA studios, and 3D automation teams requiring low-poly high-to-low normal baking, 2K PBR props, watertight STLs, and bpy automation.</p>
+        <span class="badge-mono" style="align-self:flex-start;">TRACK B · GAME PBR &amp; RIGGING</span>
+        <h3>Technical 3D, Game PBR, Unity Rig &amp; Python</h3>
+        <p>Tailored for game art outsourcers, indie/AA studios, and tabletop STL teams requiring baked 2K PBR props, Marmoset 4 verification, Unity humanoid rigging, watertight STLs, and bpy scripts.</p>
         <div class="res-links">
           <a class="btn-primary" href="resumes/03_Yu_Chen_Technical_3D_CAD_AI_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
           <a class="btn-ghost" href="resumes/04_Yu_Chen_Technical_3D_CAD_AI_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
@@ -1227,9 +1377,9 @@
       </div>
 
       <div class="res-card">
-        <span class="badge-mono" style="align-self:flex-start;">TRACK C · MECHANICAL CAD &amp; DFM</span>
-        <h3>Mechanical CAD, DFM &amp; 2D Shop Drawings</h3>
-        <p>Tailored for hardware startups, CNC/injection-molding engineers, and architectural fabricators needing parametric .STEP assemblies, 90&deg; DFM cutaways, ISO A3 drawings &amp; 1:1 die-cuts.</p>
+        <span class="badge-mono" style="align-self:flex-start;">TRACK C · HARDWARE CAD &amp; DFM</span>
+        <h3>Mechanical CAD, Exoskeletons, Watch &amp; 2D Drawings</h3>
+        <p>Tailored for hardware startups, CNC/injection-molding engineers, and packaging agencies needing parametric .STEP assemblies, 90&deg; DFM cutaways, ISO A3 drawings &amp; 1:1 die-cuts.</p>
         <div class="res-links">
           <a class="btn-primary" href="resumes/05_Yu_Chen_Mechanical_CAD_DFM_Drawings_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
           <a class="btn-ghost" href="resumes/06_Yu_Chen_Mechanical_CAD_DFM_Drawings_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
@@ -1244,7 +1394,7 @@
       <div>
         <span class="eyebrow">Scope, Deliverables &amp; Remote Workflow</span>
         <h2>Services Built for Async Global Teams</h2>
-        <p class="sec-sub">Clear written specifications, redline visual markups, interactive WebGL checkpoints, and fast 24–48h first previews — no unnecessary timezone meetings.</p>
+        <p class="sec-sub">Clear written specifications, redline visual markups, interactive WebGL checkpoints, and fast 24–48h first previews without unnecessary timezone meetings.</p>
       </div>
     </div>
     <div class="srv-grid">
@@ -1255,21 +1405,21 @@
         <div class="srv-spec">Deliverables: 4K PNG/EXR · .BLEND · .MAX · .SKP</div>
       </div>
       <div class="srv-card">
-        <span class="srv-num">02 / GAME PBR &amp; STL</span>
-        <h3>Game-Ready Props &amp; 3D Print Sculpts</h3>
-        <p>Poly-budgeted low-poly topology, clean UV unwraps, high-to-low normal baking, 2K/4K PBR texture sets, and manifold-verified collectible or CNC relief STLs.</p>
+        <span class="srv-num">02 / GAME PBR, RIG &amp; STL</span>
+        <h3>Game Props, Unity Rigging &amp; Print STLs</h3>
+        <p>Poly-budgeted low-poly topology, high-to-low normal baking, Marmoset 4 PBR verification, Unity Humanoid rigs, and manifold-checked collectible or CNC relief STLs.</p>
         <div class="srv-spec">Deliverables: .FBX · .GLB · 2K/4K PBR · Watertight .STL</div>
       </div>
       <div class="srv-card">
-        <span class="srv-num">03 / HARDWARE CAD</span>
-        <h3>Parametric STEP, DFM &amp; Reverse CAD</h3>
-        <p>Multi-part enclosures, exploded BOM animations, 90&deg; section cutaways, PCB clearance verification, and scan-to-STEP reconstruction for CNC or molding.</p>
-        <div class="srv-spec">Deliverables: .STEP · .IGES · .STL · Exploded CGI</div>
+        <span class="srv-num">03 / HARDWARE &amp; WATCH CAD</span>
+        <h3>Parametric STEP, Robotics &amp; DFM</h3>
+        <p>Wearable robotics hardware, precision horology CAD, spring mechanisms, 90&deg; section cutaways, PCB clearance audits, and scan-to-STEP reconstruction.</p>
+        <div class="srv-spec">Deliverables: .STEP · .IGES · .FCStd · Exploded CGI</div>
       </div>
       <div class="srv-card">
-        <span class="srv-num">04 / 2D DRAWINGS</span>
-        <h3>ISO Shop Drawings &amp; 1:1 Die-Cuts</h3>
-        <p>Coordinated multi-view architectural fabrication sheets (Plan, Elevation, Section, BOM) and factory-checked 1:1 mm structural packaging die-cuts.</p>
+        <span class="srv-num">04 / LUXURY CGI &amp; 2D CAD</span>
+        <h3>Optical CGI, ISO Drawings &amp; Die-Cuts</h3>
+        <p>High-refraction glass/resin product CGI, coordinated multi-view architectural shop drawings (Plan, Elevation, Section, BOM), and 1:1 mm packaging die-cuts.</p>
         <div class="srv-spec">Deliverables: .DXF · .DWG · .SVG · ISO A3 Vector PDF</div>
       </div>
     </div>
@@ -1280,9 +1430,10 @@
     <div>
       <span class="eyebrow">Direct Project Inquiry · Rapid 24–48h Preview</span>
       <h2>Ready to ship your next 3D, Game PBR, or CAD milestone?</h2>
-      <p>Send your reference images, CAD drawings, or brief in plain English — I reply quickly with clear written scoping, timeline, and a structured first-pass preview. Flexible B2B Contractor Invoice, Payoneer, PayPal, or Deel billing.</p>
+      <p>Send your reference images, CAD files, or a rough brief in plain English. I reply quickly with clear written scoping, realistic turnaround, and a first visual checkpoint within 24 to 48 hours. Flexible billing via B2B Invoice, Payoneer, PayPal, or Deel.</p>
     </div>
     <div class="contact-cta">
+      <button class="btn-ghost" onclick="copyBriefTemplate()">Copy 3-Line Brief Template</button>
       <button class="btn-ghost" onclick="copyEmail()">Copy ying103890@gmail.com</button>
       <a class="btn-primary" href="mailto:ying103890@gmail.com?subject=3D%20%2F%20CAD%20Project%20Inquiry">Email Brief Directly &#8594;</a>
     </div>
@@ -1290,17 +1441,17 @@
 
   <footer>
     <span>&copy; 2026 Yu Chen · 100% Original Commercial 3D Visualization, Game PBR &amp; Mechanical CAD</span>
-    <span>Native Deliverables: .STEP · .STL · .DXF · .DWG · .SVG · .PDF · .BLEND · .FBX · .GLB · 4K Cycles</span>
+    <span>View-Protected Portfolio · Native Client Deliverables: .STEP · .STL · .3MF · .DXF · .DWG · .BLEND · .FBX · .GLB</span>
   </footer>
 </div>
 
-<!-- UPGRADED ENGINEERING LIGHTBOX -->
+<!-- UPGRADED ENGINEERING LIGHTBOX (BAKED-WATERMARK HD WEBP) -->
 <div class="lb" id="lb" onclick="if(event.target===this) closeLb()">
   <button class="lb-nav lb-prev" onclick="stepLb(-1)" aria-label="Previous artwork">&#8249;</button>
   <button class="lb-nav lb-next" onclick="stepLb(1)" aria-label="Next artwork">&#8250;</button>
   <div class="lb-inner">
     <div class="lb-bar">
-      <span class="lb-counter" id="lbCounter">01 / 50</span>
+      <span class="lb-counter" id="lbCounter">01 / 56</span>
       <div class="lb-tools">
         <button class="lb-btn" onclick="stepLb(-1)">&#8592; Prev</button>
         <button class="lb-btn" onclick="stepLb(1)">Next &#8594;</button>
@@ -1309,8 +1460,7 @@
       </div>
     </div>
     <div class="lb-stage" id="lbStage" oncontextmenu="return false;">
-      <img id="lbImg" alt="" draggable="false" onclick="toggleLbZoom()">
-      <div class="lb-watermark"><span>&copy; YU CHEN · VIEW-ONLY PREVIEW</span></div>
+      <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Portfolio inspection preview" draggable="false" onclick="toggleLbZoom()">
     </div>
     <div class="lb-cap">
       <div>
@@ -1325,7 +1475,7 @@
 <div class="toast" id="toast">Copied: ying103890@gmail.com</div>
 
 <script>
-const GALLERY_ITEMS = [{"idx": 0, "cat": "01", "src": "01_Interior_ArchViz/09_Classical_Oval_Gallery_Broadcast_Studio.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/09_Classical_Oval_Gallery_Broadcast_Studio.webp", "title": "Classical Oval Gallery Broadcast Studio", "desc": "Curved neoclassical 13-frame portrait gallery with gilded fireplace, bronze busts & custom walnut podcast desk", "meta": "ArchViz \u00b7 Heritage Interior \u00b7 Blender 5.3 Cycles / 3ds Max"}, {"idx": 1, "cat": "02", "src": "02_Commercial_Retail_Civil/15_Octagonal_LED_Broadcast_Stage_IceCastle.jpg", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/15_Octagonal_LED_Broadcast_Stage_IceCastle.webp", "title": "15m Octagonal 5-Screen LED Broadcast Stage", "desc": "15.0m x 10.2m TV studio stage set with overhead diamond lighting truss, sculpted ice castle & volumetric beams", "meta": "Broadcast Stage \u00b7 Experiential 3D \u00b7 Blender 5.3 Cycles / SKP / CAD"}, {"idx": 2, "cat": "04", "src": "04_Automotive_Industrial_CAD/33_Smart_Thermal_Device_11Layer_Exploded_CAD.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/33_Smart_Thermal_Device_11Layer_Exploded_CAD.webp", "title": "Smart Thermal Device \u2014 11-Layer Exploded CAD", "desc": "15-part consumer electronics DFM assembly detailing SMD PCB, battery cradle, fan rotor, gaskets & brass heating cup", "meta": "Consumer Hardware \u00b7 Exploded CAD \u00b7 FreeCAD / STEP / STL / Cycles"}, {"idx": 3, "cat": "04", "src": "04_Automotive_Industrial_CAD/34_Smart_Thermal_Device_90Deg_Cutaway_DFM.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/34_Smart_Thermal_Device_90Deg_Cutaway_DFM.webp", "title": "Smart Thermal Device \u2014 90\u00b0 Section Cutaway", "desc": "Engineering quarter-section proving uniform wall thickness, snap-wall ribs, thermal air path & bayonet tolerance", "meta": "DFM Cutaway \u00b7 Mechanical CAD \u00b7 FreeCAD / STEP / Blender Cycles"}, {"idx": 4, "cat": "05", "src": "05_Game_PBR_and_Breakdowns/40_BD01_Game_Ready_PBR_Mailbox_Breakdown.jpg", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/40_BD01_Game_Ready_PBR_Mailbox_Breakdown.webp", "title": "Case Study: Game-Ready PBR Mailbox Breakdown", "desc": "Zero-AI 3-stage pipeline proof: ~4k-tri low-poly normal bake -> 2K weathered PBR -> outdoor daylight validation", "meta": "Game PBR \u00b7 Anti-AI Breakdown \u00b7 Blender / High-to-Low Bake / 2K PBR"}, {"idx": 5, "cat": "06", "src": "06_2D_CAD_Drawings_and_Packaging/44_ISO_A3_Frameless_Glass_Railing_Shop_Drawing.jpg", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/44_ISO_A3_Frameless_Glass_Railing_Shop_Drawing.webp", "title": "ISO A3 Frameless Glass Railing Shop Drawing", "desc": "Coordinated Plan (1:50), 32\u00b0 Stair Elevation (1:35), Section A-A wrench clearance detail & synchronized cut list", "meta": "2D Shop Drawing \u00b7 Architectural CAD \u00b7 AutoCAD DXF / ISO A3 Vector PDF"}, {"idx": 6, "cat": "05", "src": "05_Game_PBR_and_Breakdowns/41_BD02_Consumer_Hardware_DFM_Breakdown.jpg", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/41_BD02_Consumer_Hardware_DFM_Breakdown.webp", "title": "Case Study: Consumer Hardware DFM Breakdown", "desc": "3-stage mechanical proof: ergonomic studio hero -> 11-layer internal exploded BOM -> 90\u00b0 quarter-section cutaway", "meta": "Hardware DFM \u00b7 Engineering Breakdown \u00b7 FreeCAD / STEP / STL / Cycles"}, {"idx": 7, "cat": "05", "src": "05_Game_PBR_and_Breakdowns/42_BD03_Dual_Pivot_CNC_Mechanism_Breakdown.jpg", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/42_BD03_Dual_Pivot_CNC_Mechanism_Breakdown.webp", "title": "Case Study: CNC Dual-Pivot Mechanism Breakdown", "desc": "72 STEP iterations of a 7-part sandwich balisong trainer verifying counterbored pivot pockets & stop-pin kinematics", "meta": "Precision CNC \u00b7 Kinematic Breakdown \u00b7 FreeCAD / OCCT / STEP / Cycles"}, {"idx": 8, "cat": "05", "src": "05_Game_PBR_and_Breakdowns/43_BD04_Luxury_Packaging_DieCut_Breakdown.jpg", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/43_BD04_Luxury_Packaging_DieCut_Breakdown.webp", "title": "Case Study: Luxury Packaging & 1:1 Die-Cut", "desc": "Factory-certified >=2.5mm knife-gap 1:1 die-cut (.DXF/.SVG) synchronized with 3-piece exploded & bedside Cycles hero", "meta": "Structural Packaging \u00b7 Die-Cut CAD \u00b7 Python CAD / DXF / SVG / Cycles"}, {"idx": 9, "cat": "01", "src": "01_Interior_ArchViz/11_Sculptural_Spiral_GRG_Pavilion_Column.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/11_Sculptural_Spiral_GRG_Pavilion_Column.webp", "title": "3.3m Sculptural Spiral GRG Pavilion Column", "desc": "Sweeping monolithic architectural plaster ribbon rising into a backlit ceiling oculus with recessed display alcove", "meta": "Parametric Architecture \u00b7 Hospitality \u00b7 Blender 5.3 Cycles / OBJ / STL"}, {"idx": 10, "cat": "02", "src": "02_Commercial_Retail_Civil/16_Parametric_Perforated_Concrete_Wall_11384Holes.jpg", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/16_Parametric_Perforated_Concrete_Wall_11384Holes.webp", "title": "11,384-Hole Parametric Curved Concrete Wall", "desc": "Computational facade (R=9000mm/8600mm, \u00d85mm & \u00d83mm radial apertures, >=5.60mm min web) delivered in DXF/DWG/3DM", "meta": "Computational CAD \u00b7 Parametric Facade \u00b7 Python CAD / Rhino 3DM / DXF / DWG"}, {"idx": 11, "cat": "03", "src": "03_3D_Print_Sculpt_Art/23_Swan_Lake_Ballerina_Collectible_STL.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/23_Swan_Lake_Ballerina_Collectible_STL.webp", "title": "Swan-Lake Ballerina Collectible Figurine", "desc": "Watertight resin-ready sculpture featuring layered feather tutu, delicate hands, ankle-strap pointe shoes & plinth", "meta": "3D Print STL \u00b7 Fine Art Sculpt \u00b7 ZBrush / Blender / Manifold STL"}, {"idx": 12, "cat": "05", "src": "05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.jpg", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp", "title": "Vintage Wall-Mounted Mailbox \u2014 2K PBR Hero", "desc": "Game-ready ~4,000-tri prop featuring 5-year layered paint chips, oxidation & surface pitting at 1024px/m texel", "meta": "Game-Ready Prop \u00b7 2K PBR \u00b7 Blender / FBX / GLB / 2K PBR"}, {"idx": 13, "cat": "05", "src": "05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.jpg", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.webp", "title": "Vintage Mailbox \u2014 4k-Tri Wireframe & Normal Bake", "desc": "Optimized low-poly game topology demonstrating crisp high-to-low baked lettering, bevels & surface relief", "meta": "Game Topology \u00b7 Normal Bake Proof \u00b7 Blender / FBX / UV Unwrap"}, {"idx": 14, "cat": "01", "src": "01_Interior_ArchViz/10_Classical_Fireplace_Gilded_Detail.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/10_Classical_Fireplace_Gilded_Detail.webp", "title": "Heritage Fireplace & Gilded Sculpture Detail", "desc": "Macro architectural lookdev study balancing carved limestone, antique gold leaf scrollwork & dark patinated bronze", "meta": "ArchViz \u00b7 Material & Lighting Study \u00b7 Blender 5.3 Cycles / 3ds Max"}, {"idx": 15, "cat": "03", "src": "03_3D_Print_Sculpt_Art/24_High_Relief_Bodhisattva_Medallion_CNC_STL.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/24_High_Relief_Bodhisattva_Medallion_CNC_STL.webp", "title": "60mm High-Relief Medallion Plaque (CNC/STL)", "desc": "Deep 20mm sculpted relief framed by R25mm rounded bevels, engineered for 3/5-axis CNC relief milling & resin printing", "meta": "CNC Relief \u00b7 Watertight STL \u00b7 ZBrush / Blender / STEP / STL"}, {"idx": 16, "cat": "04", "src": "04_Automotive_Industrial_CAD/35_Dual_Pivot_CNC_Trainer_Exploded_STEP.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/35_Dual_Pivot_CNC_Trainer_Exploded_STEP.webp", "title": "CNC Dual-Pivot Balisong Trainer \u2014 7-Part CAD", "desc": "Precision sandwich construction with anodized stepped grip scales, liners, spacers & stop-pin mechanical clearances", "meta": "Precision CNC \u00b7 Mechanical CAD \u00b7 FreeCAD / 72 STEP Revisions / STL"}, {"idx": 17, "cat": "04", "src": "04_Automotive_Industrial_CAD/36_Translucent_Acrylic_Sandscape_CAD_Hero.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/36_Translucent_Acrylic_Sandscape_CAD_Hero.webp", "title": "Translucent Acrylic Optical Sandscape Frame", "desc": "Multi-body industrial product CAD certified to 0.0000mm\u00b3 boundary violation against client master STEP envelope", "meta": "Industrial Product \u00b7 Optical CAD \u00b7 FreeCAD / OCCT / STEP / Cycles"}, {"idx": 18, "cat": "04", "src": "04_Automotive_Industrial_CAD/37_Handheld_Shell_Translucent_PCB_Clearance.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/37_Handheld_Shell_Translucent_PCB_Clearance.webp", "title": "Handheld Ergonomic Shell \u2014 PCB Clearance Audit", "desc": "Class-A C2 surface reconstruction overlaid with internal PCB & connector stack-up verifying >=2.0mm wall clearance", "meta": "Enclosure DFM \u00b7 PCB Clearance \u00b7 Rhino / FreeCAD / STEP / STL"}, {"idx": 19, "cat": "06", "src": "06_2D_CAD_Drawings_and_Packaging/45_Luxury_Diffuser_Packaging_1to1mm_DieCut_EN.jpg", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/45_Luxury_Diffuser_Packaging_1to1mm_DieCut_EN.webp", "title": "1:1 mm Luxury Diffuser Packaging Die-Cut", "desc": "4-part paperboard + separate 1.6mm oil-pad blueprint with zero rollback spikes & >=2.5mm steel-rule knife clearance", "meta": "Structural Packaging \u00b7 1:1 DXF/SVG \u00b7 Python CAD / DXF / SVG / PDF"}, {"idx": 20, "cat": "06", "src": "06_2D_CAD_Drawings_and_Packaging/46_Luxury_Hotel_Crystal_Diffuser_Packaging_Hero.jpg", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/46_Luxury_Hotel_Crystal_Diffuser_Packaging_Hero.webp", "title": "Luxury Hotel Crystal Diffuser Packaging \u2014 Hero", "desc": "Functional hospitality packaging doubling as a bedside crystal & 2ml essential oil diffuser vessel", "meta": "Packaging Design \u00b7 Cycles Product CGI \u00b7 Blender 5.3 Cycles / DXF / OBJ"}, {"idx": 21, "cat": "04", "src": "04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.webp", "title": "Concept Hypercar V12 \u2014 Studio Hero", "desc": "Futuristic Vision GT supercar modeled with carbon monocoque, floating fenders & custom studio lighting", "meta": "Automotive 3D \u00b7 Cycles Studio \u00b7 Blender 5.3 Cycles / PBR"}, {"idx": 22, "cat": "04", "src": "04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.webp", "title": "Hypercar V12 \u2014 Clay & Quad Wireframe", "desc": "Studio clay and clean quad topology wireframe overlay verifying production hard-surface edge flow & aero paneling", "meta": "Topology Proof \u00b7 Wireframe \u00b7 Blender 5.3 Cycles"}, {"idx": 23, "cat": "04", "src": "04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.webp", "title": "Hypercar V12 \u2014 42-Part Exploded Assembly", "desc": "42-part exploded automotive engineering view displaying cockpit, canopy, suspension & rear diffuser", "meta": "Exploded 3D \u00b7 Hard-Surface \u00b7 Blender 5.3 Cycles / GLB"}, {"idx": 24, "cat": "01", "src": "01_Interior_ArchViz/01_Luxury_Villa_Living_DoubleHeight.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/01_Luxury_Villa_Living_DoubleHeight.webp", "title": "Double-Height Luxury Villa Living", "desc": "Photorealistic residential interior visualization featuring travertine stone paneling, recessed warm lighting & mezzanine", "meta": "ArchViz \u00b7 Interior Rendering \u00b7 3ds Max / Blender / Cycles"}, {"idx": 25, "cat": "01", "src": "01_Interior_ArchViz/02_Luxury_Villa_Courtyard_Living.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/02_Luxury_Villa_Courtyard_Living.webp", "title": "Villa Living & Tropical Courtyard", "desc": "Warm minimalist architectural rendering with natural daylight balance and custom millwork", "meta": "ArchViz \u00b7 Interior Rendering \u00b7 3ds Max / Blender / PBR"}, {"idx": 26, "cat": "01", "src": "01_Interior_ArchViz/03_Luxury_Villa_Dining_Kitchen.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/03_Luxury_Villa_Dining_Kitchen.webp", "title": "Modern Dining & Travertine Island", "desc": "High-end dining room and kitchen island visualization with sculpted stone and fabric shaders", "meta": "ArchViz \u00b7 Kitchen & Dining \u00b7 3ds Max / V-Ray / Corona"}, {"idx": 27, "cat": "01", "src": "01_Interior_ArchViz/04_Minimalist_Apartment_Living.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/04_Minimalist_Apartment_Living.webp", "title": "Minimalist Apartment Virtual Staging", "desc": "Real-estate interior visualization converting raw space into bright Scandinavian living area", "meta": "Virtual Staging \u00b7 ArchViz \u00b7 Blender / 3ds Max / PBR"}, {"idx": 28, "cat": "01", "src": "01_Interior_ArchViz/05_Minimalist_Open_Kitchen_Stairs.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/05_Minimalist_Open_Kitchen_Stairs.webp", "title": "Open Kitchen & Glass Staircase", "desc": "Clean contemporary cabinetry, integrated appliances, and illuminated architectural stair detail", "meta": "ArchViz \u00b7 Interior Design \u00b7 Blender / 3ds Max"}, {"idx": 29, "cat": "01", "src": "01_Interior_ArchViz/07_Zen_Wellness_Suite_Overview.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/07_Zen_Wellness_Suite_Overview.webp", "title": "Zen Wellness & Sound-Healing Suite", "desc": "Hospitality interior visualization with arched meditation platform, sheer drapery & ambient candlelight", "meta": "Hospitality \u00b7 Commercial Interior \u00b7 3ds Max / Blender"}, {"idx": 30, "cat": "01", "src": "01_Interior_ArchViz/08_Zen_Meditation_Alcove_Detail.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/08_Zen_Meditation_Alcove_Detail.webp", "title": "Meditation Alcove & Fluted Glass", "desc": "Close-up material study featuring metallic singing bowls, fluted glass cabinetry, and warm indirect lighting", "meta": "Interior Detail \u00b7 Lighting Study \u00b7 3ds Max / Blender"}, {"idx": 31, "cat": "02", "src": "02_Commercial_Retail_Civil/10_Kitchen_Appliances_Retail_Booth.jpg", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/10_Kitchen_Appliances_Retail_Booth.webp", "title": "Built-In Kitchen Appliances Booth", "desc": "Modular trade-show & showroom display unit featuring ovens, hoods, induction hobs & pull-out demos", "meta": "Trade Booth \u00b7 Product Display \u00b7 Blender / Cycles / PBR"}, {"idx": 32, "cat": "02", "src": "02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.jpg", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.webp", "title": "Hydroelectric Dam \u2014 Civil 3D Model", "desc": "Large-scale civil engineering visualization with stepped concrete spillway, terraced slope & penstock", "meta": "Civil Engineering \u00b7 Digital Twin \u00b7 Blender / CAD / FBX"}, {"idx": 33, "cat": "02", "src": "02_Commercial_Retail_Civil/14_Hydroelectric_Dam_XRay_Gallery.jpg", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/14_Hydroelectric_Dam_XRay_Gallery.webp", "title": "Dam X-Ray Internal Gallery Cutaway", "desc": "Translucent structural cutaway revealing multi-level underground inspection corridors & elevation shafts", "meta": "BIM \u00b7 Engineering Cutaway \u00b7 Blender / Cycles / FBX"}, {"idx": 34, "cat": "03", "src": "03_3D_Print_Sculpt_Art/17_Ornate_Koi_Relief_Sculpt.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/17_Ornate_Koi_Relief_Sculpt.webp", "title": "Ornate Koi High-Detail Relief", "desc": "470k-vertex organic sculpting with layered scales, beaded trim, and flowing fins optimized for 3D printing", "meta": "Organic Sculpt \u00b7 3D Print STL \u00b7 ZBrush / Blender"}, {"idx": 35, "cat": "03", "src": "03_3D_Print_Sculpt_Art/18_Ornate_Koi_Fin_Macro_Detail.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/18_Ornate_Koi_Fin_Macro_Detail.webp", "title": "Ornate Koi \u2014 Macro Fin Detail", "desc": "Macro sculpting detail showcasing raised pearl beads, floral engraving, and multi-layered tail topology", "meta": "Macro Sculpt \u00b7 3D Print STL \u00b7 ZBrush / Blender"}, {"idx": 36, "cat": "03", "src": "03_3D_Print_Sculpt_Art/15_Chibi_Anime_Figurine_3View.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/15_Chibi_Anime_Figurine_3View.webp", "title": "15cm Collectible Chibi Figurine", "desc": "Watertight, resin 3D-print ready anime character sculpt with fine hair accessories and sculpted skirt", "meta": "3D Print STL \u00b7 Character Sculpt \u00b7 ZBrush / Blender"}, {"idx": 37, "cat": "03", "src": "03_3D_Print_Sculpt_Art/19_Ornamental_Pavilion_Kiosk_Render.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/19_Ornamental_Pavilion_Kiosk_Render.webp", "title": "Ornamental Pavilion Kiosk \u2014 Hero", "desc": "Detailed festival pavilion with sculpted roof koi, gilded cloud reliefs, glowing lanterns & silk drapery", "meta": "3D Environment \u00b7 Prop Asset \u00b7 Blender / Cycles / PBR"}, {"idx": 38, "cat": "03", "src": "03_3D_Print_Sculpt_Art/21_Illuminated_Lotus_Koi_Walkway.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/21_Illuminated_Lotus_Koi_Walkway.webp", "title": "Illuminated Lotus & Koi Walkway", "desc": "Commercial festival architectural installation with translucent backlit shaders & nocturnal lighting", "meta": "3D Environment \u00b7 Installation \u00b7 Blender / Cycles"}, {"idx": 39, "cat": "03", "src": "03_3D_Print_Sculpt_Art/22_Sculptural_Bronze_Award_Trophy.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/22_Sculptural_Bronze_Award_Trophy.webp", "title": "Sculptural Wave-Boat Bronze Award", "desc": "Watertight 3D-printable sculptural trophy rendered in brushed champagne bronze on dark gallery studio", "meta": "Sculptural 3D \u00b7 Cycles Render \u00b7 ZBrush / Blender Cycles / STL"}, {"idx": 40, "cat": "04", "src": "04_Automotive_Industrial_CAD/26_CNC_Housing_Reverse_Eng_CAD.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/26_CNC_Housing_Reverse_Eng_CAD.webp", "title": "Reverse-Engineered CNC Housing CAD", "desc": "Precision 2-part mating mechanical housing rebuilt from 3D scan into parametric STEP solids", "meta": "Reverse Engineering \u00b7 STEP CAD \u00b7 STEP / FreeCAD / Blender Cycles"}, {"idx": 41, "cat": "04", "src": "04_Automotive_Industrial_CAD/27_Smart_Robot_Desk_Lamp_PBR_Hero.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/27_Smart_Robot_Desk_Lamp_PBR_Hero.webp", "title": "Smart Robot Desk Lamp \u2014 PBR Hero", "desc": "Consumer electronics product design with matte ceramic housing, brushed aluminum arm & glowing LED visor", "meta": "Industrial Product \u00b7 Cycles PBR \u00b7 Blender 5.3 Cycles / CAD"}, {"idx": 42, "cat": "04", "src": "04_Automotive_Industrial_CAD/28_Organic_Ripple_Ceramic_Tray_Hero.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/28_Organic_Ripple_Ceramic_Tray_Hero.webp", "title": "Organic Wave-Ripple Ceramic Tray", "desc": "Minimalist luxury homeware featuring Class-A staggered petal ripples in high-gloss obsidian glaze", "meta": "Product Surfacing \u00b7 Cycles PBR \u00b7 Rhino / Blender Cycles / STL"}, {"idx": 43, "cat": "04", "src": "04_Automotive_Industrial_CAD/29_Cabinet_Safety_Latch_Exploded.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/29_Cabinet_Safety_Latch_Exploded.webp", "title": "Safety Latch \u2014 Exploded BOM View", "desc": "Functional engineering CAD assembly showcasing torsion spring, steel pivot pin & countersunk fasteners", "meta": "Mechanical CAD \u00b7 DFM Ready \u00b7 FreeCAD / STEP / Blender"}, {"idx": 44, "cat": "04", "src": "04_Automotive_Industrial_CAD/31_Modular_Capsule_Organizer_Exploded.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/31_Modular_Capsule_Organizer_Exploded.webp", "title": "Modular Capsule \u2014 Exploded CAD", "desc": "9-part 3D-printable consumer organizer detailing snap-fit tolerances, pull-out trays & hinged shells", "meta": "Exploded CAD \u00b7 3D Print STL \u00b7 STEP / STL / Blender"}, {"idx": 45, "cat": "04", "src": "04_Automotive_Industrial_CAD/32_Articulated_Lamp_Arm_Joint_CAD.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/32_Articulated_Lamp_Arm_Joint_CAD.webp", "title": "Articulated Lamp Arm \u2014 Joint CAD", "desc": "High-precision pivot joints, ribbed truss linkage, and clean fillets prepared for rapid prototyping", "meta": "Mechanical CAD \u00b7 Prototyping \u00b7 FreeCAD / STEP / Blender"}, {"idx": 46, "cat": "01", "src": "01_Interior_ArchViz/06_Minimalist_Curved_Living_Vista.jpg", "thumb": "thumbs_webp/01_Interior_ArchViz/06_Minimalist_Curved_Living_Vista.webp", "title": "Minimalist Curved Living Room Vista", "desc": "Soft plaster architectural arches paired with indirect cove lighting, oak flooring & custom linen seating", "meta": "ArchViz \u00b7 Architectural Curves \u00b7 Blender / 3ds Max / Cycles"}, {"idx": 47, "cat": "03", "src": "03_3D_Print_Sculpt_Art/16_Chibi_Figurine_4View_Turnaround.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/16_Chibi_Figurine_4View_Turnaround.webp", "title": "15cm Chibi Figurine \u2014 4-View Orthographic", "desc": "Front, back & side orthographic sculpt sheet verifying hair silhouette balance, skirt pleats & solid base pegs", "meta": "3D Print STL \u00b7 Turnaround Proof \u00b7 ZBrush / Blender / Manifold STL"}, {"idx": 48, "cat": "03", "src": "03_3D_Print_Sculpt_Art/20_Ornamental_Pavilion_Studio_Clay.jpg", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/20_Ornamental_Pavilion_Studio_Clay.webp", "title": "Ornamental Pavilion \u2014 Unshaded Studio Clay", "desc": "Matte clay geometry pass proving crisp roof-tile layering, cloud carvings & intricate lattice modeling", "meta": "Geometry Proof \u00b7 Clay Turntable \u00b7 Blender 5.3 Cycles / Clay Pass"}, {"idx": 49, "cat": "04", "src": "04_Automotive_Industrial_CAD/30_Cabinet_Safety_Latch_Installed.jpg", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/30_Cabinet_Safety_Latch_Installed.webp", "title": "Cabinet Safety Latch \u2014 Installed State", "desc": "Assembled verification view confirming flush mounting plate alignment, spring hook engagement & screw clearance", "meta": "Mechanical CAD \u00b7 Assembly Fit \u00b7 FreeCAD / STEP / Blender Cycles"}, {"idx": 50, "cat": "sheets", "src": "Showcase_Sheets/00_Master_Portfolio_Overview.png", "thumb": "thumbs_webp/Showcase_Sheets/00_Master_Portfolio_Overview.webp", "title": "Master Portfolio Overview v4 (2K Sheet)", "desc": "Curated 6-discipline flagship sheet: Oval Gallery, 15m Broadcast Stage, Hypercar V12, 11-Layer CAD, Game PBR Mailbox & ISO A3 Blueprint", "meta": "2K Showcase Sheet \u00b7 Master Overview \u00b7 2400 \u00d7 1500 PNG \u00b7 Click to Inspect Full 2K Sheet"}, {"idx": 51, "cat": "sheets", "src": "Showcase_Sheets/01_ArchViz_Interior_Showcase.png", "thumb": "thumbs_webp/Showcase_Sheets/01_ArchViz_Interior_Showcase.webp", "title": "ArchViz & Hospitality Interiors (2K Sheet)", "desc": "Classical Oval Gallery, gilded fireplace detail, 3.3m spiral GRG pavilion, double-height villa, Scandinavian staging & zen suite", "meta": "2K Showcase Sheet \u00b7 Track A ArchViz \u00b7 2400 \u00d7 1500 PNG \u00b7 Click to Inspect Full 2K Sheet"}, {"idx": 52, "cat": "sheets", "src": "Showcase_Sheets/02_Commercial_Retail_Civil_Showcase.png", "thumb": "thumbs_webp/Showcase_Sheets/02_Commercial_Retail_Civil_Showcase.webp", "title": "Stage, Parametric Facade & Civil 3D (2K Sheet)", "desc": "15m LED broadcast stage, 11,384-hole curved concrete wall, spiral GRG atrium, trade booth & hydroelectric dam X-Ray BIM cutaway", "meta": "2K Showcase Sheet \u00b7 Stage & Civil 3D \u00b7 2400 \u00d7 1500 PNG \u00b7 Click to Inspect Full 2K Sheet"}, {"idx": 53, "cat": "sheets", "src": "Showcase_Sheets/03_3D_Print_Sculpt_Showcase.png", "thumb": "thumbs_webp/Showcase_Sheets/03_3D_Print_Sculpt_Showcase.webp", "title": "3D Print STL & Relief Carving (2K Sheet)", "desc": "Swan-Lake ballerina collectible, 60mm high-relief CNC plaque, 470k-vert koi relief, chibi figurine & bronze wave trophy", "meta": "2K Showcase Sheet \u00b7 STL & CNC Relief \u00b7 2400 \u00d7 1500 PNG \u00b7 Click to Inspect Full 2K Sheet"}, {"idx": 54, "cat": "sheets", "src": "Showcase_Sheets/04_Automotive_Industrial_CAD_Showcase.png", "thumb": "thumbs_webp/Showcase_Sheets/04_Automotive_Industrial_CAD_Showcase.webp", "title": "Hardware DFM, Auto & Mech CAD (2K Sheet)", "desc": "11-layer smart hardware BOM, 90\u00b0 cutaway DFM, CNC dual-pivot 7-part STEP, acrylic optical CAD & V12 hypercar wireframe", "meta": "2K Showcase Sheet \u00b7 Mechanical CAD \u00b7 2400 \u00d7 1500 PNG \u00b7 Click to Inspect Full 2K Sheet"}, {"idx": 55, "cat": "sheets", "src": "Showcase_Sheets/05_Game_PBR_CAD_Drawings_Showcase.png", "thumb": "thumbs_webp/Showcase_Sheets/05_Game_PBR_CAD_Drawings_Showcase.webp", "title": "Game PBR, 2D Shop Drawings & Die-Cuts (2K Sheet)", "desc": "4k-tri normal-baked vintage mailbox + outdoor PBR test, ISO A3 glass railing blueprint & 1:1 structural packaging die-cut", "meta": "2K Showcase Sheet \u00b7 Track B & C Proof \u00b7 2400 \u00d7 1500 PNG \u00b7 Click to Inspect Full 2K Sheet"}];
+const GALLERY_ITEMS = [{"idx": 0, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/09_Classical_Oval_Gallery_Broadcast_Studio.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/09_Classical_Oval_Gallery_Broadcast_Studio.webp", "title": "Classical Oval Gallery Broadcast Studio", "desc": "Curved neoclassical 13-frame portrait gallery with gilded fireplace, bronze busts & custom walnut podcast desk", "meta": "ArchViz \u00b7 Heritage Interior \u00b7 Blender 5.3 Cycles / 3ds Max"}, {"idx": 1, "cat": "02", "src": "thumbs_webp/hd_protected/02_Commercial_Retail_Civil/15_Octagonal_LED_Broadcast_Stage_IceCastle.webp", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/15_Octagonal_LED_Broadcast_Stage_IceCastle.webp", "title": "15m Octagonal 5-Screen LED Broadcast Stage", "desc": "15.0m x 10.2m TV studio stage set with overhead diamond lighting truss, sculpted ice castle & volumetric beams", "meta": "Broadcast Stage \u00b7 Experiential 3D \u00b7 Blender 5.3 Cycles / SKP / CAD"}, {"idx": 2, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/33_Smart_Thermal_Device_11Layer_Exploded_CAD.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/33_Smart_Thermal_Device_11Layer_Exploded_CAD.webp", "title": "Smart Thermal Device: 11-Layer Exploded CAD", "desc": "15-part consumer electronics DFM assembly detailing SMD PCB, battery cradle, fan rotor, gaskets & brass heating cup", "meta": "Consumer Hardware \u00b7 Exploded CAD \u00b7 FreeCAD / STEP / STL / Cycles"}, {"idx": 3, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/47_BD05_Unity_Humanoid_Character_Rig_Breakdown.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/47_BD05_Unity_Humanoid_Character_Rig_Breakdown.webp", "title": "Case Study: Unity Humanoid Character Rig & Quad Topology", "desc": "4-stage game character pipeline: stylized 2K PBR fur hero, clean all-quad topology, Unity Humanoid rig & weight-painted action pose", "meta": "Game Character \u00b7 Unity Humanoid Rig \u00b7 Blender 5.3 / Unity Rig / FBX / GLB"}, {"idx": 4, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/48_Wearable_Exoskeleton_Hardware_Assembly.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/48_Wearable_Exoskeleton_Hardware_Assembly.webp", "title": "Wearable Lower-Limb Exoskeleton Hardware Assembly", "desc": "Multi-part ergonomic robotics harness with hip actuator housings, adjustable webbing buckles, padded thigh/ankle cuffs & watertight STL parts", "meta": "Wearable Robotics \u00b7 Hardware Assembly \u00b7 Blender 5.3 Cycles / CAD / 16 STLs"}, {"idx": 5, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/50_AETHER45_Mechanical_Watch_STEP_CAD.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/50_AETHER45_Mechanical_Watch_STEP_CAD.webp", "title": "AETHER-45 Mechanical Watch: STEP CAD & Sapphire Macro", "desc": "Original parametric timepiece modeled natively in CAD with hex bezel bolts, integrated bracelet lugs, knurled crown & blued steel hands", "meta": "Precision Horology \u00b7 Parametric STEP CAD \u00b7 FreeCAD / STEP / Blender Cycles 4K"}, {"idx": 6, "cat": "06", "src": "thumbs_webp/hd_protected/06_2D_CAD_Drawings_and_Packaging/49_Optical_Resin_Botanical_GoldLeaf_Art.webp", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/49_Optical_Resin_Botanical_GoldLeaf_Art.webp", "title": "Optical Resin Botanical Gold-Leaf & Pearl Art Object", "desc": "High-refraction transparent block encapsulating delicate gilded fern geometry, suspended micro-crystals & pearl beads with STEP/DXF specs", "meta": "Luxury Product CGI \u00b7 Optical Caustics \u00b7 Blender 5.3 Cycles / STEP / STL / DXF"}, {"idx": 7, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/51_Spring_Retractable_Cable_Organizer_CAD.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/51_Spring_Retractable_Cable_Organizer_CAD.webp", "title": "Spring-Retractable Cable Organizer: Exploded CAD", "desc": "Precision 7-part retractable reel assembly proving flat-coil torsion spring pocket, split spools, ribbed slide gate & snap-fit housing tolerances", "meta": "Consumer Mechanism \u00b7 Exploded STEP \u00b7 FreeCAD / STEP / Live 0.5MB GLB"}, {"idx": 8, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/52_CNC_Dual_Pivot_StopPin_Macro.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/52_CNC_Dual_Pivot_StopPin_Macro.webp", "title": "CNC Dual-Pivot Hardware: Counterbore & Stop-Pin Macro", "desc": "Close-up verification of anodized stepped bevels, chamfered lightening pockets, counterbored pivot seats & blade stop-pin contact geometry", "meta": "CNC Precision \u00b7 Macro Tolerance Proof \u00b7 FreeCAD / STEP / CNC Tolerance QA"}, {"idx": 9, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/34_Smart_Thermal_Device_90Deg_Cutaway_DFM.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/34_Smart_Thermal_Device_90Deg_Cutaway_DFM.webp", "title": "Smart Thermal Device: 90\u00b0 Section Cutaway", "desc": "Engineering quarter-section proving uniform wall thickness, snap-wall ribs, thermal air path & bayonet tolerance", "meta": "DFM Cutaway \u00b7 Mechanical CAD \u00b7 FreeCAD / STEP / Blender Cycles"}, {"idx": 10, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/40_BD01_Game_Ready_PBR_Mailbox_Breakdown.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/40_BD01_Game_Ready_PBR_Mailbox_Breakdown.webp", "title": "Case Study: Game-Ready PBR Mailbox Breakdown", "desc": "Zero-AI 3-stage pipeline proof: ~4k-tri low-poly normal bake -> 2K weathered PBR -> outdoor daylight validation", "meta": "Game PBR \u00b7 Anti-AI Breakdown \u00b7 Blender / High-to-Low Bake / 2K PBR"}, {"idx": 11, "cat": "06", "src": "thumbs_webp/hd_protected/06_2D_CAD_Drawings_and_Packaging/44_ISO_A3_Frameless_Glass_Railing_Shop_Drawing.webp", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/44_ISO_A3_Frameless_Glass_Railing_Shop_Drawing.webp", "title": "ISO A3 Frameless Glass Railing Shop Drawing", "desc": "Coordinated Plan (1:50), 32\u00b0 Stair Elevation (1:35), Section A-A wrench clearance detail & synchronized cut list", "meta": "2D Shop Drawing \u00b7 Architectural CAD \u00b7 AutoCAD DXF / ISO A3 Vector PDF"}, {"idx": 12, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/41_BD02_Consumer_Hardware_DFM_Breakdown.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/41_BD02_Consumer_Hardware_DFM_Breakdown.webp", "title": "Case Study: Consumer Hardware DFM Breakdown", "desc": "3-stage mechanical proof: ergonomic studio hero -> 11-layer internal exploded BOM -> 90\u00b0 quarter-section cutaway", "meta": "Hardware DFM \u00b7 Engineering Breakdown \u00b7 FreeCAD / STEP / STL / Cycles"}, {"idx": 13, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/42_BD03_Dual_Pivot_CNC_Mechanism_Breakdown.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/42_BD03_Dual_Pivot_CNC_Mechanism_Breakdown.webp", "title": "Case Study: CNC Dual-Pivot Mechanism Breakdown", "desc": "72 STEP iterations of a 7-part sandwich balisong trainer verifying counterbored pivot pockets & stop-pin kinematics", "meta": "Precision CNC \u00b7 Kinematic Breakdown \u00b7 FreeCAD / OCCT / STEP / Cycles"}, {"idx": 14, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/43_BD04_Luxury_Packaging_DieCut_Breakdown.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/43_BD04_Luxury_Packaging_DieCut_Breakdown.webp", "title": "Case Study: Luxury Packaging & 1:1 Die-Cut", "desc": "Factory-certified >=2.5mm knife-gap 1:1 die-cut (.DXF/.SVG) synchronized with 3-piece exploded & bedside Cycles hero", "meta": "Structural Packaging \u00b7 Die-Cut CAD \u00b7 Python CAD / DXF / SVG / Cycles"}, {"idx": 15, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/11_Sculptural_Spiral_GRG_Pavilion_Column.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/11_Sculptural_Spiral_GRG_Pavilion_Column.webp", "title": "3.3m Sculptural Spiral GRG Pavilion Column", "desc": "Sweeping monolithic architectural plaster ribbon rising into a backlit ceiling oculus with recessed display alcove", "meta": "Parametric Architecture \u00b7 Hospitality \u00b7 Blender 5.3 Cycles / OBJ / STL"}, {"idx": 16, "cat": "02", "src": "thumbs_webp/hd_protected/02_Commercial_Retail_Civil/16_Parametric_Perforated_Concrete_Wall_11384Holes.webp", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/16_Parametric_Perforated_Concrete_Wall_11384Holes.webp", "title": "11,384-Hole Parametric Curved Concrete Wall", "desc": "Computational facade (R=9000mm/8600mm, \u00d85mm & \u00d83mm radial apertures, >=5.60mm min web) delivered in DXF/DWG/3DM", "meta": "Computational CAD \u00b7 Parametric Facade \u00b7 Python CAD / Rhino 3DM / DXF / DWG"}, {"idx": 17, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/23_Swan_Lake_Ballerina_Collectible_STL.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/23_Swan_Lake_Ballerina_Collectible_STL.webp", "title": "Swan-Lake Ballerina Collectible Figurine", "desc": "Watertight resin-ready sculpture featuring layered feather tutu, delicate hands, ankle-strap pointe shoes & plinth", "meta": "3D Print STL \u00b7 Fine Art Sculpt \u00b7 ZBrush / Blender / Manifold STL"}, {"idx": 18, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/38_Game_Ready_Vintage_Mailbox_2K_PBR.webp", "title": "Vintage Wall-Mounted Mailbox: 2K PBR Hero", "desc": "Game-ready ~4,000-tri prop featuring 5-year layered paint chips, oxidation & surface pitting at 1024px/m texel", "meta": "Game-Ready Prop \u00b7 2K PBR \u00b7 Blender / Marmoset 4 / FBX / GLB / 2K PBR"}, {"idx": 19, "cat": "05", "src": "thumbs_webp/hd_protected/05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.webp", "thumb": "thumbs_webp/05_Game_PBR_and_Breakdowns/39_Game_Ready_Mailbox_4kTri_Wireframe_Bake.webp", "title": "Vintage Mailbox: 4k-Tri Wireframe & Normal Bake", "desc": "Optimized low-poly game topology demonstrating crisp high-to-low baked lettering, bevels & surface relief", "meta": "Game Topology \u00b7 Normal Bake Proof \u00b7 Blender / FBX / UV Unwrap"}, {"idx": 20, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/10_Classical_Fireplace_Gilded_Detail.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/10_Classical_Fireplace_Gilded_Detail.webp", "title": "Heritage Fireplace & Gilded Sculpture Detail", "desc": "Macro architectural lookdev study balancing carved limestone, antique gold leaf scrollwork & dark patinated bronze", "meta": "ArchViz \u00b7 Material & Lighting Study \u00b7 Blender 5.3 Cycles / 3ds Max"}, {"idx": 21, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/24_High_Relief_Bodhisattva_Medallion_CNC_STL.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/24_High_Relief_Bodhisattva_Medallion_CNC_STL.webp", "title": "60mm High-Relief Medallion Plaque (CNC/STL)", "desc": "Deep 20mm sculpted relief framed by R25mm rounded bevels, engineered for 3/5-axis CNC relief milling & resin printing", "meta": "CNC Relief \u00b7 Watertight STL \u00b7 ZBrush / Blender / STEP / STL"}, {"idx": 22, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/35_Dual_Pivot_CNC_Trainer_Exploded_STEP.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/35_Dual_Pivot_CNC_Trainer_Exploded_STEP.webp", "title": "CNC Dual-Pivot Balisong Trainer: 7-Part CAD", "desc": "Precision sandwich construction with anodized stepped grip scales, liners, spacers & stop-pin mechanical clearances", "meta": "Precision CNC \u00b7 Mechanical CAD \u00b7 FreeCAD / 72 STEP Revisions / STL"}, {"idx": 23, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/36_Translucent_Acrylic_Sandscape_CAD_Hero.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/36_Translucent_Acrylic_Sandscape_CAD_Hero.webp", "title": "Translucent Acrylic Optical Sandscape Frame", "desc": "Multi-body industrial product CAD certified to 0.0000mm\u00b3 boundary violation against client master STEP envelope", "meta": "Industrial Product \u00b7 Optical CAD \u00b7 FreeCAD / OCCT / STEP / Cycles"}, {"idx": 24, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/37_Handheld_Shell_Translucent_PCB_Clearance.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/37_Handheld_Shell_Translucent_PCB_Clearance.webp", "title": "Handheld Ergonomic Shell: PCB Clearance Audit", "desc": "Class-A C2 surface reconstruction overlaid with internal PCB & connector stack-up verifying >=2.0mm wall clearance", "meta": "Enclosure DFM \u00b7 PCB Clearance \u00b7 Rhino / FreeCAD / STEP / STL"}, {"idx": 25, "cat": "06", "src": "thumbs_webp/hd_protected/06_2D_CAD_Drawings_and_Packaging/45_Luxury_Diffuser_Packaging_1to1mm_DieCut_EN.webp", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/45_Luxury_Diffuser_Packaging_1to1mm_DieCut_EN.webp", "title": "1:1 mm Luxury Diffuser Packaging Die-Cut", "desc": "4-part paperboard + separate 1.6mm oil-pad blueprint with zero rollback spikes & >=2.5mm steel-rule knife clearance", "meta": "Structural Packaging \u00b7 1:1 DXF/SVG \u00b7 Python CAD / DXF / SVG / PDF"}, {"idx": 26, "cat": "06", "src": "thumbs_webp/hd_protected/06_2D_CAD_Drawings_and_Packaging/46_Luxury_Hotel_Crystal_Diffuser_Packaging_Hero.webp", "thumb": "thumbs_webp/06_2D_CAD_Drawings_and_Packaging/46_Luxury_Hotel_Crystal_Diffuser_Packaging_Hero.webp", "title": "Luxury Hotel Crystal Diffuser Packaging: Hero", "desc": "Functional hospitality packaging doubling as a bedside crystal & 2ml essential oil diffuser vessel", "meta": "Packaging Design \u00b7 Cycles Product CGI \u00b7 Blender 5.3 Cycles / DXF / OBJ"}, {"idx": 27, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/23_Concept_Hypercar_V12_Studio_Hero.webp", "title": "Concept Hypercar V12: Studio Hero", "desc": "Futuristic Vision GT supercar modeled with carbon monocoque, floating fenders & custom studio lighting", "meta": "Automotive 3D \u00b7 Cycles Studio \u00b7 Blender 5.3 Cycles / PBR"}, {"idx": 28, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/24_Concept_Hypercar_V12_Wireframe.webp", "title": "Hypercar V12: Clay & Quad Wireframe", "desc": "Studio clay and clean quad topology wireframe overlay verifying production hard-surface edge flow & aero paneling", "meta": "Topology Proof \u00b7 Wireframe \u00b7 Blender 5.3 Cycles"}, {"idx": 29, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/25_Concept_Hypercar_V12_Exploded.webp", "title": "Hypercar V12: 42-Part Exploded Assembly", "desc": "42-part exploded automotive engineering view displaying cockpit, canopy, suspension & rear diffuser", "meta": "Exploded 3D \u00b7 Hard-Surface \u00b7 Blender 5.3 Cycles / GLB"}, {"idx": 30, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/01_Luxury_Villa_Living_DoubleHeight.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/01_Luxury_Villa_Living_DoubleHeight.webp", "title": "Double-Height Luxury Villa Living", "desc": "Photorealistic residential interior visualization featuring travertine stone paneling, recessed warm lighting & mezzanine", "meta": "ArchViz \u00b7 Interior Rendering \u00b7 3ds Max / Blender / Cycles"}, {"idx": 31, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/02_Luxury_Villa_Courtyard_Living.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/02_Luxury_Villa_Courtyard_Living.webp", "title": "Villa Living & Tropical Courtyard", "desc": "Warm minimalist architectural rendering with natural daylight balance and custom millwork", "meta": "ArchViz \u00b7 Interior Rendering \u00b7 3ds Max / Blender / PBR"}, {"idx": 32, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/03_Luxury_Villa_Dining_Kitchen.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/03_Luxury_Villa_Dining_Kitchen.webp", "title": "Modern Dining & Travertine Island", "desc": "High-end dining room and kitchen island visualization with sculpted stone and fabric shaders", "meta": "ArchViz \u00b7 Kitchen & Dining \u00b7 3ds Max / V-Ray / Corona"}, {"idx": 33, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/04_Minimalist_Apartment_Living.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/04_Minimalist_Apartment_Living.webp", "title": "Minimalist Apartment Virtual Staging", "desc": "Real-estate interior visualization converting raw space into bright Scandinavian living area", "meta": "Virtual Staging \u00b7 ArchViz \u00b7 Blender / 3ds Max / PBR"}, {"idx": 34, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/05_Minimalist_Open_Kitchen_Stairs.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/05_Minimalist_Open_Kitchen_Stairs.webp", "title": "Open Kitchen & Glass Staircase", "desc": "Clean contemporary cabinetry, integrated appliances, and illuminated architectural stair detail", "meta": "ArchViz \u00b7 Interior Design \u00b7 Blender / 3ds Max"}, {"idx": 35, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/07_Zen_Wellness_Suite_Overview.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/07_Zen_Wellness_Suite_Overview.webp", "title": "Zen Wellness & Sound-Healing Suite", "desc": "Hospitality interior visualization with arched meditation platform, sheer drapery & ambient candlelight", "meta": "Hospitality \u00b7 Commercial Interior \u00b7 3ds Max / Blender"}, {"idx": 36, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/08_Zen_Meditation_Alcove_Detail.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/08_Zen_Meditation_Alcove_Detail.webp", "title": "Meditation Alcove & Fluted Glass", "desc": "Close-up material study featuring metallic singing bowls, fluted glass cabinetry, and warm indirect lighting", "meta": "Interior Detail \u00b7 Lighting Study \u00b7 3ds Max / Blender"}, {"idx": 37, "cat": "02", "src": "thumbs_webp/hd_protected/02_Commercial_Retail_Civil/10_Kitchen_Appliances_Retail_Booth.webp", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/10_Kitchen_Appliances_Retail_Booth.webp", "title": "Built-In Kitchen Appliances Booth", "desc": "Modular trade-show & showroom display unit featuring ovens, hoods, induction hobs & pull-out demos", "meta": "Trade Booth \u00b7 Product Display \u00b7 Blender / Cycles / PBR"}, {"idx": 38, "cat": "02", "src": "thumbs_webp/hd_protected/02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.webp", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/13_Hydroelectric_Dam_Civil_3D.webp", "title": "Hydroelectric Dam: Civil 3D Model", "desc": "Large-scale civil engineering visualization with stepped concrete spillway, terraced slope & penstock", "meta": "Civil Engineering \u00b7 Digital Twin \u00b7 Blender / CAD / FBX"}, {"idx": 39, "cat": "02", "src": "thumbs_webp/hd_protected/02_Commercial_Retail_Civil/14_Hydroelectric_Dam_XRay_Gallery.webp", "thumb": "thumbs_webp/02_Commercial_Retail_Civil/14_Hydroelectric_Dam_XRay_Gallery.webp", "title": "Dam X-Ray Internal Gallery Cutaway", "desc": "Translucent structural cutaway revealing multi-level underground inspection corridors & elevation shafts", "meta": "BIM \u00b7 Engineering Cutaway \u00b7 Blender / Cycles / FBX"}, {"idx": 40, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/17_Ornate_Koi_Relief_Sculpt.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/17_Ornate_Koi_Relief_Sculpt.webp", "title": "Ornate Koi High-Detail Relief", "desc": "470k-vertex organic sculpting with layered scales, beaded trim, and flowing fins optimized for 3D printing", "meta": "Organic Sculpt \u00b7 3D Print STL \u00b7 ZBrush / Blender"}, {"idx": 41, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/18_Ornate_Koi_Fin_Macro_Detail.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/18_Ornate_Koi_Fin_Macro_Detail.webp", "title": "Ornate Koi: Macro Fin Detail", "desc": "Macro sculpting detail showcasing raised pearl beads, floral engraving, and multi-layered tail topology", "meta": "Macro Sculpt \u00b7 3D Print STL \u00b7 ZBrush / Blender"}, {"idx": 42, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/15_Chibi_Anime_Figurine_3View.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/15_Chibi_Anime_Figurine_3View.webp", "title": "15cm Collectible Chibi Figurine", "desc": "Watertight, resin 3D-print ready anime character sculpt with fine hair accessories and sculpted skirt", "meta": "3D Print STL \u00b7 Character Sculpt \u00b7 ZBrush / Blender"}, {"idx": 43, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/19_Ornamental_Pavilion_Kiosk_Render.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/19_Ornamental_Pavilion_Kiosk_Render.webp", "title": "Ornamental Pavilion Kiosk: Hero", "desc": "Detailed festival pavilion with sculpted roof koi, gilded cloud reliefs, glowing lanterns & silk drapery", "meta": "3D Environment \u00b7 Prop Asset \u00b7 Blender / Cycles / PBR"}, {"idx": 44, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/21_Illuminated_Lotus_Koi_Walkway.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/21_Illuminated_Lotus_Koi_Walkway.webp", "title": "Illuminated Lotus & Koi Walkway", "desc": "Commercial festival architectural installation with translucent backlit shaders & nocturnal lighting", "meta": "3D Environment \u00b7 Installation \u00b7 Blender / Cycles"}, {"idx": 45, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/22_Sculptural_Bronze_Award_Trophy.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/22_Sculptural_Bronze_Award_Trophy.webp", "title": "Sculptural Wave-Boat Bronze Award", "desc": "Watertight 3D-printable sculptural trophy rendered in brushed champagne bronze on dark gallery studio", "meta": "Sculptural 3D \u00b7 Cycles Render \u00b7 ZBrush / Blender Cycles / STL"}, {"idx": 46, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/26_CNC_Housing_Reverse_Eng_CAD.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/26_CNC_Housing_Reverse_Eng_CAD.webp", "title": "Reverse-Engineered CNC Housing CAD", "desc": "Precision 2-part mating mechanical housing rebuilt from 3D scan into parametric STEP solids", "meta": "Reverse Engineering \u00b7 STEP CAD \u00b7 STEP / FreeCAD / Blender Cycles"}, {"idx": 47, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/27_Smart_Robot_Desk_Lamp_PBR_Hero.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/27_Smart_Robot_Desk_Lamp_PBR_Hero.webp", "title": "Smart Robot Desk Lamp: PBR Hero", "desc": "Consumer electronics product design with matte ceramic housing, brushed aluminum arm & glowing LED visor", "meta": "Industrial Product \u00b7 Cycles PBR \u00b7 Blender 5.3 Cycles / CAD"}, {"idx": 48, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/28_Organic_Ripple_Ceramic_Tray_Hero.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/28_Organic_Ripple_Ceramic_Tray_Hero.webp", "title": "Organic Wave-Ripple Ceramic Tray", "desc": "Minimalist luxury homeware featuring Class-A staggered petal ripples in high-gloss obsidian glaze", "meta": "Product Surfacing \u00b7 Cycles PBR \u00b7 Rhino / Blender Cycles / STL"}, {"idx": 49, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/29_Cabinet_Safety_Latch_Exploded.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/29_Cabinet_Safety_Latch_Exploded.webp", "title": "Safety Latch: Exploded BOM View", "desc": "Functional engineering CAD assembly showcasing torsion spring, steel pivot pin & countersunk fasteners", "meta": "Mechanical CAD \u00b7 DFM Ready \u00b7 FreeCAD / STEP / Blender"}, {"idx": 50, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/31_Modular_Capsule_Organizer_Exploded.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/31_Modular_Capsule_Organizer_Exploded.webp", "title": "Modular Capsule: Exploded CAD", "desc": "9-part 3D-printable consumer organizer detailing snap-fit tolerances, pull-out trays & hinged shells", "meta": "Exploded CAD \u00b7 3D Print STL \u00b7 STEP / STL / Blender"}, {"idx": 51, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/32_Articulated_Lamp_Arm_Joint_CAD.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/32_Articulated_Lamp_Arm_Joint_CAD.webp", "title": "Articulated Lamp Arm: Joint CAD", "desc": "High-precision pivot joints, ribbed truss linkage, and clean fillets prepared for rapid prototyping", "meta": "Mechanical CAD \u00b7 Prototyping \u00b7 FreeCAD / STEP / Blender"}, {"idx": 52, "cat": "01", "src": "thumbs_webp/hd_protected/01_Interior_ArchViz/06_Minimalist_Curved_Living_Vista.webp", "thumb": "thumbs_webp/01_Interior_ArchViz/06_Minimalist_Curved_Living_Vista.webp", "title": "Minimalist Curved Living Room Vista", "desc": "Soft plaster architectural arches paired with indirect cove lighting, oak flooring & custom linen seating", "meta": "ArchViz \u00b7 Architectural Curves \u00b7 Blender / 3ds Max / Cycles"}, {"idx": 53, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/16_Chibi_Figurine_4View_Turnaround.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/16_Chibi_Figurine_4View_Turnaround.webp", "title": "15cm Chibi Figurine: 4-View Orthographic", "desc": "Front, back & side orthographic sculpt sheet verifying hair silhouette balance, skirt pleats & solid base pegs", "meta": "3D Print STL \u00b7 Turnaround Proof \u00b7 ZBrush / Blender / Manifold STL"}, {"idx": 54, "cat": "03", "src": "thumbs_webp/hd_protected/03_3D_Print_Sculpt_Art/20_Ornamental_Pavilion_Studio_Clay.webp", "thumb": "thumbs_webp/03_3D_Print_Sculpt_Art/20_Ornamental_Pavilion_Studio_Clay.webp", "title": "Ornamental Pavilion: Unshaded Studio Clay", "desc": "Matte clay geometry pass proving crisp roof-tile layering, cloud carvings & intricate lattice modeling", "meta": "Geometry Proof \u00b7 Clay Turntable \u00b7 Blender 5.3 Cycles / Clay Pass"}, {"idx": 55, "cat": "04", "src": "thumbs_webp/hd_protected/04_Automotive_Industrial_CAD/30_Cabinet_Safety_Latch_Installed.webp", "thumb": "thumbs_webp/04_Automotive_Industrial_CAD/30_Cabinet_Safety_Latch_Installed.webp", "title": "Cabinet Safety Latch: Installed State", "desc": "Assembled verification view confirming flush mounting plate alignment, spring hook engagement & screw clearance", "meta": "Mechanical CAD \u00b7 Assembly Fit \u00b7 FreeCAD / STEP / Blender Cycles"}, {"idx": 56, "cat": "sheets", "src": "thumbs_webp/hd_protected/Showcase_Sheets/00_Master_Portfolio_Overview_v6.webp", "thumb": "thumbs_webp/Showcase_Sheets/00_Master_Portfolio_Overview_v6.webp", "title": "Master Portfolio Overview v6 (8-Discipline 2K Sheet)", "desc": "Curated 8-discipline flagship sheet: Oval Gallery, 15m LED Stage, Wearable Exoskeleton, AETHER-45 Watch CAD, 11-Layer DFM, Unity Rigged Character, Optical Resin CGI & ISO A3 Blueprint", "meta": "2K Showcase Sheet \u00b7 Master Overview \u00b7 2400 x 1500 View-Protected Sheet \u00b7 Click to Inspect 200%"}, {"idx": 57, "cat": "sheets", "src": "thumbs_webp/hd_protected/Showcase_Sheets/01_ArchViz_Interior_Showcase.webp", "thumb": "thumbs_webp/Showcase_Sheets/01_ArchViz_Interior_Showcase.webp", "title": "ArchViz & Hospitality Interiors (2K Sheet)", "desc": "Classical Oval Gallery, gilded fireplace detail, 3.3m spiral GRG pavilion, double-height villa, Scandinavian staging & zen suite", "meta": "2K Showcase Sheet \u00b7 Track A ArchViz \u00b7 2400 x 1500 View-Protected Sheet \u00b7 Click to Inspect 200%"}, {"idx": 58, "cat": "sheets", "src": "thumbs_webp/hd_protected/Showcase_Sheets/02_Commercial_Retail_Civil_Showcase.webp", "thumb": "thumbs_webp/Showcase_Sheets/02_Commercial_Retail_Civil_Showcase.webp", "title": "Stage, Parametric Facade & Civil 3D (2K Sheet)", "desc": "15m LED broadcast stage, 11,384-hole curved concrete wall, spiral GRG atrium, trade booth & hydroelectric dam X-Ray BIM cutaway", "meta": "2K Showcase Sheet \u00b7 Stage & Civil 3D \u00b7 2400 x 1500 View-Protected Sheet \u00b7 Click to Inspect 200%"}, {"idx": 59, "cat": "sheets", "src": "thumbs_webp/hd_protected/Showcase_Sheets/03_3D_Print_Sculpt_Showcase.webp", "thumb": "thumbs_webp/Showcase_Sheets/03_3D_Print_Sculpt_Showcase.webp", "title": "3D Print STL & Relief Carving (2K Sheet)", "desc": "Swan-Lake ballerina collectible, 60mm high-relief CNC plaque, 470k-vert koi relief, chibi figurine & bronze wave trophy", "meta": "2K Showcase Sheet \u00b7 STL & CNC Relief \u00b7 2400 x 1500 View-Protected Sheet \u00b7 Click to Inspect 200%"}, {"idx": 60, "cat": "sheets", "src": "thumbs_webp/hd_protected/Showcase_Sheets/04_Automotive_Industrial_CAD_Showcase.webp", "thumb": "thumbs_webp/Showcase_Sheets/04_Automotive_Industrial_CAD_Showcase.webp", "title": "Hardware DFM, Auto & Mech CAD (2K Sheet)", "desc": "11-layer smart hardware BOM, 90\u00b0 cutaway DFM, CNC dual-pivot 7-part STEP, acrylic optical CAD & V12 hypercar wireframe", "meta": "2K Showcase Sheet \u00b7 Mechanical CAD \u00b7 2400 x 1500 View-Protected Sheet \u00b7 Click to Inspect 200%"}, {"idx": 61, "cat": "sheets", "src": "thumbs_webp/hd_protected/Showcase_Sheets/05_Game_PBR_CAD_Drawings_Showcase.webp", "thumb": "thumbs_webp/Showcase_Sheets/05_Game_PBR_CAD_Drawings_Showcase.webp", "title": "Game PBR, 2D Shop Drawings & Die-Cuts (2K Sheet)", "desc": "4k-tri normal-baked vintage mailbox + outdoor PBR test, ISO A3 glass railing blueprint & 1:1 structural packaging die-cut", "meta": "2K Showcase Sheet \u00b7 Track B & C Proof \u00b7 2400 x 1500 View-Protected Sheet \u00b7 Click to Inspect 200%"}];
 let activeCat = 'all';
 let visibleIdxs = GALLERY_ITEMS.filter(x => x.cat !== 'sheets').map(x => x.idx);
 let currentLbPos = 0;
@@ -1335,23 +1485,34 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-function copyEmail() {
-  const email = 'ying103890@gmail.com';
+function copyText(txt, toastMsg) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(email).then(() => showToast('Copied: ' + email)).catch(() => fallbackCopy(email));
+    navigator.clipboard.writeText(txt).then(() => showToast(toastMsg)).catch(() => fallbackCopy(txt, toastMsg));
   } else {
-    fallbackCopy(email);
+    fallbackCopy(txt, toastMsg);
   }
 }
-function fallbackCopy(txt) {
+function fallbackCopy(txt, toastMsg) {
   const ta = document.createElement('textarea');
   ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); showToast('Copied: ' + txt); } catch(e) {}
+  try { document.execCommand('copy'); showToast(toastMsg); } catch(e) {}
   document.body.removeChild(ta);
+}
+function copyEmail() {
+  copyText('ying103890@gmail.com', 'Copied: ying103890@gmail.com');
+}
+function copyBriefTemplate() {
+  const tpl = [
+    'Hi Yu, quick project brief:',
+    '1. Deliverable & format (e.g. STEP/STL/GLB/FBX/4K Renders): ',
+    '2. Target size/poly budget & reference link: ',
+    '3. Target timeline & rough budget: '
+  ].join('\n');
+  copyText(tpl, 'Copied 3-line brief template. Paste into email!');
 }
 
 /* Showreel Chapter Seek + Active Highlight */
@@ -1375,7 +1536,7 @@ function seekReel(sec) {
   });
 })();
 
-/* Live 3D On-Demand Loader (Zero initial JS/GLB download, dual-CDN jsDelivr -> unpkg fallback) */
+/* Live 3D On-Demand Loader (Zero initial JS/GLB download, dual-CDN fallback) */
 let _mvScriptPromise = null;
 function ensureModelViewer() {
   if (customElements.get('model-viewer')) return Promise.resolve();
@@ -1421,7 +1582,7 @@ function activateModel(stageId) {
     stage.innerHTML = '';
     stage.appendChild(mv);
   }).catch(() => {
-    if (pill) pill.textContent = '3D WebGL viewer unavailable on this network — inspect HD views below';
+    if (pill) pill.textContent = '3D WebGL viewer unavailable on this network; inspect HD views below';
   });
 }
 function toggleRotate(stageId) {
@@ -1470,18 +1631,51 @@ document.querySelectorAll('[data-ba]').forEach(stage => {
   stage.addEventListener('pointercancel', () => { dragging = false; });
 });
 
-/* Portfolio Category Filtering */
-function filterCat(cat, btn) {
+/* Portfolio Category Filtering + URL Deep-Link Routing (#cat=04 etc.) */
+function filterCat(cat, btn, updateHash = true) {
   activeCat = cat;
-  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  const targetBtn = btn || document.querySelector('#portfolioFilters .fbtn[data-filter="' + cat + '"]');
+  document.querySelectorAll('#portfolioFilters .fbtn').forEach(b => b.classList.remove('active'));
+  if (targetBtn) targetBtn.classList.add('active');
   visibleIdxs = [];
   document.querySelectorAll('#portfolioGrid .card').forEach(c => {
     const isHidden = cat === 'all' ? c.dataset.cat === 'sheets' : c.dataset.cat !== cat;
     c.classList.toggle('hide', isHidden);
     if (!isHidden) visibleIdxs.push(Number(c.dataset.idx));
   });
+  if (updateHash && history.replaceState) {
+    const nextHash = cat === 'all' ? '#portfolio' : '#cat=' + cat;
+    history.replaceState(null, '', nextHash);
+  }
 }
+function jumpToCat(cat) {
+  filterCat(cat, null, true);
+  const el = document.getElementById('portfolio');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function applyHashRoute(scrollOnMatch) {
+  const h = (location.hash || '').toLowerCase();
+  if (h === '#live3d') {
+    const el = document.getElementById('live-3d');
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    return;
+  }
+  const m = h.match(/^#cat=([a-z0-9]+)$/i);
+  if (!m) return;
+  const cat = m[1].toLowerCase();
+  const btn = document.querySelector('#portfolioFilters .fbtn[data-filter="' + cat + '"]');
+  if (btn) {
+    filterCat(cat, btn, false);
+    if (scrollOnMatch) {
+      setTimeout(() => {
+        const el = document.getElementById('portfolio');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+  }
+}
+window.addEventListener('hashchange', () => applyHashRoute(true));
+applyHashRoute(true);
 
 /* Enhanced Engineering Lightbox */
 function renderLb() {
@@ -1527,9 +1721,9 @@ function closeLb() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+  if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'p')) {
     e.preventDefault();
-    showToast('Protected portfolio — media downloads are disabled');
+    showToast('Protected portfolio: media saving and printing are disabled');
     return;
   }
   const open = document.getElementById('lb').classList.contains('open');
