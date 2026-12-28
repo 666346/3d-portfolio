@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo · Docs-as-Code OpenAPI 3.1 &amp; CAD Verification Reference | Yu Chen</title>
+<meta name="description" content="Interactive Docs-as-Code OpenAPI 3.1 & 3D Geometry Verification API documentation sample with multi-language code switcher, live response simulator, system architecture SVG, and ISO 2768-mK tolerance spec.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%2338bdf8'%3EYC%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg-elev: #10151e;
+    --card: #131822;
+    --code-bg: #0c1018;
+    --border: #222b3b;
+    --border-strong: #324159;
+    --text: #f3f6fa;
+    --text-soft: #cbd5e1;
+    --muted: #8f9db3;
+    --bronze: #d4a373;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.13);
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(10, 12, 16, 0.92);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1380px; margin: 0 auto; padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-back {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+    font-size: 13px; font-weight: 700;
+  }
+  .brand-back .mark {
+    width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--cyan-soft); border: 1px solid rgba(56,189,248,0.45);
+    color: var(--cyan); font-family: var(--mono); font-size: 12px; font-weight: 800;
+  }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .search-input {
+    background: #131924; border: 1px solid var(--border-strong); color: #fff;
+    padding: 7px 12px; border-radius: 8px; font-size: 12.5px; width: 210px;
+  }
+  .search-input:focus { outline: none; border-color: var(--cyan); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none; border: 1px solid var(--border-strong);
+    background: #141a25; color: var(--text-soft); transition: all .15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn-accent { background: var(--cyan); color: #071019; border-color: transparent; }
+  .btn-accent:hover { filter: brightness(1.08); color: #071019; }
+
+  .mobile-toc {
+    display: none; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px;
+    padding: 8px 14px; border-top: 1px solid var(--border); background: #0d1119;
+  }
+  .mobile-toc a {
+    flex-shrink: 0; text-decoration: none; font-size: 12px; font-weight: 600;
+    color: var(--text-soft); background: #151c29; border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px;
+  }
+
+  .layout {
+    max-width: 1380px; margin: 0 auto; padding: 24px 20px 72px;
+    display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 26px; align-items: start;
+  }
+  .sidebar {
+    position: sticky; top: 74px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px;
+  }
+  .nav-group-title {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin: 12px 0 6px; font-weight: 700;
+  }
+  .nav-group-title:first-child { margin-top: 0; }
+  .sidebar a {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    text-decoration: none; color: var(--text-soft); font-size: 12.8px; font-weight: 600;
+    padding: 6px 9px; border-radius: 7px; margin-bottom: 2px;
+  }
+  .sidebar a:hover { background: rgba(56,189,248,0.1); color: #fff; }
+
+  .method {
+    font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .m-post { background: rgba(74,222,128,0.14); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .m-get  { background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+
+  .doc-main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .doc-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    min-width: 0; scroll-margin-top: 80px;
+  }
+  .doc-card.hidden-search { display: none; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 700; margin-bottom: 6px;
+  }
+  h1 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 850; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: 19px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+  p { color: var(--text-soft); font-size: 14px; margin-bottom: 10px; }
+  code {
+    font-family: var(--mono); font-size: 12.5px; color: var(--bronze);
+    background: rgba(212,163,115,0.1); padding: 1px 6px; border-radius: 5px;
+  }
+
+  .ep-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .ep-path { font-family: var(--mono); font-size: 14px; font-weight: 700; color: #fff; word-break: break-all; }
+
+  .ep-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+  .code-panel {
+    background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
+    min-width: 0;
+  }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; background: #111621; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .lang-tabs { display: flex; gap: 4px; }
+  .lang-btn {
+    padding: 4px 9px; border-radius: 6px; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-family: var(--mono); font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56,189,248,0.35); }
+  .copy-btn {
+    padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-strong);
+    background: #161d2b; color: var(--text-soft); font-family: var(--mono); font-size: 11px;
+    font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--cyan); color: #fff; }
+  pre {
+    padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.55;
+    color: #dbeafe; margin: 0;
+  }
+
+  .schema-list { display: flex; flex-direction: column; gap: 8px; }
+  details.schema-item {
+    background: #0f141e; border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px;
+  }
+  details.schema-item summary {
+    cursor: pointer; font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none;
+  }
+  .req-tag { font-size: 10px; color: var(--amber); background: rgba(251,191,36,0.12); padding: 1px 6px; border-radius: 4px; }
+  .opt-tag { font-size: 10px; color: var(--muted); background: rgba(148,163,184,0.12); padding: 1px 6px; border-radius: 4px; }
+  .schema-body { margin-top: 7px; font-size: 12.5px; color: var(--muted); }
+
+  .sim-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .sim-btn {
+    padding: 7px 12px; border-radius: 8px; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--border-strong); background: #141a26; color: var(--text-soft);
+  }
+  .sim-btn.active { border-color: var(--green); color: var(--green); background: rgba(74,222,128,0.1); }
+  .sim-btn[data-sim="err422"].active { border-color: var(--amber); color: var(--amber); background: rgba(251,191,36,0.1); }
+  .sim-btn[data-sim="err409"].active { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.1); }
+
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+  thead th { background: #0f141e; font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+
+  .svg-wrap { background: #0c1018; border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; }
+  .svg-wrap svg { width: 100%; height: auto; min-width: 520px; display: block; }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; padding: 16px 14px 56px; }
+    .sidebar { display: none; }
+    .mobile-toc { display: flex; }
+    .ep-grid { grid-template-columns: 1fr; }
+    .search-input { width: 155px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-back" href="../index.html#tech-docs-motion">
+      <span class="mark">YC</span>
+      <span>&larr; Back to Portfolio &middot; Tech Docs &amp; Motion</span>
+    </a>
+    <div class="top-right">
+      <input type="search" id="docSearch" class="search-input" placeholder="Filter endpoints or ISO..." aria-label="Filter documentation sections">
+      <a class="btn" href="../resumes/07_Yu_Chen_Technical_Writer_Docs_ConversionCopy_ATS.pdf" target="_blank" rel="noopener">Tech Writer Resume</a>
+      <a class="btn btn-accent" href="https://contra.com/s/skbQrNRg-api-documentation-whitepaper-and-hardware-technical-manual?r=iur5oy49" target="_blank" rel="noopener">Commission Docs &nearr;</a>
+    </div>
+  </div>
+  <nav class="mobile-toc" aria-label="Quick sections">
+    <a href="#overview">Architecture</a>
+    <a href="#validate">POST /validate</a>
+    <a href="#interference">POST /interference</a>
+    <a href="#simulator">Live Simulator</a>
+    <a href="#errors">Error Playbook</a>
+    <a href="#iso">ISO 2768-mK</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-group-title">Getting Started</div>
+    <a href="#overview"><span>System Architecture</span></a>
+    <a href="#auth"><span>Auth &amp; Rate Limits</span></a>
+
+    <div class="nav-group-title">Core Endpoints (v2.4)</div>
+    <a href="#validate"><span>Validate CAD Part</span><span class="method m-post">POST</span></a>
+    <a href="#interference"><span>Assembly Clash Audit</span><span class="method m-post">POST</span></a>
+    <a href="#simulator"><span>Live Response Sandbox</span><span class="method m-get">TRY</span></a>
+
+    <div class="nav-group-title">Engineering Reference</div>
+    <a href="#errors"><span>Error &amp; Recovery Codes</span></a>
+    <a href="#iso"><span>ISO 2768-mK Spec Table</span></a>
+  </aside>
+
+  <main class="doc-main">
+    <section class="doc-card" id="overview" data-keywords="architecture overview pipeline step glb occt webhook openapi">
+      <div class="eyebrow">Docs-as-Code Sample &middot; OpenAPI 3.1.0 &middot; Hardware &amp; SaaS SDK Reference</div>
+      <h1>GeoCheck 3D &amp; CAD Verification API (v2.4)</h1>
+      <p>Sample developer portal authored by Yu Chen demonstrating Docs-as-Code information architecture: clean endpoint contracts, runnable multi-language SDK snippets, live status simulation, and ISO hardware tolerance tables.</p>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 148" role="img" aria-label="GeoCheck API Processing Pipeline">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <rect x="10" y="34" width="148" height="74" rx="10" fill="#131926" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="84" y="64" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="sans-serif">Client / CI Runner</text>
+          <text x="84" y="84" text-anchor="middle" fill="#8f9db3" font-size="10.5" font-family="monospace">STEP / STL / GLB</text>
+
+          <line x1="158" y1="71" x2="206" y2="71" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <rect x="210" y="34" width="158" height="74" rx="10" fill="#131926" stroke="#d4a373" stroke-width="1.5"/>
+          <text x="289" y="64" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="sans-serif">API Edge Gateway</text>
+          <text x="289" y="84" text-anchor="middle" fill="#d4a373" font-size="10.5" font-family="monospace">Bearer + SHA-256</text>
+
+          <line x1="368" y1="71" x2="416" y2="71" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <rect x="420" y="24" width="162" height="94" rx="10" fill="#131926" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="501" y="52" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="sans-serif">OCCT B-Rep Kernel</text>
+          <text x="501" y="72" text-anchor="middle" fill="#4ade80" font-size="10" font-family="monospace">Watertight &middot; Wall DFM</text>
+          <text x="501" y="92" text-anchor="middle" fill="#8f9db3" font-size="10" font-family="monospace">0.000 mm&sup3; Clash Gate</text>
+
+          <line x1="582" y1="71" x2="624" y2="71" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <rect x="628" y="34" width="122" height="74" rx="10" fill="#131926" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="689" y="64" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="sans-serif">Signed Webhook</text>
+          <text x="689" y="84" text-anchor="middle" fill="#8f9db3" font-size="10.5" font-family="monospace">JSON + ISO PDF</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="doc-card" id="auth" data-keywords="authentication bearer token rate limits headers">
+      <h2>Authentication &amp; Rate Limits</h2>
+      <p>Pass a scoped API key via <code>Authorization: Bearer gc_live_...</code>. Production keys default to <code>120 req/min</code> burst and <code>40 concurrent</code> geometry workers; idempotent retries are supported via <code>Idempotency-Key</code> headers.</p>
+    </section>
+
+    <section class="doc-card" id="validate" data-keywords="post validate cad part step stl watertight wall thickness dfm">
+      <div class="ep-head">
+        <span class="method m-post">POST</span>
+        <span class="ep-path">https://api.geocheck.example/v2/parts/validate</span>
+      </div>
+      <div class="ep-grid">
+        <div>
+          <p>Runs deterministic watertightness, non-manifold edge detection, minimum wall-thickness casting, and bounding-box unit normalization (mm) against a single CAD solid or watertight print mesh.</p>
+          <div class="schema-list">
+            <details class="schema-item" open>
+              <summary><span>file_url <code style="margin-left:6px">string (uri)</code></span><span class="req-tag">REQUIRED</span></summary>
+              <div class="schema-body">Pre-signed HTTPS URL to an AP214/AP242 <code>.step</code>, binary <code>.stl</code>, or <code>.glb</code> asset (&le; 150 MB).</div>
+            </details>
+            <details class="schema-item">
+              <summary><span>min_wall_mm <code style="margin-left:6px">number</code></span><span class="opt-tag">DEFAULT 1.2</span></summary>
+              <div class="schema-body">Minimum acceptable structural wall thickness in millimeters before flagging a <code>422 WALL_THIN</code> DFM failure.</div>
+            </details>
+            <details class="schema-item">
+              <summary><span>process_profile <code style="margin-left:6px">enum</code></span><span class="opt-tag">CNC | SLA | FDM</span></summary>
+              <div class="schema-body">Applies process-specific clearance rules (<code>CNC</code>: ISO 2768-mK, <code>SLA</code>: 0.20mm press-fit, <code>FDM</code>: 0.30mm snap-fit).</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="code-panel" data-codegroup="validate">
+          <div class="code-bar">
+            <div class="lang-tabs">
+              <button type="button" class="lang-btn active" data-lang="curl">cURL</button>
+              <button type="button" class="lang-btn" data-lang="python">Python</button>
+              <button type="button" class="lang-btn" data-lang="node">Node.js</button>
+            </div>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre class="code-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-card" id="interference" data-keywords="post assembly interference clash boolean tolerance clearance">
+      <div class="ep-head">
+        <span class="method m-post">POST</span>
+        <span class="ep-path">https://api.geocheck.example/v2/assemblies/interference</span>
+      </div>
+      <div class="ep-grid">
+        <div>
+          <p>Performs pairwise OCCT boolean intersection across every solid in a multi-body STEP assembly. Returns <code>PASS</code> only when total pairwise penetration volume equals <code>0.000 mm&sup3;</code> and bearing/fastener clearances meet target tolerances.</p>
+          <div class="schema-list">
+            <details class="schema-item" open>
+              <summary><span>assembly_url <code style="margin-left:6px">string (uri)</code></span><span class="req-tag">REQUIRED</span></summary>
+              <div class="schema-body">Multi-body STEP assembly (<code>AP242</code> recommended to preserve sub-component naming).</div>
+            </details>
+            <details class="schema-item">
+              <summary><span>max_clash_mm3 <code style="margin-left:6px">number</code></span><span class="opt-tag">DEFAULT 0.000</span></summary>
+              <div class="schema-body">Zero-interference gate threshold in cubic millimeters. Set strictly to <code>0.000</code> for production CNC release.</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="code-panel" data-codegroup="interference">
+          <div class="code-bar">
+            <div class="lang-tabs">
+              <button type="button" class="lang-btn active" data-lang="curl">cURL</button>
+              <button type="button" class="lang-btn" data-lang="python">Python</button>
+              <button type="button" class="lang-btn" data-lang="node">Node.js</button>
+            </div>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre class="code-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-card" id="simulator" data-keywords="sandbox simulator try request response 200 422 409 json">
+      <h2>Interactive Response Sandbox</h2>
+      <p>Toggle a live response payload to inspect how client CI pipelines parse pass/fail verdicts and exact defect coordinates.</p>
+      <div class="sim-bar">
+        <button type="button" class="sim-btn active" data-sim="ok200">200 OK &middot; Zero Interference</button>
+        <button type="button" class="sim-btn" data-sim="err422">422 &middot; Wall Thickness Violation</button>
+        <button type="button" class="sim-btn" data-sim="err409">409 &middot; Non-Manifold Mesh</button>
+      </div>
+      <div class="code-panel">
+        <div class="code-bar">
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted)" id="simStatusBar">HTTP/2 200 OK &middot; 184ms &middot; x-kernel: occt-7.8.1</span>
+          <button type="button" class="copy-btn" id="copySimBtn">Copy JSON</button>
+        </div>
+        <pre id="simOut"></pre>
+      </div>
+    </section>
+
+    <section class="doc-card" id="errors" data-keywords="error playbook troubleshooting 401 409 422 429 recovery">
+      <h2>Error Playbook &amp; Recovery Guidance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>HTTP</th><th>Code</th><th>Root Cause</th><th>Deterministic Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>401</code></td><td><code>AUTH_SCOPE_INVALID</code></td><td>Read-only key sent to mutating endpoint</td><td>Issue a <code>parts:write</code> token in workspace settings</td></tr>
+            <tr><td><code>409</code></td><td><code>NON_MANIFOLD_EDGES</code></td><td>Open boundary loops or inverted face normals</td><td>Run manifold stitch (<code>tol &le; 0.01mm</code>) and unify outward normals</td></tr>
+            <tr><td><code>422</code></td><td><code>WALL_THIN_DFM</code></td><td>Local rib thickness below process threshold</td><td>Thicken rib to &ge; 1.2mm (CNC) or &ge; 1.5mm (SLA/FDM)</td></tr>
+            <tr><td><code>429</code></td><td><code>WORKER_POOL_BUSY</code></td><td>Burst exceeded 40 parallel B-Rep jobs</td><td>Honor <code>Retry-After</code> header with jittered exponential backoff</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-card" id="iso" data-keywords="iso 2768 mk tolerance hardware manufacturing manual linear angular">
+      <h2>Hardware Spec Reference &middot; ISO 2768-mK General Tolerances</h2>
+      <p>Embedded engineering standard showing how we combine software API clarity with shop-floor mechanical manufacturing literacy.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nominal Linear Range (mm)</th><th>Class f (Fine)</th><th>Class m (Medium / Default)</th><th>Class c (Coarse)</th><th>Recommended Process</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0.5 up to 3</td><td>&plusmn;0.05</td><td><strong>&plusmn;0.10</strong></td><td>&plusmn;0.20</td><td>Swiss Lathe / 5-Axis CNC</td></tr>
+            <tr><td>Over 3 up to 6</td><td>&plusmn;0.05</td><td><strong>&plusmn;0.10</strong></td><td>&plusmn;0.30</td><td>CNC Milling / SLA Resin</td></tr>
+            <tr><td>Over 6 up to 30</td><td>&plusmn;0.10</td><td><strong>&plusmn;0.20</strong></td><td>&plusmn;0.50</td><td>3-Axis CNC / Injection Mold</td></tr>
+            <tr><td>Over 30 up to 120</td><td>&plusmn;0.15</td><td><strong>&plusmn;0.30</strong></td><td>&plusmn;0.80</td><td>Sheet Metal / CNC Housing</td></tr>
+            <tr><td>Over 120 up to 400</td><td>&plusmn;0.20</td><td><strong>&plusmn;0.50</strong></td><td>&plusmn;1.20</td><td>Structural Frame / Extrusion</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const SNIPPETS = {
+  validate: {
+    curl: `curl -X POST https://api.geocheck.example/v2/parts/validate \\
+  -H "Authorization: Bearer $GEOCHECK_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "file_url": "https://cdn.example.com/cad/nema17_housing.step",
+    "min_wall_mm": 1.5,
+    "process_profile": "CNC"
+  }'`,
+    python: `import os, requests
+
+resp = requests.post(
+    "https://api.geocheck.example/v2/parts/validate",
+    headers={"Authorization": f"Bearer {os.environ['GEOCHECK_API_KEY']}"},
+    json={
+        "file_url": "https://cdn.example.com/cad/nema17_housing.step",
+        "min_wall_mm": 1.5,
+        "process_profile": "CNC",
+    },
+    timeout=30,
+)
+resp.raise_for_status()
+print(resp.json()["verdict"])`,
+    node: `const res = await fetch("https://api.geocheck.example/v2/parts/validate", {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${process.env.GEOCHECK_API_KEY}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    file_url: "https://cdn.example.com/cad/nema17_housing.step",
+    min_wall_mm: 1.5,
+    process_profile: "CNC",
+  }),
+});
+const data = await res.json();
+console.log(data.verdict, data.metrics);`
+  },
+  interference: {
+    curl: `curl -X POST https://api.geocheck.example/v2/assemblies/interference \\
+  -H "Authorization: Bearer $GEOCHECK_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "assembly_url": "https://cdn.example.com/cad/cycloidal_reducer_ap242.step",
+    "max_clash_mm3": 0.000
+  }'`,
+    python: `import os, requests
+
+audit = requests.post(
+    "https://api.geocheck.example/v2/assemblies/interference",
+    headers={"Authorization": f"Bearer {os.environ['GEOCHECK_API_KEY']}"},
+    json={
+        "assembly_url": "https://cdn.example.com/cad/cycloidal_reducer_ap242.step",
+        "max_clash_mm3": 0.000,
+    },
+    timeout=45,
+).json()
+assert audit["total_clash_mm3"] == 0.0`,
+    node: `const res = await fetch("https://api.geocheck.example/v2/assemblies/interference", {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${process.env.GEOCHECK_API_KEY}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    assembly_url: "https://cdn.example.com/cad/cycloidal_reducer_ap242.step",
+    max_clash_mm3: 0.000,
+  }),
+});
+console.log(await res.json());`
+  }
+};
+
+const SIM_RESPONSES = {
+  ok200: {
+    status: 'HTTP/2 200 OK · 184ms · x-kernel: occt-7.8.1',
+    body: {
+      job_id: "chk_01JFQ8X7M9A4K2",
+      verdict: "PASS",
+      watertight: true,
+      non_manifold_edges: 0,
+      total_clash_mm3: 0.000,
+      min_wall_detected_mm: 2.14,
+      bounding_box_mm: [42.30, 42.30, 61.50],
+      tolerance_standard: "ISO 2768-mK"
+    }
+  },
+  err422: {
+    status: 'HTTP/2 422 Unprocessable Entity · 212ms · x-kernel: occt-7.8.1',
+    body: {
+      job_id: "chk_01JFQ8Y1D2B9R5",
+      verdict: "FAIL",
+      error_code: "WALL_THIN_DFM",
+      min_wall_required_mm: 1.50,
+      min_wall_detected_mm: 0.78,
+      hotspot_xyz_mm: [14.22, -8.40, 19.05],
+      remediation: "Increase internal snap-tab thickness by +0.72 mm before CNC release."
+    }
+  },
+  err409: {
+    status: 'HTTP/2 409 Conflict · 146ms · x-kernel: occt-7.8.1',
+    body: {
+      job_id: "chk_01JFQ8Z9T6W0V1",
+      verdict: "BLOCK",
+      error_code: "NON_MANIFOLD_EDGES",
+      watertight: false,
+      open_boundary_loops: 3,
+      non_manifold_edges: 14,
+      remediation: "Stitch shell seams at tol <= 0.01 mm and re-export AP242 solid."
+    }
+  }
+};
+
+document.querySelectorAll('.code-panel[data-codegroup]').forEach(panel => {
+  const group = panel.dataset.codegroup;
+  const out = panel.querySelector('.code-out');
+  const setLang = lang => {
+    out.textContent = SNIPPETS[group][lang];
+    panel.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  };
+  panel.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  panel.querySelector('.copy-btn').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(out.textContent); } catch {}
+    e.target.textContent = 'Copied';
+    setTimeout(() => { e.target.textContent = 'Copy'; }, 1200);
+  });
+  setLang('curl');
+});
+
+function setSim(key) {
+  const s = SIM_RESPONSES[key];
+  document.getElementById('simStatusBar').textContent = s.status;
+  document.getElementById('simOut').textContent = JSON.stringify(s.body, null, 2);
+  document.querySelectorAll('.sim-btn').forEach(b => b.classList.toggle('active', b.dataset.sim === key));
+}
+document.querySelectorAll('.sim-btn').forEach(b => b.addEventListener('click', () => setSim(b.dataset.sim)));
+document.getElementById('copySimBtn').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('simOut').textContent); } catch {}
+  e.target.textContent = 'Copied';
+  setTimeout(() => { e.target.textContent = 'Copy JSON'; }, 1200);
+});
+setSim('ok200');
+
+document.getElementById('docSearch').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.doc-card').forEach(card => {
+    const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+    card.classList.toggle('hidden-search', q.length > 0 && !hay.includes(q));
+  });
+});
+</script>
+</body>
+</html>

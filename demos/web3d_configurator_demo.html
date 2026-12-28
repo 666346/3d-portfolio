@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo · Embedded Web3D Product Configurator &amp; MOQ Quote Engine | Yu Chen</title>
+<meta name="description" content="Interactive WebGL/GLB embedded product configurator for Shopify & SaaS hardware brands with live PBR finish swatches, camera presets, and volume MOQ pricing calculator.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10' stroke='%23d4a373' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%23d4a373'%3EYC%3C/text%3E%3C/svg%3E">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0c10;
+    --card: #131822;
+    --border: #222b3b;
+    --border-strong: #324159;
+    --text: #f3f6fa;
+    --text-soft: #cbd5e1;
+    --muted: #8f9db3;
+    --bronze: #d4a373;
+    --bronze-soft: rgba(212, 163, 115, 0.14);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.13);
+    --green: #4ade80;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 360px at 30% -40px, rgba(56, 189, 248, 0.08), transparent 70%),
+      radial-gradient(ellipse 60% 340px at 80% 10%, rgba(212, 163, 115, 0.08), transparent 70%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(10, 12, 16, 0.9);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1380px; margin: 0 auto; padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-back {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+    font-size: 13px; font-weight: 700;
+  }
+  .brand-back .mark {
+    width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--bronze-soft); border: 1px solid rgba(212,163,115,0.5);
+    color: var(--bronze); font-family: var(--mono); font-size: 12px; font-weight: 800;
+  }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none; border: 1px solid var(--border-strong);
+    background: #141a25; color: var(--text-soft); transition: all .15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn-primary { background: var(--bronze); color: #0a0c10; border-color: transparent; }
+  .btn-primary:hover { filter: brightness(1.08); color: #0a0c10; }
+
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 22px 20px 64px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--bronze); font-weight: 700; margin-bottom: 6px;
+  }
+  h1 { font-size: clamp(23px, 2.8vw, 34px); font-weight: 850; letter-spacing: -0.02em; line-height: 1.15; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 6px; max-width: 760px; }
+
+  .cfg-grid {
+    margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 430px);
+    gap: 20px; align-items: start;
+  }
+  .stage-card {
+    background: linear-gradient(180deg, #131924 0%, #0c1018 100%);
+    border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden; min-width: 0;
+  }
+  .stage-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 12px 16px; border-bottom: 1px solid var(--border); background: rgba(15,20,30,0.9);
+  }
+  .prod-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .prod-btn {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: #141b27; color: var(--text-soft); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .prod-btn.active { border-color: var(--bronze); background: var(--bronze-soft); color: var(--bronze); }
+  .spec-pill {
+    font-family: var(--mono); font-size: 11px; color: var(--cyan);
+    background: var(--cyan-soft); border: 1px solid rgba(56,189,248,0.3);
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  .viewer-wrap {
+    position: relative; width: 100%; height: 470px;
+    background: radial-gradient(circle at 50% 42%, #1d2638 0%, #0b0f16 74%);
+  }
+  model-viewer { width: 100%; height: 100%; display: block; --poster-color: transparent; }
+  .stage-hud {
+    position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 4;
+  }
+  .cam-btn {
+    padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(50,65,89,0.9);
+    background: rgba(10,12,16,0.82); color: var(--text-soft); font-family: var(--mono);
+    font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px);
+  }
+  .cam-btn:hover, .cam-btn.active { border-color: var(--cyan); color: #fff; }
+  .stage-badge {
+    position: absolute; right: 14px; top: 14px; z-index: 4;
+    font-family: var(--mono); font-size: 10.5px; color: var(--green);
+    background: rgba(10,12,16,0.84); border: 1px solid rgba(74,222,128,0.35);
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    min-width: 0;
+  }
+  .panel h2 { font-size: 17px; font-weight: 850; margin-bottom: 4px; }
+  .panel-sku { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+
+  .sec-lbl {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 14px 0 8px; font-weight: 700;
+  }
+  .swatch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .swatch-btn {
+    display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: #10151f; color: var(--text-soft);
+    cursor: pointer; text-align: left; font-size: 12px; font-weight: 600;
+  }
+  .swatch-btn.active { border-color: var(--bronze); background: rgba(212,163,115,0.12); color: #fff; }
+  .swatch-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28); }
+  .swatch-meta { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+  .tol-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tol-btn {
+    padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: #10151f; color: var(--text-soft); cursor: pointer; font-size: 12px; font-weight: 700;
+    text-align: left;
+  }
+  .tol-btn.active { border-color: var(--cyan); background: var(--cyan-soft); color: #fff; }
+  .tol-btn span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+  .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .qty-row strong { font-family: var(--mono); color: var(--bronze); font-size: 13px; }
+  input[type="range"] { width: 100%; accent-color: var(--bronze); cursor: pointer; }
+
+  .quote-box {
+    margin-top: 16px; padding: 14px; border-radius: 12px;
+    background: #0d121b; border: 1px solid var(--border-strong);
+  }
+  .q-line {
+    display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-soft);
+    margin-bottom: 6px; font-variant-numeric: tabular-nums;
+  }
+  .q-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--border);
+    font-weight: 850; font-size: 19px; color: #fff; font-variant-numeric: tabular-nums;
+  }
+  .q-total small { font-family: var(--mono); font-size: 11px; color: var(--green); font-weight: 700; }
+  .cta-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .payload-preview {
+    margin-top: 10px; display: none; background: #090d14; border: 1px solid rgba(74,222,128,0.35);
+    border-radius: 9px; padding: 10px; font-family: var(--mono); font-size: 11px; color: #86efac;
+    white-space: pre-wrap; word-break: break-word;
+  }
+
+  @media (max-width: 980px) {
+    .cfg-grid { grid-template-columns: 1fr; }
+    .viewer-wrap { height: 360px; }
+  }
+  @media (max-width: 540px) {
+    .swatch-grid, .tol-row { grid-template-columns: 1fr; }
+    .wrap { padding: 16px 14px 48px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-back" href="../index.html#web-automation">
+      <span class="mark">YC</span>
+      <span>&larr; Back to Portfolio &middot; Web &amp; Automation</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="../resumes/08_Yu_Chen_FullStack_Automation_Web3D_Shopify_ATS.pdf" target="_blank" rel="noopener">Web3D &amp; Automation Resume</a>
+      <a class="btn btn-primary" href="https://contra.com/s/RE2NOE7U-high-converting-saa-s-shopify-3-d-landing-page?r=iur5oy49" target="_blank" rel="noopener">Build for Your Store &nearr;</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Live Interactive Deliverable &middot; Shopify / SaaS Embedded WebGL + Quote Engine</div>
+  <h1>Real-Time Web3D Product Configurator &amp; B2B Quote Calculator</h1>
+  <p class="sub">Lightweight (&lt; 800 KB) browser-native GLB assemblies with live PBR material mutation, locked camera presets, and instant MOQ tier pricing &mdash; engineered to embed cleanly into Shopify Plus, Next.js, or custom SaaS checkout flows.</p>
+
+  <div class="cfg-grid">
+    <section class="stage-card">
+      <div class="stage-top">
+        <div class="prod-tabs" role="tablist" aria-label="Select 3D assembly">
+          <button type="button" class="prod-btn active" data-prod="cycloidal">NEMA 17 Cycloidal Reducer</button>
+          <button type="button" class="prod-btn" data-prod="watch">AETHER-45 Watch Case</button>
+          <button type="button" class="prod-btn" data-prod="mailbox">Cast-Iron Mailbox PBR</button>
+        </div>
+        <span class="spec-pill" id="glbBadge">759 KB GLB &middot; 60 FPS</span>
+      </div>
+
+      <div class="viewer-wrap">
+        <span class="stage-badge" id="loadStatus">WEBGL LIVE &middot; DRAG TO ORBIT</span>
+        <model-viewer id="mv"
+          src="../models/nema17_cycloidal_reducer.glb"
+          alt="Interactive 3D CAD assembly configurator"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1200"
+          shadow-intensity="0.85"
+          exposure="1.12"
+          environment-image="neutral"
+          camera-orbit="35deg 68deg 108%">
+        </model-viewer>
+        <div class="stage-hud" role="group" aria-label="Camera presets">
+          <button type="button" class="cam-btn active" data-orbit="35deg 68deg 108%">3/4 Hero</button>
+          <button type="button" class="cam-btn" data-orbit="0deg 86deg 105%">Front</button>
+          <button type="button" class="cam-btn" data-orbit="0deg 14deg 112%">Top Plan</button>
+          <button type="button" class="cam-btn" data-orbit="135deg 65deg 96%">Rear Detail</button>
+          <button type="button" class="cam-btn" id="toggleRotBtn">Auto-Spin: ON</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2 id="prodTitle">NEMA 17 Cycloidal Precision Reducer</h2>
+      <div class="panel-sku" id="prodSku">SKU: YC-CYC-17 &middot; 11:1 Reduction &middot; Zero-Clash AP242</div>
+
+      <div class="sec-lbl">1. Live Surface Finish (PBR Material)</div>
+      <div class="swatch-grid">
+        <button type="button" class="swatch-btn active" data-finish="original">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#94a3b8,#475569)"></span>
+          <span>Factory Original<span class="swatch-meta">+$0 / unit</span></span>
+        </button>
+        <button type="button" class="swatch-btn" data-finish="obsidian">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#27303f,#0b0f17)"></span>
+          <span>Anodized Obsidian<span class="swatch-meta">+$18 / unit</span></span>
+        </button>
+        <button type="button" class="swatch-btn" data-finish="bronze">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#e2b583,#8c5e34)"></span>
+          <span>CNC Brushed Bronze<span class="swatch-meta">+$26 / unit</span></span>
+        </button>
+        <button type="button" class="swatch-btn" data-finish="titanium">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#cbd5e1,#64748b)"></span>
+          <span>PVD Titanium<span class="swatch-meta">+$42 / unit</span></span>
+        </button>
+      </div>
+
+      <div class="sec-lbl">2. Machining Tolerance Grade</div>
+      <div class="tol-row">
+        <button type="button" class="tol-btn active" data-tol="std">ISO 2768-m<span>&plusmn;0.10mm &middot; +$0</span></button>
+        <button type="button" class="tol-btn" data-tol="fine">ISO 2768-f<span>&plusmn;0.05mm &middot; +$34</span></button>
+      </div>
+
+      <div class="sec-lbl">3. Production Batch Quantity (MOQ Tiering)</div>
+      <div class="qty-row">
+        <label for="qtySlider" style="font-size:12.5px;color:var(--text-soft)">Order Quantity</label>
+        <strong id="qtyLabel">25 units (-8% tier)</strong>
+      </div>
+      <input type="range" id="qtySlider" min="1" max="250" step="1" value="25">
+
+      <div class="quote-box">
+        <div class="q-line"><span>Unit Price (Configured)</span><strong id="qUnit">$185.00</strong></div>
+        <div class="q-line"><span>Volume Tier Discount</span><span id="qDisc" style="color:var(--green)">-8%</span></div>
+        <div class="q-line"><span>Estimated Lead Time</span><span id="qLead">7&ndash;10 business days</span></div>
+        <div class="q-total">
+          <span>Batch Total</span>
+          <span style="text-align:right"><span id="qTotal">$4,255</span><br><small id="qPerSave">Ready for Stripe / Shopify API</small></span>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button type="button" class="btn btn-primary" id="copyPayloadBtn">Copy Checkout Quote JSON Payload</button>
+        <a class="btn" href="../index.html#contact">Embed This Configurator on My Site</a>
+      </div>
+      <pre class="payload-preview" id="payloadPreview"></pre>
+    </aside>
+  </div>
+</main>
+
+<script>
+const PRODUCTS = {
+  cycloidal: {
+    title: 'NEMA 17 Cycloidal Precision Reducer',
+    sku: 'SKU: YC-CYC-17 · 11:1 Reduction · Zero-Clash AP242',
+    glb: '../models/nema17_cycloidal_reducer.glb',
+    badge: '759 KB GLB · 60 FPS',
+    basePrice: 185
+  },
+  watch: {
+    title: 'AETHER-45 Horology Titanium Case',
+    sku: 'SKU: YC-AET-45 · 5-Axis CNC · Sapphire Bezel CAD',
+    glb: '../models/aether45_watch_cad.glb',
+    badge: '509 KB GLB · 60 FPS',
+    basePrice: 320
+  },
+  mailbox: {
+    title: 'Vintage Cast-Iron Mailbox PBR Prop',
+    sku: 'SKU: YC-MBX-2K · Game/E-Com 2K PBR · Baked Normals',
+    glb: '../models/vintage_mailbox_game_pbr.glb',
+    badge: '667 KB GLB · 60 FPS',
+    basePrice: 110
+  }
+};
+
+const FINISHES = {
+  original: { label: 'Factory Original', add: 0, rgba: null, metal: null, rough: null },
+  obsidian: { label: 'Anodized Obsidian', add: 18, rgba: [0.11, 0.14, 0.19, 1.0], metal: 0.82, rough: 0.34 },
+  bronze:   { label: 'CNC Brushed Bronze', add: 26, rgba: [0.80, 0.58, 0.36, 1.0], metal: 0.90, rough: 0.26 },
+  titanium: { label: 'PVD Titanium', add: 42, rgba: [0.76, 0.80, 0.85, 1.0], metal: 0.94, rough: 0.20 }
+};
+
+const TOLS = {
+  std:  { label: 'ISO 2768-m (±0.10mm)', add: 0 },
+  fine: { label: 'ISO 2768-f (±0.05mm)', add: 34 }
+};
+
+let state = { prod: 'cycloidal', finish: 'original', tol: 'std', qty: 25, autoRot: true };
+let savedOriginals = [];
+const mv = document.getElementById('mv');
+
+function snapshotOriginalMaterials() {
+  savedOriginals = [];
+  if (!mv.model || !mv.model.materials) return;
+  for (const mat of mv.model.materials) {
+    const pbr = mat.pbrMetallicRoughness;
+    savedOriginals.push({
+      mat,
+      color: [...pbr.baseColorFactor],
+      metal: pbr.metallicFactor,
+      rough: pbr.roughnessFactor
+    });
+  }
+}
+
+function applyFinishToMesh() {
+  if (!savedOriginals.length) return;
+  const f = FINISHES[state.finish];
+  savedOriginals.forEach((orig, idx) => {
+    const pbr = orig.mat.pbrMetallicRoughness;
+    if (f.rgba === null) {
+      pbr.setBaseColorFactor(orig.color);
+      pbr.setMetallicFactor(orig.metal);
+      pbr.setRoughnessFactor(orig.rough);
+    } else if (idx === 0 || savedOriginals.length <= 3 || idx % 2 === 0) {
+      pbr.setBaseColorFactor(f.rgba);
+      pbr.setMetallicFactor(f.metal);
+      pbr.setRoughnessFactor(f.rough);
+    }
+  });
+}
+
+mv.addEventListener('load', () => {
+  snapshotOriginalMaterials();
+  applyFinishToMesh();
+  document.getElementById('loadStatus').textContent = 'WEBGL LIVE · PBR READY';
+});
+
+function getDiscount(qty) {
+  if (qty >= 150) return 0.24;
+  if (qty >= 50) return 0.16;
+  if (qty >= 10) return 0.08;
+  return 0;
+}
+
+function computeQuote() {
+  const pr = PRODUCTS[state.prod];
+  const fin = FINISHES[state.finish];
+  const tol = TOLS[state.tol];
+  const disc = getDiscount(state.qty);
+  const rawUnit = pr.basePrice + fin.add + tol.add;
+  const netUnit = rawUnit * (1 - disc);
+  const total = netUnit * state.qty;
+  const lead = state.qty >= 150 ? '18–22 business days' : state.qty >= 50 ? '12–15 business days' : '7–10 business days';
+  return { pr, fin, tol, disc, netUnit, total, lead };
+}
+
+function renderQuote() {
+  const q = computeQuote();
+  document.getElementById('prodTitle').textContent = q.pr.title;
+  document.getElementById('prodSku').textContent = q.pr.sku;
+  document.getElementById('glbBadge').textContent = q.pr.badge;
+  document.getElementById('qtyLabel').textContent = `${state.qty} ${state.qty === 1 ? 'unit' : 'units'}${q.disc > 0 ? ` (-${Math.round(q.disc * 100)}% tier)` : ' (prototype)'}`;
+  document.getElementById('qUnit').textContent = '$' + q.netUnit.toFixed(2);
+  document.getElementById('qDisc').textContent = q.disc > 0 ? `-${Math.round(q.disc * 100)}%` : '0% (1–9 units)';
+  document.getElementById('qLead').textContent = q.lead;
+  document.getElementById('qTotal').textContent = '$' + Math.round(q.total).toLocaleString('en-US');
+}
+
+document.querySelectorAll('.prod-btn').forEach(btn => btn.addEventListener('click', () => {
+  state.prod = btn.dataset.prod;
+  document.querySelectorAll('.prod-btn').forEach(b => b.classList.toggle('active', b === btn));
+  savedOriginals = [];
+  document.getElementById('loadStatus').textContent = 'LOADING GLB...';
+  mv.src = PRODUCTS[state.prod].glb;
+  renderQuote();
+}));
+
+document.querySelectorAll('.swatch-btn').forEach(btn => btn.addEventListener('click', () => {
+  state.finish = btn.dataset.finish;
+  document.querySelectorAll('.swatch-btn').forEach(b => b.classList.toggle('active', b === btn));
+  applyFinishToMesh();
+  renderQuote();
+}));
+
+document.querySelectorAll('.tol-btn').forEach(btn => btn.addEventListener('click', () => {
+  state.tol = btn.dataset.tol;
+  document.querySelectorAll('.tol-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderQuote();
+}));
+
+document.getElementById('qtySlider').addEventListener('input', e => {
+  state.qty = +e.target.value;
+  renderQuote();
+});
+
+document.querySelectorAll('.cam-btn[data-orbit]').forEach(btn => btn.addEventListener('click', () => {
+  mv.cameraOrbit = btn.dataset.orbit;
+  document.querySelectorAll('.cam-btn[data-orbit]').forEach(b => b.classList.toggle('active', b === btn));
+}));
+
+document.getElementById('toggleRotBtn').addEventListener('click', e => {
+  state.autoRot = !state.autoRot;
+  if (state.autoRot) mv.setAttribute('auto-rotate', '');
+  else mv.removeAttribute('auto-rotate');
+  e.target.textContent = `Auto-Spin: ${state.autoRot ? 'ON' : 'OFF'}`;
+});
+
+document.getElementById('copyPayloadBtn').addEventListener('click', async e => {
+  const q = computeQuote();
+  const payload = {
+    sku: q.pr.sku.split(' · ')[0].replace('SKU: ', ''),
+    product: q.pr.title,
+    finish: q.fin.label,
+    tolerance: q.tol.label,
+    quantity: state.qty,
+    unit_price_usd: Number(q.netUnit.toFixed(2)),
+    volume_discount_pct: Math.round(q.disc * 100),
+    batch_total_usd: Math.round(q.total),
+    estimated_lead_time: q.lead
+  };
+  const txt = JSON.stringify(payload, null, 2);
+  const prev = document.getElementById('payloadPreview');
+  prev.style.display = 'block';
+  prev.textContent = txt;
+  try { await navigator.clipboard.writeText(txt); } catch {}
+  e.target.textContent = 'Copied Quote Payload';
+  setTimeout(() => { e.target.textContent = 'Copy Checkout Quote JSON Payload'; }, 1500);
+});
+
+renderQuote();
+</script>
+</body>
+</html>

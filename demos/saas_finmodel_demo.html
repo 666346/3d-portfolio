@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo · 5-Year SaaS &amp; Hardware Financial Model | Yu Chen</title>
+<meta name="description" content="Interactive 5-year SaaS & hardware unit-economics, cashflow runway, sensitivity sliders, live SVG charts, and CSV export financial model built by Yu Chen.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10' stroke='%23d4a373' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%23d4a373'%3EYC%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg-elev: #11151d;
+    --card: #131822;
+    --border: #222b3b;
+    --border-strong: #324159;
+    --text: #f3f6fa;
+    --text-soft: #cbd5e1;
+    --muted: #8f9db3;
+    --bronze: #d4a373;
+    --bronze-soft: rgba(212, 163, 115, 0.14);
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.13);
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: clip; }
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 85% 380px at 50% -60px, rgba(212, 163, 115, 0.08), transparent 72%),
+      radial-gradient(ellipse 60% 340px at 85% 18%, rgba(56, 189, 248, 0.05), transparent 70%),
+      linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(10, 12, 16, 0.9);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1380px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-back {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+    font-size: 13px; font-weight: 700;
+  }
+  .brand-back .mark {
+    width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--bronze-soft); border: 1px solid rgba(212,163,115,0.5);
+    color: var(--bronze); font-family: var(--mono); font-size: 12px; font-weight: 800;
+  }
+  .brand-back:hover { color: var(--bronze); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none; border: 1px solid var(--border-strong);
+    background: #141a25; color: var(--text-soft); transition: all .15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn-primary { background: var(--bronze); color: #0a0c10; border-color: transparent; }
+  .btn-primary:hover { filter: brightness(1.08); color: #0a0c10; border-color: transparent; }
+
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 24px 20px 64px; }
+  .header-row {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--bronze); font-weight: 700; margin-bottom: 6px;
+  }
+  h1 { font-size: clamp(23px, 2.8vw, 34px); font-weight: 850; letter-spacing: -0.02em; line-height: 1.15; }
+  .subtitle { color: var(--muted); font-size: 14px; max-width: 720px; margin-top: 6px; }
+
+  .scenario-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .scen-btn {
+    padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border-strong); background: #131822; color: var(--text-soft);
+    font-family: var(--mono); transition: all .15s;
+  }
+  .scen-btn:hover { border-color: var(--bronze); color: #fff; }
+  .scen-btn.active {
+    background: var(--bronze-soft); border-color: var(--bronze); color: var(--bronze);
+  }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px;
+    min-width: 0;
+  }
+  .kpi-label {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 22px; font-weight: 850; letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-family: var(--mono); }
+  .badge-good { color: var(--green); }
+  .badge-warn { color: var(--amber); }
+  .badge-bad { color: var(--red); }
+
+  .main-grid {
+    display: grid; grid-template-columns: minmax(290px, 355px) minmax(0, 1fr); gap: 18px; align-items: start;
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    min-width: 0;
+  }
+  .panel-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .panel-title h2 { font-size: 15px; font-weight: 800; color: #f8fafc; }
+  .panel-tag {
+    font-family: var(--mono); font-size: 10.5px; color: var(--cyan);
+    background: var(--cyan-soft); border: 1px solid rgba(56,189,248,0.3);
+    padding: 2px 8px; border-radius: 999px;
+  }
+
+  .slider-group { margin-bottom: 14px; }
+  .slider-group:last-child { margin-bottom: 0; }
+  .slider-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px;
+  }
+  .slider-head label { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
+  .slider-val { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--bronze); }
+  input[type="range"] {
+    width: 100%; accent-color: var(--bronze); cursor: pointer; height: 6px;
+    background: #1f2937; border-radius: 6px;
+  }
+  .slider-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .charts-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .charts-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .chart-box { width: 100%; overflow: hidden; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--text-soft);
+    font-family: var(--mono);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 620px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 9px 10px; border-bottom: 1px solid rgba(34,43,59,0.85); text-align: right; white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; font-weight: 600; color: var(--text-soft); }
+  thead th {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); background: #0f141d;
+  }
+  tr.row-strong td { font-weight: 800; color: #fff; background: rgba(212,163,115,0.06); }
+  tr.row-ebitda td { font-weight: 800; }
+  .neg { color: var(--red); }
+  .pos { color: var(--green); }
+
+  .foot-note {
+    margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+    background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.22);
+    font-size: 12.5px; color: var(--text-soft); display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 12px;
+  }
+
+  @media (max-width: 1120px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .main-grid { grid-template-columns: 1fr; }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wrap { padding: 16px 14px 48px; }
+    .kpi-val { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-back" href="../index.html#pitch-decks-finmodels">
+      <span class="mark">YC</span>
+      <span>&larr; Back to Portfolio &middot; Pitch Decks &amp; FinModels</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="btn" id="btnReset">Reset Base Case</button>
+      <button type="button" class="btn btn-primary" id="btnExportCsv">Download 5-Yr .CSV</button>
+      <a class="btn" href="https://contra.com/s/MQ7Bmr6v-investor-pitch-deck-dynamic-5-year-excel-financial-model?r=iur5oy49" target="_blank" rel="noopener">Book Custom Model &nearr;</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="header-row">
+    <div>
+      <div class="eyebrow">Live Interactive Deliverable &middot; Investor-Grade 3-Statement Engine</div>
+      <h1>5-Year SaaS + Hardware Unit-Economics &amp; Cashflow Model</h1>
+      <p class="subtitle">Real-time browser replica of our investor-ready Excel/Sheets models (zero hardcoded outputs, driver-linked ARR, hardware kit attach, gross margin, CAC payback, runway inflection, and instant CSV export).</p>
+    </div>
+    <div class="scenario-bar" role="group" aria-label="Scenario presets">
+      <button type="button" class="scen-btn" data-preset="downside">Downside</button>
+      <button type="button" class="scen-btn active" data-preset="base">Base Case</button>
+      <button type="button" class="scen-btn" data-preset="upside">Upside (Series A)</button>
+    </div>
+  </div>
+
+  <section class="kpi-grid" aria-label="Headline KPIs">
+    <div class="kpi">
+      <div class="kpi-label">Year 5 Ending ARR</div>
+      <div class="kpi-val" id="kpiArr5">$0</div>
+      <div class="kpi-sub" id="kpiArrSub">CAGR 0%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">LTV / CAC Ratio</div>
+      <div class="kpi-val" id="kpiLtvCac">0.0x</div>
+      <div class="kpi-sub" id="kpiLtvSub">Benchmark &ge; 3.0x</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">CAC Payback</div>
+      <div class="kpi-val" id="kpiPayback">0 mo</div>
+      <div class="kpi-sub" id="kpiPaybackSub">Gross-margin adjusted</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Break-Even Point</div>
+      <div class="kpi-val" id="kpiBreakeven">Month 0</div>
+      <div class="kpi-sub" id="kpiBeSub">Monthly EBITDA &ge; 0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Min Cash Trough</div>
+      <div class="kpi-val" id="kpiMinCash">$0</div>
+      <div class="kpi-sub" id="kpiRunwaySub">Seed runway safety</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Implied Y3 Val (10x ARR)</div>
+      <div class="kpi-val" id="kpiVal3">$0</div>
+      <div class="kpi-sub" id="kpiValSub">Series A multiple</div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <aside class="panel">
+      <div class="panel-title">
+        <h2>Operating Assumptions</h2>
+        <span class="panel-tag">8 LIVE DRIVERS</span>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head"><label for="startLogos">Starting Paying Logos (M1)</label><span class="slider-val" id="v_startLogos">45</span></div>
+        <input id="startLogos" type="range" min="10" max="200" step="5" value="45">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="monthlyGrowth">Monthly New Logo Growth</label><span class="slider-val" id="v_monthlyGrowth">7.5%</span></div>
+        <input id="monthlyGrowth" type="range" min="2" max="15" step="0.5" value="7.5">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="arpa">Monthly SaaS ARPA ($/mo)</label><span class="slider-val" id="v_arpa">$680</span></div>
+        <input id="arpa" type="range" min="180" max="2400" step="20" value="680">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="hwKit">One-Time Hardware Kit / New Logo</label><span class="slider-val" id="v_hwKit">$420</span></div>
+        <input id="hwKit" type="range" min="0" max="1800" step="30" value="420">
+        <div class="slider-hint">Set $0 for pure B2B SaaS; non-zero for robotics/IoT hardware attach.</div>
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="grossMargin">Blended SaaS Gross Margin</label><span class="slider-val" id="v_grossMargin">80%</span></div>
+        <input id="grossMargin" type="range" min="55" max="92" step="1" value="80">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="churn">Monthly Logo Churn</label><span class="slider-val" id="v_churn">1.8%</span></div>
+        <input id="churn" type="range" min="0.5" max="5.5" step="0.1" value="1.8">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="cac">Fully-Loaded Blended CAC</label><span class="slider-val" id="v_cac">$2,100</span></div>
+        <input id="cac" type="range" min="400" max="7500" step="100" value="2100">
+      </div>
+      <div class="slider-group">
+        <div class="slider-head"><label for="seedCash">Starting Seed Cash ($k)</label><span class="slider-val" id="v_seedCash">$1,200k</span></div>
+        <input id="seedCash" type="range" min="300" max="4500" step="100" value="1200">
+      </div>
+    </aside>
+
+    <div class="charts-col">
+      <div class="charts-row">
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Annual Revenue Mix vs. EBITDA</h2>
+            <span class="panel-tag">Y1 &ndash; Y5</span>
+          </div>
+          <div class="chart-box" id="chartRevWrap"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#38bdf8"></i>Recurring SaaS</span>
+            <span><i class="dot" style="background:#d4a373"></i>Hardware Attach</span>
+            <span><i class="dot" style="background:#4ade80"></i>Net EBITDA</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Cash Balance &amp; Inflection Curve</h2>
+            <span class="panel-tag">60-MONTH ENGINE</span>
+          </div>
+          <div class="chart-box" id="chartCashWrap"></div>
+          <div class="legend">
+            <span><i class="dot" style="background:#d4a373"></i>Ending Cash Balance</span>
+            <span><i class="dot" style="background:#f87171"></i>Zero Cash Floor</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2>5-Year Annual P&amp;L &amp; Unit Economics Summary</h2>
+          <span class="panel-tag" id="activeScenarioBadge">BASE CASE</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric (USD)</th>
+                <th>Year 1</th>
+                <th>Year 2</th>
+                <th>Year 3</th>
+                <th>Year 4</th>
+                <th>Year 5</th>
+              </tr>
+            </thead>
+            <tbody id="pnlBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="foot-note">
+        <span><strong>Deliverable Standard:</strong> Production client files ship as dynamic Excel (<code>.xlsx</code>) + Google Sheets with linked Assumptions, Monthly 60-Mo Cohort Engine, 3-Statement Summary (P&amp;L / CF / BS), and Investor Deck Charts.</span>
+        <a class="btn btn-primary" href="../resumes/09_Yu_Chen_PitchDeck_FinancialModeling_Motion_ATS.pdf" target="_blank" rel="noopener">View Pitch &amp; FinModel Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  downside: { label: 'DOWNSIDE', startLogos: 30, monthlyGrowth: 4.5, arpa: 520, hwKit: 300, grossMargin: 74, churn: 2.8, cac: 2600, seedCash: 1000 },
+  base:     { label: 'BASE CASE', startLogos: 45, monthlyGrowth: 7.5, arpa: 680, hwKit: 420, grossMargin: 80, churn: 1.8, cac: 2100, seedCash: 1200 },
+  upside:   { label: 'UPSIDE (SERIES A)', startLogos: 65, monthlyGrowth: 10.5, arpa: 860, hwKit: 540, grossMargin: 84, churn: 1.2, cac: 1800, seedCash: 1600 }
+};
+
+let currentPreset = 'base';
+let lastModel = null;
+
+const ids = ['startLogos','monthlyGrowth','arpa','hwKit','grossMargin','churn','cac','seedCash'];
+const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+
+function fmtUsd(v) {
+  const neg = v < 0;
+  const a = Math.abs(v);
+  let s;
+  if (a >= 1e6) s = '$' + (a / 1e6).toFixed(2) + 'M';
+  else if (a >= 1e3) s = '$' + Math.round(a / 1e3).toLocaleString('en-US') + 'k';
+  else s = '$' + Math.round(a).toLocaleString('en-US');
+  return neg ? '-' + s : s;
+}
+
+function fmtExact(v) {
+  const neg = v < 0;
+  const s = '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+  return neg ? '(' + s + ')' : s;
+}
+
+function readParams() {
+  return {
+    startLogos: +els.startLogos.value,
+    monthlyGrowth: +els.monthlyGrowth.value / 100,
+    arpa: +els.arpa.value,
+    hwKit: +els.hwKit.value,
+    grossMargin: +els.grossMargin.value / 100,
+    churn: +els.churn.value / 100,
+    cac: +els.cac.value,
+    seedCash: +els.seedCash.value * 1000
+  };
+}
+
+function syncLabels(p) {
+  document.getElementById('v_startLogos').textContent = p.startLogos;
+  document.getElementById('v_monthlyGrowth').textContent = (p.monthlyGrowth * 100).toFixed(1) + '%';
+  document.getElementById('v_arpa').textContent = '$' + p.arpa.toLocaleString('en-US');
+  document.getElementById('v_hwKit').textContent = '$' + p.hwKit.toLocaleString('en-US');
+  document.getElementById('v_grossMargin').textContent = Math.round(p.grossMargin * 100) + '%';
+  document.getElementById('v_churn').textContent = (p.churn * 100).toFixed(1) + '%';
+  document.getElementById('v_cac').textContent = '$' + p.cac.toLocaleString('en-US');
+  document.getElementById('v_seedCash').textContent = '$' + Math.round(p.seedCash / 1000).toLocaleString('en-US') + 'k';
+}
+
+function computeModel(p) {
+  let logos = p.startLogos;
+  let cash = p.seedCash;
+  let minCash = cash;
+  let breakevenMonth = null;
+  const cashSeries = [cash];
+  const years = [];
+
+  for (let y = 1; y <= 5; y++) {
+    let saasRev = 0, hwRev = 0, gp = 0, sm = 0, rd = 0, ga = 0, ebitda = 0;
+    const baseFixedRd = 26000 + (y - 1) * 14000;
+    const baseFixedGa = 14000 + (y - 1) * 7500;
+
+    for (let m = 1; m <= 12; m++) {
+      const mIdx = (y - 1) * 12 + m;
+      const newLogos = Math.max(2, logos * p.monthlyGrowth);
+      const churned = logos * p.churn;
+      logos = Math.max(1, logos + newLogos - churned);
+
+      const mSaas = logos * p.arpa;
+      const mHw = newLogos * p.hwKit;
+      const mGp = mSaas * p.grossMargin + mHw * 0.48;
+      const mSm = newLogos * p.cac;
+      const mRd = baseFixedRd + mSaas * 0.08;
+      const mGa = baseFixedGa + (mSaas + mHw) * 0.05;
+      const mEbitda = mGp - mSm - mRd - mGa;
+
+      if (breakevenMonth === null && mEbitda >= 0) breakevenMonth = mIdx;
+      cash += mEbitda;
+      if (cash < minCash) minCash = cash;
+      cashSeries.push(cash);
+
+      saasRev += mSaas;
+      hwRev += mHw;
+      gp += mGp;
+      sm += mSm;
+      rd += mRd;
+      ga += mGa;
+      ebitda += mEbitda;
+    }
+
+    const endingArr = logos * p.arpa * 12;
+    years.push({
+      year: y,
+      endingLogos: Math.round(logos),
+      endingArr,
+      saasRev,
+      hwRev,
+      totalRev: saasRev + hwRev,
+      gp,
+      gmPct: (gp / Math.max(1, saasRev + hwRev)) * 100,
+      sm,
+      rd,
+      ga,
+      ebitda,
+      endingCash: cash
+    });
+  }
+
+  const ltv = (p.arpa * p.grossMargin) / Math.max(0.002, p.churn) + p.hwKit * 0.48;
+  const ltvCac = ltv / Math.max(1, p.cac);
+  const paybackMo = p.cac / Math.max(1, p.arpa * p.grossMargin);
+  const cagr = Math.pow(years[4].endingArr / Math.max(1, years[0].endingArr), 0.25) - 1;
+
+  return { years, cashSeries, minCash, breakevenMonth, ltv, ltvCac, paybackMo, cagr };
+}
+
+function renderRevChart(years) {
+  const W = 460, H = 228, padL = 52, padR = 14, padT = 18, padB = 30;
+  const maxRev = Math.max(1, ...years.map(y => y.totalRev));
+  const minVal = Math.min(0, ...years.map(y => y.ebitda));
+  const range = Math.max(1, maxRev - minVal);
+  const yScale = v => padT + ((maxRev - v) / range) * (H - padT - padB);
+  const zeroY = yScale(0);
+  const slotW = (W - padL - padR) / years.length;
+  const barW = slotW * 0.46;
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = minVal + (range * i) / 4;
+    const y = yScale(val);
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#222b3b" stroke-dasharray="3 3"/>`;
+    grid += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8f9db3" font-size="10" font-family="monospace">${fmtUsd(val)}</text>`;
+  }
+
+  let bars = '';
+  const ebPts = [];
+  years.forEach((d, idx) => {
+    const cx = padL + slotW * idx + slotW / 2;
+    const x = cx - barW / 2;
+    const ySaasTop = yScale(d.saasRev);
+    const yTotTop = yScale(d.totalRev);
+    const hSaas = Math.max(1, zeroY - ySaasTop);
+    const hHw = Math.max(0, ySaasTop - yTotTop);
+    bars += `<rect x="${x.toFixed(1)}" y="${ySaasTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${hSaas.toFixed(1)}" rx="3" fill="#38bdf8" opacity="0.88"><title>Y${d.year} SaaS: ${fmtUsd(d.saasRev)}</title></rect>`;
+    if (hHw > 0.5) {
+      bars += `<rect x="${x.toFixed(1)}" y="${yTotTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${hHw.toFixed(1)}" rx="3" fill="#d4a373" opacity="0.92"><title>Y${d.year} Hardware: ${fmtUsd(d.hwRev)}</title></rect>`;
+    }
+    bars += `<text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">Y${d.year}</text>`;
+    ebPts.push([cx, yScale(d.ebitda), d.ebitda]);
+  });
+
+  const pathD = ebPts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+  const dots = ebPts.map((pt, i) => `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4" fill="#4ade80" stroke="#0a0c10" stroke-width="1.5"><title>Y${i+1} EBITDA: ${fmtUsd(pt[2])}</title></circle>`).join('');
+
+  document.getElementById('chartRevWrap').innerHTML = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Annual Revenue Mix and EBITDA Chart">
+      ${grid}
+      <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#475569" stroke-width="1.2"/>
+      ${bars}
+      <path d="${pathD}" fill="none" stroke="#4ade80" stroke-width="2.4"/>
+      ${dots}
+    </svg>`;
+}
+
+function renderCashChart(cashSeries) {
+  const W = 460, H = 228, padL = 54, padR = 14, padT = 18, padB = 30;
+  const maxV = Math.max(100000, ...cashSeries);
+  const minV = Math.min(0, ...cashSeries);
+  const range = Math.max(1, maxV - minV);
+  const xScale = i => padL + (i / (cashSeries.length - 1)) * (W - padL - padR);
+  const yScale = v => padT + ((maxV - v) / range) * (H - padT - padB);
+  const zeroY = yScale(0);
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = minV + (range * i) / 4;
+    const y = yScale(val);
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#222b3b" stroke-dasharray="3 3"/>`;
+    grid += `<text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8f9db3" font-size="10" font-family="monospace">${fmtUsd(val)}</text>`;
+  }
+
+  const pts = cashSeries.map((v, i) => [xScale(i), yScale(v)]);
+  const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${zeroY.toFixed(1)} L${pts[0][0].toFixed(1)},${zeroY.toFixed(1)} Z`;
+
+  let xTicks = '';
+  for (let y = 0; y <= 5; y++) {
+    const x = xScale(y * 12);
+    xTicks += `<text x="${x.toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="monospace">M${y * 12}</text>`;
+  }
+
+  document.getElementById('chartCashWrap').innerHTML = `
+    <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="60 Month Cash Balance Curve">
+      <defs>
+        <linearGradient id="cashFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d4a373" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#d4a373" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#f87171" stroke-dasharray="5 3" stroke-width="1.3"/>
+      <path d="${areaD}" fill="url(#cashFill)"/>
+      <path d="${lineD}" fill="none" stroke="#d4a373" stroke-width="2.4"/>
+      ${xTicks}
+    </svg>`;
+}
+
+function renderTable(years) {
+  const rows = [
+    ['Active Paying Logos (EoP)', years.map(y => y.endingLogos.toLocaleString('en-US')), ''],
+    ['Ending ARR', years.map(y => fmtExact(y.endingArr)), 'row-strong'],
+    ['Recurring SaaS Revenue', years.map(y => fmtExact(y.saasRev)), ''],
+    ['Hardware Kit Attach Revenue', years.map(y => fmtExact(y.hwRev)), ''],
+    ['Total Revenue', years.map(y => fmtExact(y.totalRev)), 'row-strong'],
+    ['Gross Profit', years.map(y => fmtExact(y.gp)), ''],
+    ['Blended Gross Margin %', years.map(y => y.gmPct.toFixed(1) + '%'), ''],
+    ['Sales & Marketing (CAC)', years.map(y => fmtExact(-y.sm)), ''],
+    ['R&D & Engineering', years.map(y => fmtExact(-y.rd)), ''],
+    ['G&A Overhead', years.map(y => fmtExact(-y.ga)), ''],
+    ['Net EBITDA', years.map(y => `<span class="${y.ebitda >= 0 ? 'pos' : 'neg'}">${fmtExact(y.ebitda)}</span>`), 'row-ebitda'],
+    ['Ending Cash Balance', years.map(y => `<span class="${y.endingCash >= 0 ? 'pos' : 'neg'}">${fmtExact(y.endingCash)}</span>`), 'row-strong']
+  ];
+  document.getElementById('pnlBody').innerHTML = rows.map(([label, vals, cls]) =>
+    `<tr class="${cls}"><td>${label}</td>${vals.map(v => `<td>${v}</td>`).join('')}</tr>`
+  ).join('');
+}
+
+function update() {
+  const p = readParams();
+  syncLabels(p);
+  const m = computeModel(p);
+  lastModel = { params: p, model: m };
+
+  const y5 = m.years[4];
+  const y3 = m.years[2];
+  document.getElementById('kpiArr5').textContent = fmtUsd(y5.endingArr);
+  document.getElementById('kpiArrSub').textContent = `4-Yr ARR CAGR ${(m.cagr * 100).toFixed(0)}%`;
+
+  const ltvEl = document.getElementById('kpiLtvCac');
+  ltvEl.textContent = m.ltvCac.toFixed(1) + 'x';
+  ltvEl.className = 'kpi-val ' + (m.ltvCac >= 3.5 ? 'badge-good' : m.ltvCac >= 2.2 ? 'badge-warn' : 'badge-bad');
+  document.getElementById('kpiLtvSub').textContent = `LTV ${fmtUsd(m.ltv)} / CAC ${fmtUsd(p.cac)}`;
+
+  const pbEl = document.getElementById('kpiPayback');
+  pbEl.textContent = m.paybackMo.toFixed(1) + ' mo';
+  pbEl.className = 'kpi-val ' + (m.paybackMo <= 12 ? 'badge-good' : m.paybackMo <= 18 ? 'badge-warn' : 'badge-bad');
+
+  const beEl = document.getElementById('kpiBreakeven');
+  beEl.textContent = m.breakevenMonth ? `Month ${m.breakevenMonth}` : 'Post-Y5';
+  beEl.className = 'kpi-val ' + (m.breakevenMonth && m.breakevenMonth <= 24 ? 'badge-good' : m.breakevenMonth ? 'badge-warn' : 'badge-bad');
+
+  const mcEl = document.getElementById('kpiMinCash');
+  mcEl.textContent = fmtUsd(m.minCash);
+  mcEl.className = 'kpi-val ' + (m.minCash > 250000 ? 'badge-good' : m.minCash >= 0 ? 'badge-warn' : 'badge-bad');
+  document.getElementById('kpiRunwaySub').textContent = m.minCash >= 0 ? 'Self-funded on seed' : 'Needs bridge raise';
+
+  document.getElementById('kpiVal3').textContent = fmtUsd(y3.endingArr * 10);
+  document.getElementById('kpiValSub').textContent = `Y3 ARR ${fmtUsd(y3.endingArr)}`;
+
+  renderRevChart(m.years);
+  renderCashChart(m.cashSeries);
+  renderTable(m.years);
+}
+
+function applyPreset(key) {
+  const pr = PRESETS[key];
+  if (!pr) return;
+  currentPreset = key;
+  ids.forEach(id => { els[id].value = pr[id]; });
+  document.querySelectorAll('.scen-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === key));
+  document.getElementById('activeScenarioBadge').textContent = pr.label;
+  update();
+}
+
+ids.forEach(id => els[id].addEventListener('input', () => {
+  document.querySelectorAll('.scen-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('activeScenarioBadge').textContent = 'CUSTOM SENSITIVITY';
+  update();
+}));
+
+document.querySelectorAll('.scen-btn').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+document.getElementById('btnReset').addEventListener('click', () => applyPreset('base'));
+
+document.getElementById('btnExportCsv').addEventListener('click', () => {
+  if (!lastModel) return;
+  const ys = lastModel.model.years;
+  const lines = [
+    ['Metric (USD)', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+    ['Active Paying Logos', ...ys.map(y => y.endingLogos)],
+    ['Ending ARR', ...ys.map(y => Math.round(y.endingArr))],
+    ['Recurring SaaS Revenue', ...ys.map(y => Math.round(y.saasRev))],
+    ['Hardware Kit Attach Revenue', ...ys.map(y => Math.round(y.hwRev))],
+    ['Total Revenue', ...ys.map(y => Math.round(y.totalRev))],
+    ['Gross Profit', ...ys.map(y => Math.round(y.gp))],
+    ['Gross Margin %', ...ys.map(y => y.gmPct.toFixed(1) + '%')],
+    ['Sales & Marketing (CAC)', ...ys.map(y => -Math.round(y.sm))],
+    ['R&D & Engineering', ...ys.map(y => -Math.round(y.rd))],
+    ['G&A Overhead', ...ys.map(y => -Math.round(y.ga))],
+    ['Net EBITDA', ...ys.map(y => Math.round(y.ebitda))],
+    ['Ending Cash Balance', ...ys.map(y => Math.round(y.endingCash))]
+  ];
+  const csv = lines.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Yu_Chen_5Yr_SaaS_Hardware_Financial_Model.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+applyPreset('base');
+</script>
+</body>
+</html>
