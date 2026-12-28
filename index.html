@@ -537,17 +537,49 @@
   }
   @media print { body { display: none !important; } }
 
+  /* Cross-Category Multi-Discipline Tabs (v8.1) */
+  .practice-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .ptab-btn {
+    background: #141a26; color: var(--text-soft); border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 9px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: all .15s;
+  }
+  .ptab-btn span { font-family: var(--mono); font-size: 10.8px; color: var(--cyan); }
+  .ptab-btn:hover { border-color: var(--bronze); color: #fff; }
+  .ptab-btn.active { background: linear-gradient(135deg, rgba(212,163,115,0.22), rgba(56,189,248,0.14)); border-color: var(--bronze); color: #fff; }
+  .ptab-panel { display: none; }
+  .ptab-panel.active { display: block; }
+  .practice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .pcard {
+    background: linear-gradient(180deg, #131822 0%, #0f141d 100%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pcard:hover { border-color: var(--border-strong); }
+  .pcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; }
+  .pcard-tag { color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .pcard-price { color: var(--bronze); font-weight: 800; background: var(--bronze-soft); border: 1px solid rgba(212,163,115,0.35); padding: 3px 8px; border-radius: 6px; }
+  .pcard h3 { font-size: 15.6px; font-weight: 760; color: #f8fafc; line-height: 1.28; }
+  .pcard p { font-size: 13px; color: var(--muted); flex: 1; line-height: 1.55; }
+  .pcard-meta { font-family: var(--mono); font-size: 11.2px; color: #cbd5e1; padding-top: 9px; border-top: 1px solid #1f2737; }
+  .practice-footer {
+    margin-top: 14px; padding: 13px 16px; border-radius: 12px;
+    background: rgba(19, 24, 34, 0.85); border: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .practice-footer span { font-size: 12.8px; color: var(--text-soft); }
+
   /* Responsive */
   @media (max-width: 1120px) {
     .hero { grid-template-columns: 1fr; }
     .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .viewer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .res-grid, .srv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .res-grid, .srv-grid, .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nav-links { display: none; }
     .mobile-subnav { display: flex; }
   }
   @media (max-width: 820px) {
-    .viewer-grid, .ba-grid, .res-grid, .srv-grid { grid-template-columns: 1fr; }
+    .viewer-grid, .ba-grid, .res-grid, .srv-grid, .practice-grid { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
     .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .topbar-inner { padding: 10px 14px; gap: 10px; }
@@ -578,25 +610,27 @@
       </div>
     </a>
     <div class="nav-links">
-      <a href="#showreel">Showreel (1:00)</a>
+      <a href="#showreel">Showreel</a>
       <a href="#live-3d">Live 3D (6)</a>
-      <a href="#before-after">Before / After</a>
-      <a href="#portfolio">Portfolio (63)</a>
-      <a href="#resumes">Resumes</a>
-      <a href="#services">Pricing &amp; Stack</a>
+      <a href="#portfolio">3D &amp; CAD (63)</a>
+      <a href="#web-automation" onclick="openPracticeTab('web-automation', true)">Web &amp; Automation</a>
+      <a href="#pitch-decks-finmodels" onclick="openPracticeTab('pitch-decks-finmodels', true)">Pitch Decks &amp; FinModels</a>
+      <a href="#tech-docs-motion" onclick="openPracticeTab('tech-docs-motion', true)">Tech Docs &amp; Motion</a>
+      <a href="#resumes">Resumes (6)</a>
     </div>
     <div class="nav-actions">
       <button class="btn-copy" onclick="copyEmail()">Copy <span class="hide-sm">Email</span></button>
-      <a class="btn-primary" href="mailto:ying103890@gmail.com?subject=3D%20%2F%20CAD%20Project%20Inquiry">Hire / Contact</a>
+      <a class="btn-primary" href="mailto:ying103890@gmail.com?subject=3D%20%2F%20Engineering%20Project%20Inquiry">Hire / Contact</a>
     </div>
   </div>
   <div class="mobile-subnav" aria-label="Quick section jump">
     <a href="#showreel">Showreel</a>
     <a href="#live-3d">Live 3D (6)</a>
-    <a href="#before-after">Before/After</a>
-    <a href="#portfolio">Portfolio (63)</a>
-    <a href="#resumes">Resumes</a>
-    <a href="#services">Pricing</a>
+    <a href="#portfolio">3D &amp; CAD (63)</a>
+    <a href="#web-automation" onclick="openPracticeTab('web-automation', true)">Web &amp; Auto</a>
+    <a href="#pitch-decks-finmodels" onclick="openPracticeTab('pitch-decks-finmodels', true)">Pitch &amp; FinModel</a>
+    <a href="#tech-docs-motion" onclick="openPracticeTab('tech-docs-motion', true)">Docs &amp; Motion</a>
+    <a href="#resumes">Resumes (6)</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -1581,13 +1615,126 @@
     </main>
   </section>
 
-  <!-- SECTION 5: 3-TRACK RESUME CENTER (V6) -->
+  <!-- SECTION 4B: MULTI-DISCIPLINE SPECIALTY COLUMNS (WEB & AUTOMATION / PITCH DECKS & FINMODELS / TECH DOCS & MOTION) -->
+  <section class="sec" id="cross-practice">
+    <span id="web-automation" style="position:relative;top:-90px;"></span>
+    <span id="pitch-decks-finmodels" style="position:relative;top:-90px;"></span>
+    <span id="tech-docs-motion" style="position:relative;top:-90px;"></span>
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow cyan">Dedicated Cross-Category Engineering &amp; Advisory Practice</span>
+        <h2>Web3D Automation · Pitch Decks &amp; FinModels · Tech Docs &amp; Motion</h2>
+        <p class="sec-sub">Beyond native 3D &amp; CAD, the studio ships high-ticket async engineering deliverables across interactive web &amp; automation, investor pitch decks + dynamic financial models, and developer docs + SaaS launch motion.</p>
+      </div>
+    </div>
+
+    <div class="practice-tabs" role="tablist" aria-label="Specialty practice tabs">
+      <button type="button" class="ptab-btn active" data-ptab="web-automation" onclick="openPracticeTab('web-automation', false)"><span>01</span>Web &amp; Automation</button>
+      <button type="button" class="ptab-btn" data-ptab="pitch-decks-finmodels" onclick="openPracticeTab('pitch-decks-finmodels', false)"><span>02</span>Pitch Decks &amp; FinModels</button>
+      <button type="button" class="ptab-btn" data-ptab="tech-docs-motion" onclick="openPracticeTab('tech-docs-motion', false)"><span>03</span>Tech Docs &amp; Motion</button>
+    </div>
+
+    <!-- TAB 1: WEB & AUTOMATION -->
+    <div class="ptab-panel active" id="panel-web-automation">
+      <div class="practice-grid">
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Interactive Web &amp; Shopify</span><span class="pcard-price">From $650</span></div>
+          <h3>High-Converting SaaS, Shopify &amp; WebGL 3D Landing Pages</h3>
+          <p>Custom Next.js / React / Tailwind and Shopify Liquid storefronts embedding sub-2MB Draco GLB interactive product viewers, fast mobile checkout flows, and verified desktop + mobile layout QA.</p>
+          <div class="pcard-meta">Stack: Next.js · React · Three.js 0.187 · Shopify Liquid · Tailwind</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Workflow Automation</span><span class="pcard-price">From $500</span></div>
+          <h3>Python, Playwright, n8n &amp; LLM API Production Pipelines</h3>
+          <p>Resilient headless browser automation, webhook/API orchestrators, structured ETL pipelines, Chrome Extensions (MV3), and B2B LLM API onboarding playbooks (proven 78% -&gt; 93%+ first-call reliability).</p>
+          <div class="pcard-meta">Stack: Python · Node.js · Playwright/CDP · n8n · FastAPI · Docker</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Deterministic Eval &amp; QA</span><span class="pcard-price">From $600</span></div>
+          <h3>Sandboxed Geometry Solvers, Benchmarks &amp; Visual QA Harnesses</h3>
+          <p>Reproducible Dockerized Three.js/Python/OCCT verification engines with independent float64 NumPy graders covering 6-DOF collision, 3D nesting, harness routing, 5-axis CNC, and automated multi-viewport regression.</p>
+          <div class="pcard-meta">Live Proof: 6 WebGL Viewers Above · GitHub: github.com/666346</div>
+        </div>
+      </div>
+      <div class="practice-footer">
+        <span><strong>Ready to scope a Web3D, Shopify, or Python/n8n build?</strong> Includes staging link + clean Git repo handoff in 24-72h.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-primary" href="resumes/08_Yu_Chen_FullStack_Automation_Web3D_Shopify_ATS.pdf" target="_blank" rel="noopener">View Track E Resume (PDF) &#8599;</a>
+          <a class="btn-ghost" href="#live-3d">Inspect Live WebGL Demos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PITCH DECKS & FINMODELS -->
+    <div class="ptab-panel" id="panel-pitch-decks-finmodels">
+      <div class="practice-grid">
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Fundraising &amp; Strategy</span><span class="pcard-price">From $850</span></div>
+          <h3>Seed / Series-A Investor Pitch Decks + Dynamic 5-Year Excel Model</h3>
+          <p>Cohesive 12-18 slide executive deck paired with a zero-hardcode 5-year three-statement Excel/Python model covering SaaS ARR/churn/CAC/LTV unit economics, hardware BOM/COGS, and 3-scenario sensitivity tabs.</p>
+          <div class="pcard-meta">Deliverables: Editable PPTX/Figma/Slides + Formula-Linked .XLSX + PDF</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Analytics &amp; BI</span><span class="pcard-price">From $550</span></div>
+          <h3>Executive KPI Dashboards &amp; Automated Financial Reporting</h3>
+          <p>Interactive Power BI, Looker Studio, Excel, and Python/HTML dashboards tracking funnel conversion, cohort retention, gross margin sensitivity, and burn/runway without manual copy-paste errors.</p>
+          <div class="pcard-meta">Stack: Excel (XLOOKUP/Pivot) · Python Pandas/OpenPyXL · Power BI</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Brand &amp; Retail Launch</span><span class="pcard-price">From $450</span></div>
+          <h3>1:1 Packaging Die-Cuts, Brand Systems &amp; Launch Visual Kits</h3>
+          <p>Factory-verified structural packaging die-cuts (DXF/SVG/PDF, &gt;=2.5mm knife clearance) united with photorealistic 3D folded product CGI and Kickstarter-ready presentation assets (+30% historical CTR lift).</p>
+          <div class="pcard-meta">Live Proof: Portfolio Category 06 (Luxury CGI &amp; 1:1 Die-Cuts)</div>
+        </div>
+      </div>
+      <div class="practice-footer">
+        <span><strong>Fundraising or launching a product?</strong> Audit-clean formulas + zero-clutter slides + editable native files.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-primary" href="resumes/09_Yu_Chen_PitchDeck_FinancialModeling_Motion_ATS.pdf" target="_blank" rel="noopener">View Track F Resume (PDF) &#8599;</a>
+          <button type="button" class="btn-ghost" onclick="jumpToCat('06')">See Packaging &amp; Brand Proofs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TECH DOCS & MOTION -->
+    <div class="ptab-panel" id="panel-tech-docs-motion">
+      <div class="practice-grid">
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Docs-as-Code &amp; Manuals</span><span class="pcard-price">From $450</span></div>
+          <h3>API / SDK Documentation, SaaS Whitepapers &amp; Hardware Manuals</h3>
+          <p>Clear developer onboarding guides, OpenAPI/Markdown reference docs, technical whitepapers, and illustrated mechanical assembly / DFM manuals built directly from source code and CAD assemblies.</p>
+          <div class="pcard-meta">Stack: Markdown/MDX · OpenAPI · Docusaurus · Git · ISO Spec Sheets</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Commercial Motion</span><span class="pcard-price">From $750</span></div>
+          <h3>45-60s SaaS Product Explainers &amp; 3D Hardware Launch Videos</h3>
+          <p>Broadcast-sharp 1080p/4K product launch films combining animated UI callouts, Blender 5.3 Cycles raytraced hero shots, exploded mechanical cutaways, and tight pacing built for homepages and Product Hunt.</p>
+          <div class="pcard-meta">Live Proof: 60s 2.39:1 Cinema Showreel v7 Above · Blender 5.3 + FFmpeg</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-top"><span class="pcard-tag">Conversion Copy &amp; AI Eval</span><span class="pcard-price">From $400</span></div>
+          <h3>Technical Conversion Copywriting &amp; Multi-Track AI Evaluation</h3>
+          <p>Evidence-backed B2B landing page copy, crowdfunding narratives, and rigorous technical/coding/STEM AI evaluation rubrics (strictly commercial &amp; engineering work; zero academic ghostwriting).</p>
+          <div class="pcard-meta">Proven: 20+ B2B API Playbooks · 80+ Launch Copy &amp; Visual Campaigns</div>
+        </div>
+      </div>
+      <div class="practice-footer">
+        <span><strong>Need crisp docs or a 60s launch film?</strong> Structured outline + first preview delivered async within 24-48h.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-primary" href="resumes/07_Yu_Chen_Technical_Writer_Docs_ConversionCopy_ATS.pdf" target="_blank" rel="noopener">View Track D Resume (PDF) &#8599;</a>
+          <a class="btn-ghost" href="#showreel">Watch 60s Showreel v7</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 6-TRACK MULTI-DISCIPLINE RESUME CENTER (v2026.12) -->
   <section class="sec" id="resumes">
     <div class="sec-head">
       <div>
-        <span class="eyebrow cyan">Role-Specific Resumes &amp; Visual Cards (2026 v6)</span>
-        <h2>3-Track Resume Center (View Online)</h2>
-        <p class="sec-sub">Each discipline ships as a clean 1-page ATS-parsed PDF plus a matching 4-work Visual Executive Card updated with all 80+ verified project metrics.</p>
+        <span class="eyebrow cyan">Role-Specific Resumes &amp; Visual Cards (v2026.12)</span>
+        <h2>6-Track Resume Center (3D/CAD + Cross-Category)</h2>
+        <p class="sec-sub">Each discipline ships as a strict 1-page ATS-parsed PDF (plus 4-work Visual Executive Cards on our core 3D/CAD tracks) updated with verified 2026 commercial metrics.</p>
       </div>
       <button type="button" class="btn-ghost" onclick="openLbByIdx(63)">Inspect 2K Master Overview v9.5</button>
     </div>
@@ -1603,9 +1750,9 @@
       </div>
 
       <div class="res-card">
-        <span class="badge-mono" style="align-self:flex-start;">TRACK B · GAME PBR, RIG &amp; PYTHON</span>
-        <h3>Technical 3D, Game PBR, Unity Rig &amp; WebGL</h3>
-        <p>Tailored for game studios, collectible publishers, and technical 3D teams needing baked 2K PBR props, Unity humanoid rigging, keyed resin STLs, and Python/Three.js tooling.</p>
+        <span class="badge-mono" style="align-self:flex-start;">TRACK B · GAME PBR, RIG &amp; AI 3D EVAL</span>
+        <h3>Technical 3D, Game PBR, Unity Rig &amp; AI Eval</h3>
+        <p>Tailored for game studios, AI 3D labs, and technical 3D teams needing baked 2K PBR props, Unity humanoid rigging, keyed resin STLs, and Python/Three.js benchmarks.</p>
         <div class="res-links">
           <a class="btn-primary" href="resumes/03_Yu_Chen_Technical_3D_CAD_AI_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
           <a class="btn-ghost" href="resumes/04_Yu_Chen_Technical_3D_CAD_AI_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
@@ -1619,6 +1766,36 @@
         <div class="res-links">
           <a class="btn-primary" href="resumes/05_Yu_Chen_Mechanical_CAD_DFM_Drawings_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
           <a class="btn-ghost" href="resumes/06_Yu_Chen_Mechanical_CAD_DFM_Drawings_VisualCard.pdf" target="_blank" rel="noopener"><span>View Visual Portfolio Card</span><span>&#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="badge-mono bronze" style="align-self:flex-start;">TRACK D · TECH DOCS &amp; CONVERSION COPY</span>
+        <h3>Technical Writer, API Docs &amp; Launch Copy</h3>
+        <p>Tailored for developer-tool SaaS, hardware startups, and AI evaluation teams needing API/SDK docs, whitepapers, assembly manuals, and high-converting launch copy.</p>
+        <div class="res-links">
+          <a class="btn-primary" href="resumes/07_Yu_Chen_Technical_Writer_Docs_ConversionCopy_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
+          <a class="btn-ghost" href="#tech-docs-motion" onclick="openPracticeTab('tech-docs-motion', true)"><span>Open Tech Docs &amp; Motion Tab</span><span>&#8594;</span></a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="badge-mono" style="align-self:flex-start;">TRACK E · FULL-STACK AUTO, WEB3D &amp; SHOPIFY</span>
+        <h3>Python / n8n Automation, Web3D &amp; Shopify</h3>
+        <p>Tailored for SaaS, DTC e-commerce, and engineering teams needing Playwright/n8n workflow automation, Next.js/Three.js interactive apps, Shopify Liquid &amp; Chrome extensions.</p>
+        <div class="res-links">
+          <a class="btn-primary" href="resumes/08_Yu_Chen_FullStack_Automation_Web3D_Shopify_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
+          <a class="btn-ghost" href="#web-automation" onclick="openPracticeTab('web-automation', true)"><span>Open Web &amp; Automation Tab</span><span>&#8594;</span></a>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <span class="badge-mono" style="align-self:flex-start;">TRACK F · PITCH DECKS, FINMODELS &amp; MOTION</span>
+        <h3>Pitch Decks, Excel FinModels, BI &amp; SaaS Motion</h3>
+        <p>Tailored for founders, VC-backed teams, and hardware launches needing investor decks, dynamic 5-year Excel/Python financial models, BI dashboards &amp; 60s explainer reels.</p>
+        <div class="res-links">
+          <a class="btn-primary" href="resumes/09_Yu_Chen_PitchDeck_FinancialModeling_Motion_ATS.pdf" target="_blank" rel="noopener"><span>View ATS Resume (PDF)</span><span>&#8599;</span></a>
+          <a class="btn-ghost" href="#pitch-decks-finmodels" onclick="openPracticeTab('pitch-decks-finmodels', true)"><span>Open Pitch &amp; FinModels Tab</span><span>&#8594;</span></a>
         </div>
       </div>
     </div>
@@ -1892,8 +2069,24 @@ function jumpToCat(cat) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function openPracticeTab(tabId, scrollToSec = false) {
+  const valid = ['web-automation', 'pitch-decks-finmodels', 'tech-docs-motion'];
+  if (!valid.includes(tabId)) return;
+  document.querySelectorAll('.practice-tabs .ptab-btn').forEach(b => b.classList.toggle('active', b.dataset.ptab === tabId));
+  document.querySelectorAll('.ptab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+  if (history.replaceState) history.replaceState(null, '', '#' + tabId);
+  if (scrollToSec) {
+    const el = document.getElementById('cross-practice');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function applyHashRoute(scrollOnMatch) {
   const h = (location.hash || '').toLowerCase();
+  if (h === '#web-automation' || h === '#pitch-decks-finmodels' || h === '#tech-docs-motion') {
+    openPracticeTab(h.slice(1), scrollOnMatch);
+    return;
+  }
   if (h === '#live3d' || h === '#live-3d') {
     const el = document.getElementById('live-3d');
     if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
