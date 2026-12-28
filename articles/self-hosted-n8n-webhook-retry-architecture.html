@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Self-Hosted n8n on Docker: Idempotent Webhooks &amp; Zero-Drop Retry Queues | Yu Chen</title>
+  <meta name="description" content="Practical architecture guide for running self-hosted n8n in production with Postgres, Redis queue mode, webhook signature validation, idempotency keys, and dead-letter alerting." />
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --code-bg:#0a0e14; --green:#3fb950; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 20px 72px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.72; }
+    article { max-width:820px; margin:0 auto; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:24px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .tag { background:#1f2937; color:#93c5fd; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+    h1 { font-size:32px; line-height:1.25; margin:0 0 12px; letter-spacing:-0.02em; }
+    h2 { font-size:22px; margin:38px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); color:#f0f6fc; }
+    p, li { color:#c9d1d9; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:16px; overflow-x:auto; font-size:13.5px; line-height:1.55; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; background:#161b22; padding:2px 5px; border-radius:4px; color:#e6edf3; }
+    pre code { background:none; padding:0; }
+    .callout { background:var(--card); border-left:3px solid var(--accent); padding:14px 18px; border-radius:0 8px 8px 0; margin:22px 0; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<article>
+  <div class="meta">
+    <a href="./index.html">&larr; All Engineering Articles</a>
+    <span>By <strong>Yu Chen</strong></span>
+    <span>Published Dec 2026</span>
+    <span class="tag">n8n</span>
+    <span class="tag">Docker</span>
+    <span class="tag">Workflow Automation</span>
+  </div>
+
+  <h1>Production Self-Hosted n8n on Docker: Idempotent Webhooks and Zero-Drop Retry Queues</h1>
+
+  <p>Most self-hosted n8n instances start as a single container backed by SQLite. That works fine for internal notifications, until a Shopify flash sale or Twilio webhook spike triggers 40 parallel executions, locks SQLite, drops customer leads, or double-books a CRM appointment because the upstream sender retried after a 5-second timeout.</p>
+
+  <p>Moving from prototype to revenue-grade automation takes three concrete engineering changes: switching n8n to Postgres + Redis queue mode, returning <code>202 Accepted</code> immediately before heavy downstream work, and guarding every side effect with an idempotency key.</p>
+
+  <h2>1. Split Webhook Ingestion From Worker Execution (Docker Compose)</h2>
+  <p>Running n8n in <code>EXECUTIONS_MODE=queue</code> lets lightweight webhook containers accept incoming HTTP traffic in under 40 ms while dedicated worker containers drain BullMQ jobs from Redis without blocking HTTP responses:</p>
+
+  <pre><code>services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: n8n
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: n8n
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U n8n"]
+      interval: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+  n8n-main:
+    image: n8nio/n8n:latest
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: ${PG_PASSWORD}
+      EXECUTIONS_MODE: queue
+      QUEUE_BULL_REDIS_HOST: redis
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_METRICS: "true"
+    ports:
+      - "127.0.0.1:5678:5678"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  n8n-worker:
+    image: n8nio/n8n:latest
+    command: worker --concurrency=10
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: ${PG_PASSWORD}
+      EXECUTIONS_MODE: queue
+      QUEUE_BULL_REDIS_HOST: redis
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+    depends_on:
+      - n8n-main
+
+volumes:
+  pg_data:
+  redis_data:</code></pre>
+
+  <h2>2. Enforce Idempotency Before Touching CRMs or Billing APIs</h2>
+  <p>Stripe, Shopify, and Twilio all guarantee <em>at-least-once</em> webhook delivery. If a downstream CRM call takes 8 seconds, the sender will retry the same event ID. Create a tiny Postgres deduplication table and check it as Node #2 in every revenue-critical workflow:</p>
+
+  <pre><code>CREATE TABLE IF NOT EXISTS webhook_dedupe (
+  event_key TEXT PRIMARY KEY,
+  source TEXT NOT NULL,
+  received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Atomic insert inside an n8n Postgres node:
+INSERT INTO webhook_dedupe (event_key, source)
+VALUES ($1, $2)
+ON CONFLICT (event_key) DO NOTHING
+RETURNING event_key;</code></pre>
+
+  <p>Follow the Postgres node with an <strong>IF node</strong> checking <code>{{$json.event_key}}</code> is non-empty. If the key already existed, the branch stops cleanly with zero duplicate SMS messages, CRM deals, or Slack alerts.</p>
+
+  <div class="callout">
+    <strong>Verify HMAC signatures before deduplicating.</strong> Reject unsigned or tampered requests inside a Function/Code node using <code>crypto.timingSafeEqual</code> before writing anything to Postgres, so external scanners cannot bloat your deduplication table.
+  </div>
+
+  <h2>3. Wire a Central Dead-Letter Error Workflow</h2>
+  <p>Silent workflow failures cost agencies clients. Create a dedicated <code>Error_Trigger_DLQ</code> workflow and assign it as the Error Workflow on every production pipeline. When any node exhausts retries (HTTP 429/5xx), log the failed execution ID, node name, and sanitized payload to a Postgres <code>dead_letter_jobs</code> table and ping Slack/email with a direct replay URL:</p>
+
+  <pre><code>// n8n Code Node inside Error_Trigger_DLQ
+const err = $input.first().json;
+return [{
+  json: {
+    execution_id: err.execution?.id || "unknown",
+    workflow: err.workflow?.name || "unnamed",
+    failed_node: err.execution?.lastNodeExecuted || "unknown",
+    message: (err.execution?.error?.message || "").slice(0, 400),
+    replay_url: `https://n8n.yourdomain.com/workflow/${err.workflow?.id}/executions/${err.execution?.id}`,
+    captured_at: new Date().toISOString(),
+  }
+}];</code></pre>
+
+  <p>With queue mode, atomic Postgres idempotency, and a dead-letter replay log in place, a modest 2 vCPU / 4 GB VPS cleanly handles thousands of client CRM, SMS, and Shopify automation events per day with predictable recovery whenever third-party APIs hiccup.</p>
+
+  <footer>
+    Written by <strong>Yu Chen</strong> (Workflow Automation &amp; Technical Systems Engineer). Portfolio &amp; demos: <a href="https://666346.github.io/3d-portfolio/">666346.github.io/3d-portfolio</a>.
+  </footer>
+</article>
+</body>
+</html>

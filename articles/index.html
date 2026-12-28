@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering &amp; Technical Writing Samples | Yu Chen</title>
+  <style>
+    body { margin:0; padding:40px 20px; background:#0d1117; color:#e6edf3; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; }
+    h1 { font-size:28px; margin:0 0 8px; }
+    p.sub { color:#8b949e; margin:0 0 28px; }
+    .card { display:block; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:18px 20px; margin-bottom:14px; text-decoration:none; color:inherit; }
+    .card:hover { border-color:#58a6ff; }
+    .card h2 { margin:0 0 6px; font-size:18px; color:#58a6ff; }
+    .card p { margin:0; color:#c9d1d9; font-size:14px; }
+    .back { display:inline-block; margin-bottom:18px; color:#58a6ff; text-decoration:none; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../">&larr; Back to Interactive 3D &amp; Engineering Portfolio</a>
+    <h1>Engineering Tutorials &amp; Technical Writing Samples</h1>
+    <p class="sub">Hands-on guides covering Three.js/WebGL optimization, Python CAD QA automation, and production n8n workflow architecture.</p>
+
+    <a class="card" href="./threejs-glb-draco-production-pipeline.html">
+      <h2>Optimizing Commercial 3D Assets for Three.js: Sub-2MB Draco + KTX2 WebGL Pipelines</h2>
+      <p>Hard mobile performance budgets, UASTC vs. ETC1S texture transcoding, Three.js loader cleanup, and automated CI draw-call gates.</p>
+    </a>
+
+    <a class="card" href="./blender-python-headless-cad-qa-pipeline.html">
+      <h2>Deterministic Headless 3D &amp; CAD QA in Python</h2>
+      <p>Automated watertight mesh verification with Trimesh, pairwise B-Rep zero-interference checks in build123d, and headless Blender orthographic clay sheets.</p>
+    </a>
+
+    <a class="card" href="./self-hosted-n8n-webhook-retry-architecture.html">
+      <h2>Production Self-Hosted n8n on Docker: Idempotent Webhooks &amp; Zero-Drop Retry Queues</h2>
+      <p>Postgres + Redis queue mode, atomic webhook deduplication, HMAC verification, and central dead-letter error alerting.</p>
+    </a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deterministic Headless 3D & CAD QA Pipelines in Python | Yu Chen</title>
+  <meta name="description" content="How to build an automated Python and headless Blender geometry QA gate that catches non-manifold edges, inverted normals, boolean interferences, and unit scale drift before delivery." />
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --code-bg:#0a0e14; --green:#3fb950; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 20px 72px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.72; }
+    article { max-width:820px; margin:0 auto; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:24px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .tag { background:#1f2937; color:#93c5fd; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+    h1 { font-size:32px; line-height:1.25; margin:0 0 12px; letter-spacing:-0.02em; }
+    h2 { font-size:22px; margin:38px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); color:#f0f6fc; }
+    p, li { color:#c9d1d9; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:16px; overflow-x:auto; font-size:13.5px; line-height:1.55; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; background:#161b22; padding:2px 5px; border-radius:4px; color:#e6edf3; }
+    pre code { background:none; padding:0; }
+    .callout { background:var(--card); border-left:3px solid var(--green); padding:14px 18px; border-radius:0 8px 8px 0; margin:22px 0; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<article>
+  <div class="meta">
+    <a href="./index.html">&larr; All Engineering Articles</a>
+    <span>By <strong>Yu Chen</strong></span>
+    <span>Published Dec 2026</span>
+    <span class="tag">Python</span>
+    <span class="tag">CAD / DFM</span>
+    <span class="tag">Automation</span>
+  </div>
+
+  <h1>Deterministic Headless 3D &amp; CAD QA in Python: Catching Geometry Defects Before Client Delivery</h1>
+
+  <p>Visual spot-checks in a 3D viewport miss the exact defects that break CNC toolpaths and resin slicers: a single non-manifold seam hidden inside an undercut, a part exported in meters instead of millimeters, or a 0.15 mm boolean collision between two mating brackets.</p>
+
+  <p>Instead of opening every exported <code>.stl</code> and <code>.step</code> file manually, you can run a fast, deterministic Python QA gate that exits non-zero whenever a mesh or B-Rep assembly violates watertightness, bounding-box scale, or clearance rules.</p>
+
+  <h2>1. Mesh Watertightness and Scale Gate with Trimesh</h2>
+  <p>For 3D-printable STL/OBJ/GLB deliverables, <code>trimesh</code> inspects manifold topology, winding consistency, Euler characteristic, and exact millimeter dimensions in under 300 milliseconds per part:</p>
+
+  <pre><code>#!/usr/bin/env python3
+"""mesh_qa_gate.py - Automated watertight and unit-scale gate for STL/GLB exports."""
+import json
+import sys
+from pathlib import Path
+import trimesh
+
+
+def audit_mesh(path: Path, max_dim_mm: float = 300.0, min_dim_mm: float = 2.0) -> dict:
+    loaded = trimesh.load(path, force="mesh")
+    if isinstance(loaded, trimesh.Scene):
+        mesh = trimesh.util.concatenate(tuple(loaded.geometry.values()))
+    else:
+        mesh = loaded
+
+    extents = [round(float(x), 3) for x in mesh.extents]
+    issues = []
+
+    if not mesh.is_watertight:
+        issues.append("NON_WATERTIGHT_MESH")
+    if not mesh.is_winding_consistent:
+        issues.append("INCONSISTENT_FACE_WINDING")
+    if mesh.volume <= 0:
+        issues.append(f"NON_POSITIVE_VOLUME ({mesh.volume:.4f})")
+    if max(extents) > max_dim_mm or max(extents) < min_dim_mm:
+        issues.append(f"SUSPECT_UNIT_SCALE extents_mm={extents}")
+
+    return {
+        "file": path.name,
+        "faces": int(len(mesh.faces)),
+        "extents_mm": extents,
+        "volume_mm3": round(float(mesh.volume), 2),
+        "watertight": bool(mesh.is_watertight),
+        "status": "PASS" if not issues else "FAIL",
+        "issues": issues,
+    }
+
+
+def main() -> int:
+    target = Path(sys.argv[1])
+    files = [target] if target.is_file() else sorted(target.glob("*.stl"))
+    results = [audit_mesh(f) for f in files]
+    print(json.dumps(results, indent=2))
+    failed = [r for r in results if r["status"] != "PASS"]
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())</code></pre>
+
+  <h2>2. Zero-Interference B-Rep Clearance Check with build123d</h2>
+  <p>STL checks catch triangle errors, but multi-part mechanical assemblies also need exact B-Rep intersection checks on the native <code>.step</code> solids. Using OpenCASCADE via <code>build123d</code>, you can compute pairwise intersection volume between every mating solid and enforce <code>0.000 mm3</code> collision:</p>
+
+  <pre><code>from itertools import combinations
+from build123d import import_step
+
+def verify_zero_interference(step_path: str, tolerance_mm3: float = 1e-3) -> list[dict]:
+    assembly = import_step(step_path)
+    solids = list(assembly.solids())
+    collisions = []
+
+    for idx_a, idx_b in combinations(range(len(solids)), 2):
+        solid_a, solid_b = solids[idx_a], solids[idx_b]
+        # Fast AABB rejection before exact B-Rep boolean intersection
+        if not solid_a.bounding_box().overlaps(solid_b.bounding_box()):
+            continue
+        overlap = solid_a & solid_b
+        vol = sum(s.volume for s in overlap.solids())
+        if vol > tolerance_mm3:
+            collisions.append({
+                "pair": (idx_a, idx_b),
+                "overlap_mm3": round(vol, 4),
+            })
+    return collisions</code></pre>
+
+  <div class="callout">
+    <strong>Why add the AABB bounding-box pre-filter?</strong> Running exact OpenCASCADE boolean intersections across a 40-part assembly requires 780 pairwise operations. Filtering by axis-aligned bounding boxes first skips ~90% of non-adjacent pairs and cuts validation time from 45 seconds down to ~3 seconds.
+  </div>
+
+  <h2>3. Automated Orthographic Clay Renders via Headless Blender</h2>
+  <p>Geometry numbers pass CI, while automated four-view orthographic clay renders catch silhouette proportions, upside-down logos, and floating fasteners. Invoke Blender headlessly with a dedicated script so every build emits a standardized review sheet:</p>
+
+  <pre><code>blender --background --python render_clay_sheet.py -- \
+  --input ./exports/bracket_v4.stl \
+  --output ./qa/bracket_v4_4view.png \
+  --samples 32</code></pre>
+
+  <p>Pairing the JSON topology report (<code>PASS / FAIL</code> exit code) with the 4-view orthographic render turns subjective manual inspection into a reproducible, two-minute pre-shipment gate that scales across both single prototypes and 40-part production kits.</p>
+
+  <footer>
+    Written by <strong>Yu Chen</strong> (CAD Automation &amp; Technical 3D Engineer). Live demos at <a href="https://666346.github.io/3d-portfolio/">666346.github.io/3d-portfolio</a>.
+  </footer>
+</article>
+</body>
+</html>
