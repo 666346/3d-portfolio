@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditing 3-Statement Excel Financial Models in Python (openpyxl) | Yu Chen</title>
+  <meta name="description" content="A practical Python + openpyxl QA script for catching #REF! errors, silent hardcoded overrides in formula rows, and balance-sheet check drift before shipping investor financial models." />
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --code-bg:#0a0e14; --green:#3fb950; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 20px 72px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.72; }
+    article { max-width:820px; margin:0 auto; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:24px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+    .tag { background:#1f2937; color:#93c5fd; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+    h1 { font-size:32px; line-height:1.25; margin:0 0 12px; letter-spacing:-0.02em; }
+    h2 { font-size:22px; margin:38px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); color:#f0f6fc; }
+    p, li { color:#c9d1d9; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:16px; overflow-x:auto; font-size:13.5px; line-height:1.55; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.9em; background:#161b22; padding:2px 5px; border-radius:4px; color:#e6edf3; }
+    pre code { background:none; padding:0; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:14px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:var(--card); color:#f0f6fc; }
+    .callout { background:var(--card); border-left:3px solid var(--green); padding:14px 18px; border-radius:0 8px 8px 0; margin:22px 0; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<article>
+  <div class="meta">
+    <a href="./index.html">&larr; All Engineering Articles</a>
+    <span>By <strong>Yu Chen</strong></span>
+    <span>Published Dec 2026</span>
+    <span class="tag">Financial Modeling</span>
+    <span class="tag">Python / openpyxl</span>
+    <span class="tag">FP&amp;A QA</span>
+  </div>
+
+  <h1>Auditing 3-Statement Excel Financial Models in Python: Catching Formula Drift Before Investor Review</h1>
+
+  <p>Nothing undermines founder or CFO credibility faster in a fundraising data room than an investor opening a 5-year Excel forecast and spotting a stray <code>#REF!</code> cell, a Balance Sheet that drifts off by $14,200 in Year 4, or a hardcoded number typed over Month 19 in an otherwise dynamic revenue row.</p>
+
+  <p>Manual spot-checking across 12 tabs and 60 monthly columns does not scale. By pairing LibreOffice headless recalculation with a 70-line Python <code>openpyxl</code> auditor, you can turn every Excel model revision into a repeatable pass/fail check in under four seconds.</p>
+
+  <h2>1. Four Silent Defects Every Model QA Gate Must Catch</h2>
+  <table>
+    <thead>
+      <tr><th>Defect Class</th><th>Why Visual Checks Miss It</th><th>Automated Detection Rule</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Formula errors (<code>#REF!</code>, <code>#DIV/0!</code>, <code>#VALUE!</code>, <code>#NAME?</code>)</td><td>Hidden in off-screen sensitivity tabs or Month 48+</td><td>Inspect recalculated cached values (<code>data_only=True</code>) across all sheets</td></tr>
+      <tr><td>Hardcoded override inside a formula row</td><td>Looks identical visually when formatted as currency</td><td>Flag any numeric cell in a row where &gt;= 75% of peer columns are formulas</td></tr>
+      <tr><td>Balance Sheet tie-out drift</td><td>Sub-dollar rounding hides behind whole-dollar display</td><td>Assert <code>abs(Assets - (Liabilities + Equity)) &lt; 0.01</code> for every period</td></tr>
+      <tr><td>Stale un-evaluated workbook cache</td><td>Programmatically written <code>.xlsx</code> files store <code>None</code> for formula outputs</td><td>Recalculate headless via LibreOffice before running the Python audit</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Recalculate Formulas Headlessly First</h2>
+  <p>When models are generated or updated via scripts, Excel has not yet populated cached values. Convert through LibreOffice in headless mode so every formula evaluates with a real calculation engine before auditing:</p>
+
+  <pre><code>soffice --headless --convert-to xlsx --outdir ./qa_tmp ./models/SeriesA_5Yr_Model_v4.xlsx</code></pre>
+
+  <h2>3. Deterministic Python Model Auditor (openpyxl)</h2>
+  <p>Load the recalculated workbook twice: once with <code>data_only=False</code> to inspect raw formulas, and once with <code>data_only=True</code> to verify evaluated numeric outputs:</p>
+
+  <pre><code>#!/usr/bin/env python3
+"""audit_fin_model.py - Automated Excel financial model QA gate."""
+import json
+import sys
+from pathlib import Path
+from openpyxl import load_workbook
+
+EXCEL_ERRORS = {"#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL!"}
+
+
+def audit_workbook(xlsx_path: Path) -> dict:
+    wb_formula = load_workbook(xlsx_path, data_only=False)
+    wb_values = load_workbook(xlsx_path, data_only=True)
+
+    formula_errors = []
+    hardcode_overrides = []
+    balance_checks = []
+
+    for sheet_name in wb_formula.sheetnames:
+        ws_f = wb_formula[sheet_name]
+        ws_v = wb_values[sheet_name]
+
+        for row_idx in range(1, ws_f.max_row + 1):
+            row_formulas = 0
+            row_numbers = []
+
+            for col_idx in range(1, ws_f.max_column + 1):
+                raw = ws_f.cell(row_idx, col_idx).value
+                val = ws_v.cell(row_idx, col_idx).value
+                coord = f"{sheet_name}!{ws_f.cell(row_idx, col_idx).coordinate}"
+
+                # 1. Catch Excel calculation errors in either formula or evaluated value
+                if isinstance(val, str) and val.strip() in EXCEL_ERRORS:
+                    formula_errors.append({"cell": coord, "error": val.strip(), "formula": str(raw)})
+                elif isinstance(raw, str) and any(err in raw for err in EXCEL_ERRORS):
+                    formula_errors.append({"cell": coord, "error": "ERROR_IN_FORMULA", "formula": raw})
+
+                # 2. Track formula vs numeric cells across horizontal forecast rows
+                if isinstance(raw, str) and raw.startswith("="):
+                    row_formulas += 1
+                elif isinstance(raw, (int, float)) and col_idx >= 3:
+                    row_numbers.append((coord, raw))
+
+            # Flag suspected hardcoded overrides in predominantly formula-driven rows
+            total_data_cells = row_formulas + len(row_numbers)
+            if total_data_cells >= 6 and (row_formulas / total_data_cells) >= 0.75 and row_numbers:
+                for coord, num in row_numbers:
+                    hardcode_overrides.append({"cell": coord, "hardcoded_value": num})
+
+            # 3. Verify explicit "Balance Check" / "BS Check" rows equal zero
+            label = str(ws_f.cell(row_idx, 1).value or ws_f.cell(row_idx, 2).value or "").lower()
+            if "balance check" in label or "bs check" in label:
+                for col_idx in range(3, ws_v.max_column + 1):
+                    v = ws_v.cell(row_idx, col_idx).value
+                    if isinstance(v, (int, float)) and abs(v) > 0.01:
+                        balance_checks.append({
+                            "cell": f"{sheet_name}!{ws_v.cell(row_idx, col_idx).coordinate}",
+                            "drift": round(float(v), 4),
+                        })
+
+    passed = not (formula_errors or balance_checks)
+    return {
+        "file": xlsx_path.name,
+        "status": "PASS" if passed else "FAIL",
+        "formula_errors": formula_errors,
+        "balance_sheet_drift": balance_checks,
+        "hardcode_override_warnings": hardcode_overrides[:25],
+    }
+
+
+if __name__ == "__main__":
+    report = audit_workbook(Path(sys.argv[1]))
+    print(json.dumps(report, indent=2))
+    raise SystemExit(0 if report["status"] == "PASS" else 1)</code></pre>
+
+  <div class="callout">
+    <strong>Separating hard failures from warnings:</strong> Treat <code>formula_errors</code> and <code>balance_sheet_drift</code> as non-negotiable CI failures (exit code 1). Keep <code>hardcode_override_warnings</code> as review prompts because legitimate models often hardcode Period 0 actuals while driving Months 1-60 via formulas.
+  </div>
+
+  <h2>4. Pairing Automated Audits With Clean Executive Charts</h2>
+  <p>Once the workbook exits with code <code>0</code>, export clean KPI summaries (ARR bridge, burn runway, cohort payback, sensitivity heatmaps) directly from the audited Python values into board-ready decks and interactive HTML dashboards so slide numbers never diverge from the underlying spreadsheet.</p>
+
+  <footer>
+    Written by <strong>Yu Chen</strong> (Financial Modeling, BI &amp; Automation Specialist). Explore more technical writeups at <a href="https://666346.github.io/3d-portfolio/articles/">666346.github.io/3d-portfolio/articles</a>.
+  </footer>
+</article>
+</body>
+</html>
