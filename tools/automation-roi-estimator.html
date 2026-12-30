@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI &amp; n8n Workflow Automation ROI Estimator | Yu Chen</title>
+  <meta name="description" content="Calculate real payback weeks, Year-1 net savings, and an idempotent self-hosted n8n / Python / Playwright / Shopify workflow architecture blueprint." />
+  <link rel="stylesheet" href="./dfm-style.css" />
+  <style>
+    input[type="range"] { width: 100%; max-width: 100%; accent-color: var(--amber); cursor: pointer; }
+    .range-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .range-val { font-family: var(--mono); font-size: 13px; color: #fde68a; font-weight: 700; }
+    .hero h1, .hero p, .proc-btn, .kpi-card { overflow-wrap: break-word; word-break: break-word; max-width: 100%; }
+    .topo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 920px) { .topo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .topo-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Primary Navigation">
+      <div class="topbar-links">
+        <a href="../">&larr; Portfolio Home</a>
+        <a href="./index.html">All Free Micro-Tools</a>
+        <a href="./dfm-tolerance-checklist.html">CAD &amp; DFM Calculator</a>
+        <a href="../articles/idempotent-n8n-playwright-pipelines-production-guide.html">Read: Production n8n/Playwright Guide</a>
+      </div>
+      <span class="badge-spec">Free Ops Micro-Tool · Zero Login</span>
+    </nav>
+
+    <header class="hero">
+      <h1>Workflow Automation ROI &amp; Idempotent Architecture Estimator</h1>
+      <p>Adjust your manual hours, hourly cost, and daily volume to calculate exact payback weeks, Year-1 net savings vs. self-hosted Docker n8n/Python pipelines, and a zero-drop architecture blueprint.</p>
+    </header>
+
+    <div class="process-tabs" id="stackTabs" role="tablist" aria-label="Automation Stack"></div>
+
+    <main class="grid-main">
+      <section class="panel" aria-label="Workload Inputs">
+        <h2 class="panel-title">01 · Manual Workload</h2>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngHours" style="margin:0;">Weekly Manual Hours</label><span class="range-val" id="valHours">25 hrs/wk</span></div>
+          <input id="rngHours" type="range" min="2" max="120" step="1" value="25" />
+        </div>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngRate" style="margin:0;">Blended Team Cost ($/hr)</label><span class="range-val" id="valRate">$45/hr</span></div>
+          <input id="rngRate" type="range" min="15" max="150" step="5" value="45" />
+        </div>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngRecs" style="margin:0;">Daily Webhooks / Records</label><span class="range-val" id="valRecs">1,500/day</span></div>
+          <input id="rngRecs" type="range" min="50" max="25000" step="50" value="1500" />
+        </div>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngErr" style="margin:0;">Manual Error / Rework Rate</label><span class="range-val" id="valErr">6%</span></div>
+          <input id="rngErr" type="range" min="1" max="25" step="1" value="6" />
+        </div>
+
+        <p id="stackNote" style="font-size: 13px; color: var(--muted); margin: 14px 0 0; border-top: 1px solid var(--border); padding-top: 12px;"></p>
+      </section>
+
+      <section class="panel" aria-label="ROI Results & Architecture">
+        <h2 class="panel-title"><span>02 · 12-Month Payback Projection</span></h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Annual Manual Burn</div>
+            <div class="kpi-val" id="kpiBurn" style="color: #fca5a5;">$63,414</div>
+            <div class="kpi-sub">Incl. rework overhead</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Year-1 Net Savings</div>
+            <div class="kpi-val" id="kpiSavings" style="color: var(--green);">+$52,616</div>
+            <div class="kpi-sub" id="kpiSavingsSub">1,105 hrs reclaimed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Payback Period</div>
+            <div class="kpi-val" id="kpiPayback" style="color: #fde68a;">0.9 wks</div>
+            <div class="kpi-sub" id="kpiPaybackSub">Self-hosted Docker</div>
+          </div>
+        </div>
+
+        <div class="kpi-card" style="margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <span class="kpi-label" style="margin: 0;">Recommended Implementation Tier</span>
+          <span id="tierVal" style="font-family: var(--mono); font-size: 13px; color: #fde68a; font-weight: 700;"></span>
+        </div>
+
+        <div class="risk-banner" id="roiBanner"></div>
+
+        <div class="diagram-wrap">
+          <svg id="roiSvg" viewBox="0 0 540 200" role="img" aria-label="12-month manual vs automated cumulative cost curve"></svg>
+          <div class="diagram-caption">
+            <span style="color:#fca5a5;">■ RED: CUMULATIVE MANUAL COST</span>
+            <span style="color:#6ee7b7;">■ GREEN: AUTOMATION BUILD + RUN</span>
+          </div>
+        </div>
+
+        <h3 class="panel-title" style="margin-top: 8px;">03 · Recommended Idempotent Topology</h3>
+        <div class="topo-grid" id="topoGrid"></div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btnCopyBrief">Copy Markdown ROI Brief</button>
+          <button type="button" class="btn" id="btnPrintPdf">Print / Save PDF</button>
+          <span class="toast" id="copyToast" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cta-card" aria-label="White-Label Automation Sprint">
+      <div class="cta-copy">
+        <div class="cta-kicker">Async White-Label Automation &amp; Shopify/Web3D Contractor (UTC+8)</div>
+        <h2>Need a self-hosted n8n, Python/Playwright, or Shopify pipeline shipped in 48 hours?</h2>
+        <p>I partner directly with founders and 5–30 person agencies behind the scenes to deliver unit-tested webhooks, Redis/Postgres queues, headless Playwright audits, and lightweight Web3D configurators with zero client-facing friction.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">Book $450 48h Pilot Sprint (Contra · 0% Fee)</a>
+        <a class="btn" href="mailto:ying103890@gmail.com?subject=Workflow%20Automation%20%2F%20White-Label%20Sprint">Email Workflow Brief</a>
+      </div>
+    </aside>
+
+    <footer class="footer-note">
+      <span>Built by Yu Chen · Pure client-side HTML/JS (zero telemetry).</span>
+      <span><a href="./index.html">All Free Engineering Tools</a> · <a href="../">Portfolio Home</a></span>
+    </footer>
+  </div>
+
+  <script src="./roi-engine.js"></script>
+</body>
+</html>

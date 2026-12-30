@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Idempotent n8n + Playwright Pipelines Without Silent Failures | Yu Chen</title>
+  <style>
+    body { margin:0; padding:40px 20px 72px; background:#0d1117; color:#e6edf3; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.72; }
+    .wrap { max-width:780px; margin:0 auto; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1 { font-size:30px; line-height:1.25; margin:14px 0 8px; }
+    h2 { font-size:21px; margin:32px 0 10px; color:#f0f6fc; border-bottom:1px solid #30363d; padding-bottom:6px; }
+    p, li { color:#c9d1d9; font-size:15.5px; }
+    .meta { color:#8b949e; font-size:13.5px; margin-bottom:24px; }
+    pre { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; color:#e6edf3; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .callout { background:#161b22; border-left:3px solid #f59e0b; padding:14px 16px; border-radius:6px; margin:20px 0; }
+    .cta { margin-top:36px; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; All Engineering Articles</a> · <a href="../tools/automation-roi-estimator.html">Open Free Automation ROI Estimator</a></p>
+    <h1>Production Idempotent n8n + Playwright Pipelines: Stopping Duplicate CRM Writes &amp; Silent Scraper Drift</h1>
+    <div class="meta">By Yu Chen · Workflow Automation &amp; Full-Stack Systems · 5 min read</div>
+
+    <p>Most agency automation workflows look clean in a demo screen-share and break on week two in production. Two failure modes account for 90% of client panic tickets: webhook retries creating duplicate CRM deals/invoices, and headless Playwright jobs hanging quietly until container RAM spikes.</p>
+
+    <div class="callout">
+      <strong>Interactive Companion Tool:</strong> Estimate exact payback weeks, Year-1 net savings, and recommended Docker/queue architecture with the free <a href="../tools/automation-roi-estimator.html">Workflow Automation ROI Estimator</a>.
+    </div>
+
+    <h2>1. Atomic Idempotency Before Any Side Effect</h2>
+    <p>Never trust an upstream SaaS webhook to deliver "exactly once." Shopify, Stripe, HubSpot, and Typeform all retry on transient timeouts. Before creating a record or sending a client email, compute a deterministic SHA-256 event key and gate it inside Postgres with <code>ON CONFLICT DO NOTHING</code>:</p>
+
+<pre><code>CREATE TABLE IF NOT EXISTS processed_events (
+  event_hash TEXT PRIMARY KEY,
+  source     TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Atomic claim inside n8n Postgres node (returns 1 row only on first execution)
+INSERT INTO processed_events (event_hash, source)
+VALUES ($1, $2)
+ON CONFLICT (event_hash) DO NOTHING
+RETURNING event_hash;
+</code></pre>
+
+    <h2>2. Bounded Playwright Microservices Over Embedded Browser Nodes</h2>
+    <p>Running headless Chromium directly inside an n8n worker process risks taking down unrelated webhooks when a slow page leaks memory. Isolate Playwright behind a lightweight FastAPI worker container with hard per-job timeouts and clean browser context teardown:</p>
+
+<pre><code>from contextlib import asynccontextmanager
+from playwright.async_api import async_playwright
+
+async def run_bounded_audit(url: str, timeout_ms: int = 20000) -&gt; dict:
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True, args=["--disable-dev-shm-usage"])
+        try:
+            ctx = await browser.new_context(viewport={"width": 1440, "height": 900})
+            page = await ctx.new_page()
+            resp = await page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            title = await page.title()
+            return {"status": resp.status if resp else 0, "title": title}
+        finally:
+            await browser.close()
+</code></pre>
+
+    <h2>3. Dead-Letter Queue (DLQ) &amp; Heartbeat Monitoring</h2>
+    <ul>
+      <li><strong>Never fail silently:</strong> Wire n8n's global Error Workflow to log failing execution IDs, payload hashes, and HTTP status codes into a Postgres <code>dlq_events</code> table plus a concise Slack/email alert.</li>
+      <li><strong>Exponential retry cap:</strong> Cap automatic retries at 3 attempts (<code>10s → 60s → 300s</code>) and flag schema drift immediately instead of burning API credits in an infinite loop.</li>
+    </ul>
+
+    <div class="cta">
+      <strong>Need white-label n8n, Python/Playwright, or Shopify automation capacity for Q1?</strong>
+      <p style="margin:8px 0 12px;">Model your savings with the <a href="../tools/automation-roi-estimator.html">Automation ROI Estimator</a>, or kick off a <a href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">48-hour $450 Pilot Sprint on Contra (0% fee)</a>.</p>
+    </div>
+  </div>
+</body>
+</html>
