@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Floating-Region DFM Audits for Multi-Part 3D Prints (0.08–0.12mm Slicing) | Yu Chen</title>
+  <style>
+    body { margin:0; padding:40px 20px 72px; background:#0d1117; color:#e6edf3; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.72; }
+    .wrap { max-width:780px; margin:0 auto; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1 { font-size:30px; line-height:1.25; margin:14px 0 8px; }
+    h2 { font-size:21px; margin:32px 0 10px; color:#f0f6fc; border-bottom:1px solid #30363d; padding-bottom:6px; }
+    p, li { color:#c9d1d9; font-size:15.5px; }
+    .meta { color:#8b949e; font-size:13.5px; margin-bottom:24px; }
+    pre { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; color:#e6edf3; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .callout { background:#161b22; border-left:3px solid #f59e0b; padding:14px 16px; border-radius:6px; margin:20px 0; }
+    .cta { margin-top:36px; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; All Engineering Articles</a> · <a href="../tools/dfm-tolerance-checklist.html">Open Free DFM Tolerance Calculator</a></p>
+    <h1>Eliminating Floating Regions &amp; Assembly Interference in Multi-Part 3D Prints (0.08–0.12 mm Layer Audit)</h1>
+    <div class="meta">By Yu Chen · CAD / DFM &amp; Automated Geometry QA · 6 min read</div>
+
+    <p>Most failed commercial FDM and resin prints do not fail because of bad slicer profiles. They fail in CAD because a mesh that looks solid in an orthographic viewport hides a 0.25 mm air gap, an unsupported mid-air island (floating region), or zero clearance on a keyed peg.</p>
+
+    <div class="callout">
+      <strong>Interactive Companion Tool:</strong> Need instant clearances, wall minimums, and an exportable Markdown/PDF QA sheet for Bambu P2S FDM, Resin SLA, CNC 6061, Injection Molding, or USPTO Patent Drawings? Use the free <a href="../tools/dfm-tolerance-checklist.html">CAD &amp; DFM Tolerance Calculator</a>.
+    </div>
+
+    <h2>1. Why Standard "Watertight" Checks Miss Floating Islands</h2>
+    <p>Running <code>mesh.is_watertight</code> in Trimesh or Blender's 3D-Print Toolbox catches open edges and flipped normals, but a mesh can be 100% manifold and still produce a print-stopping <strong>floating cantilever or floating region</strong> at 0.08–0.12 mm slice resolution. Common culprits in multi-part figurines, enclosures, and emblem kits include:</p>
+    <ul>
+      <li><strong>Detached decorative reliefs:</strong> Badges, trim rings, or accessories floating 0.1 mm off the primary shell instead of overlapping 0.3 mm before boolean union.</li>
+      <li><strong>Downward-pointing overhangs:</strong> Collar corners, hanging straps, or under-extruded chin tips whose lowest Z-vertex appears in slice <em>N</em> with zero polygon overlap in slice <em>N - 1</em>.</li>
+      <li><strong>Zero-clearance mating keys:</strong> Designing a 6.00 mm peg inside a 6.00 mm pocket works mathematically in CAD and jams immediately on real hardware.</li>
+    </ul>
+
+    <h2>2. Automated Z-Slice Floating Region Check in Python</h2>
+    <p>Before opening OrcaSlicer or Bambu Studio, a lightweight 30-line Python script using <code>trimesh</code> and <code>shapely</code> can slice the mesh at <code>0.12 mm</code> intervals and flag every disconnected 2D island whose centroid has zero support overlap on the layer below:</p>
+
+<pre><code>import numpy as np
+import trimesh
+
+def audit_floating_regions(stl_path: str, layer_h: float = 0.12, min_area: float = 0.25):
+    mesh = trimesh.load(stl_path, force="mesh")
+    assert mesh.is_watertight, "FAIL: Mesh has non-manifold / open boundary edges"
+
+    z_min, z_max = mesh.bounds[:, 2]
+    heights = np.arange(z_min + layer_h, z_max, layer_h)
+    sections = mesh.section_multiplane(
+        plane_origin=[0, 0, 0], plane_normal=[0, 0, 1], heights=heights
+    )
+
+    prev_poly = None
+    alerts = []
+    for z, sec in zip(heights, sections):
+        if sec is None:
+            prev_poly = None
+            continue
+        cur_polys = list(sec.polygons_full)
+        if prev_poly is not None:
+            for poly in cur_polys:
+                if poly.area &gt;= min_area and not poly.intersects(prev_poly.buffer(0.20)):
+                    alerts.append((round(float(z), 2), round(float(poly.area), 2)))
+        prev_poly = trimesh.path.polygons.unary_union(cur_polys) if cur_polys else None
+    return alerts
+</code></pre>
+
+    <h2>3. Practical Assembly Clearances That Work First Try</h2>
+    <ul>
+      <li><strong>Bambu P2S / CoreXY FDM (0.4 mm nozzle):</strong> Use <code>+0.15 mm</code> per side for snug locating pins, <code>+0.22 mm</code> for sliding joints, and a <code>0.4 mm × 45°</code> bottom chamfer to neutralize first-layer elephant foot.</li>
+      <li><strong>8K/12K Resin SLA:</strong> Use <code>+0.10–0.16 mm</code> unilateral keying clearance and add at least two <code>&gt;= 2.5 mm</code> hidden drain/vent holes in hollowed volumes to prevent suction cupping.</li>
+      <li><strong>CNC 6061 Aluminum:</strong> Keep internal vertical corner radii at <code>&gt;= 1/3</code> pocket depth (min <code>R1.5 mm</code>) and allow <code>+0.015–0.025 mm</code> per side if parts will be Type II/III anodized.</li>
+    </ul>
+
+    <h2>4. Closing the Loop Before Client Handoff</h2>
+    <p>Combining watertight verification, Z-slice floating-island checks, and pairwise clearance verification turns multi-part 3D-print kits from trial-and-error reprints into deterministic first-try manufacturing deliveries.</p>
+
+    <div class="cta">
+      <strong>Need DFM cleanup, watertight multi-part CAD, or ISO/USPTO engineering sheets?</strong>
+      <p style="margin:8px 0 12px;">Use the free <a href="../tools/dfm-tolerance-checklist.html">DFM Tolerance Calculator</a>, or book a <a href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">48-hour $450 Commercial CAD/DFM Sprint on Contra (0% fee)</a>.</p>
+    </div>
+  </div>
+</body>
+</html>

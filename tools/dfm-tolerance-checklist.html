@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CAD &amp; DFM Tolerance Calculator + Patent Drawing Checklist | Yu Chen</title>
+  <meta name="description" content="Instant manufacturing tolerance calculator and pre-production DFM checklist for Bambu P2S FDM, Resin SLA, CNC 6061 Aluminum, ABS Injection Molding, and USPTO 37 CFR 1.84 Patent Drawings." />
+  <link rel="stylesheet" href="./dfm-style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Primary Navigation">
+      <div class="topbar-links">
+        <a href="../">&larr; Interactive 3D &amp; CAD Portfolio</a>
+        <a href="../articles/">Engineering Articles</a>
+        <a href="../articles/bambu-p2s-zero-floating-region-dfm-checklist.html">Read: Zero-Floating-Region DFM Guide</a>
+      </div>
+      <span class="badge-spec">Free Engineering Micro-Tool · Zero Login</span>
+    </nav>
+
+    <header class="hero">
+      <h1>CAD &amp; DFM Tolerance Calculator + Pre-Production Checklist</h1>
+      <p>Pick your manufacturing process and part envelope to get instant wall-thickness minimums, unilateral assembly clearances, draft/overhang rules, and an exportable Markdown/PDF QA sheet.</p>
+    </header>
+
+    <div class="process-tabs" id="processTabs" role="tablist" aria-label="Manufacturing Process"></div>
+
+    <main class="grid-main">
+      <!-- Left Controls Panel -->
+      <section class="panel" aria-label="Part Parameters">
+        <h2 class="panel-title">01 · Part Parameters</h2>
+
+        <div class="field-group">
+          <label>Bounding Envelope (mm)</label>
+          <div class="dims-row">
+            <div class="dim-box"><span>X</span><input id="dimX" type="number" min="1" max="2000" value="120" aria-label="Length X in mm" /></div>
+            <div class="dim-box"><span>Y</span><input id="dimY" type="number" min="1" max="2000" value="85" aria-label="Width Y in mm" /></div>
+            <div class="dim-box"><span>Z</span><input id="dimZ" type="number" min="1" max="2000" value="60" aria-label="Height Z in mm" /></div>
+          </div>
+          <div class="envelope-meta" id="envMeta"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="fitSelect">Mating Fit / Joint Class</label>
+          <select id="fitSelect">
+            <option value="press">Press / Tight Interference Fit</option>
+            <option value="snug" selected>Snug Locating Pin / Keyed Assembly</option>
+            <option value="sliding">Free Sliding Clearance Fit</option>
+            <option value="snap">Detachable Snap-Fit / Multi-Part Kit</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="gradeSelect">Detail / Structural Grade</label>
+          <select id="gradeSelect">
+            <option value="fine">Fine Detail (0.2 mm Nozzle / Miniature / Cosmetic)</option>
+            <option value="standard" selected>Standard Commercial Production</option>
+            <option value="structural">Heavy-Duty / Load-Bearing Enclosure</option>
+          </select>
+        </div>
+
+        <p id="procSummary" style="font-size: 13px; color: var(--muted); margin: 14px 0 0; border-top: 1px solid var(--border); padding-top: 12px;"></p>
+      </section>
+
+      <!-- Right Computed Spec + SVG + Checklist Panel -->
+      <section class="panel" aria-label="Computed DFM Spec">
+        <h2 class="panel-title">
+          <span>02 · Computed Tolerance Sheet</span>
+          <span id="scoreText" style="color: var(--green);">0/8 PASSED (0%)</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiWallLabel">Min Wall Thickness</div>
+            <div class="kpi-val" id="kpiWall">1.2 mm</div>
+            <div class="kpi-sub" id="kpiWallSub">Standard</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiClrLabel">Unilateral Clearance</div>
+            <div class="kpi-val" id="kpiClr">+0.15 mm</div>
+            <div class="kpi-sub" id="kpiClrSub">Per side</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiAngLabel">Angle Limit</div>
+            <div class="kpi-val" id="kpiAng" style="font-size: 15px;">45°</div>
+            <div class="kpi-sub" id="kpiAngSub">ISO / Layer</div>
+          </div>
+        </div>
+
+        <div class="kpi-card" style="margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <span class="kpi-label" id="kpiFilletLabel" style="margin: 0;">Fillet / Chamfer Rule</span>
+          <span style="font-family: var(--mono); font-size: 13.5px; color: #fde68a; font-weight: 600;" id="kpiFillet">0.4 mm × 45°</span>
+        </div>
+
+        <div class="risk-banner" id="riskBanner"></div>
+
+        <div class="diagram-wrap">
+          <svg id="toleranceSvg" viewBox="0 0 540 180" role="img" aria-label="Cross-section tolerance diagram"></svg>
+          <div class="diagram-caption">
+            <span>LIVE CROSS-SECTION · UNILATERAL CLEARANCE &amp; WALL RULE</span>
+            <span>ALL DIMENSIONS IN MILLIMETERS (MM)</span>
+          </div>
+        </div>
+
+        <h3 class="panel-title" style="margin-top: 8px;">03 · Pre-Production Audit Gate</h3>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <ul class="checklist" id="checklistUl"></ul>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btnCopyMd">Copy Markdown Spec</button>
+          <button type="button" class="btn" id="btnDownloadMd">Download .md Checklist</button>
+          <button type="button" class="btn" id="btnPrintPdf">Print / Save PDF</button>
+          <span class="toast" id="copyToast" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Natural High-Trust Conversion Footer -->
+    <aside class="cta-card" aria-label="Engineering Sprint Offer">
+      <div class="cta-copy">
+        <div class="cta-kicker">Cad Crowd Top Designer · 1 Gold · Global Rank #354 / 166,128</div>
+        <h2>Need STEP/IGES CAD cleanup, zero-interference DFM, or USPTO patent sheets in 48 hours?</h2>
+        <p>I work asynchronously with hardware founders and product agencies to deliver watertight 3D-print kits, CNC-ready STEP assemblies, ISO/patent 2D sheets, 1:1 packaging dielines, and photoreal Cycles visuals.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">Book $450 48h Sprint (Contra · 0% Fee)</a>
+        <a class="btn" href="mailto:ying103890@gmail.com?subject=CAD%20%2F%20DFM%20Engineering%20Sprint%20Inquiry">Email STEP / Brief Directly</a>
+      </div>
+    </aside>
+
+    <footer class="footer-note">
+      <span>Built by Yu Chen · Pure client-side HTML/JS (zero telemetry, zero server uploads).</span>
+      <span><a href="./index.html">All Free Engineering Tools</a> · <a href="../">Portfolio Home</a></span>
+    </footer>
+  </div>
+
+  <script src="./dfm-engine.js"></script>
+</body>
+</html>
