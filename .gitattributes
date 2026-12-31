@@ -1,0 +1,4 @@
+resumes/*.pdf binary
+models/*.glb binary
+assets/*.woff2 binary
+assets/draco/*.wasm binary
