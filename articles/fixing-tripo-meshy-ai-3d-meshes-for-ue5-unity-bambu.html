@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixing Tripo, Meshy &amp; Rodin AI 3D Meshes for UE5, Unity, WebGL &amp; 3D Printing | Yu Chen</title>
+  <style>
+    body { margin:0; padding:40px 20px 72px; background:#0d1117; color:#e6edf3; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.72; }
+    .wrap { max-width:780px; margin:0 auto; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1 { font-size:30px; line-height:1.25; margin:14px 0 8px; }
+    h2 { font-size:21px; margin:32px 0 10px; color:#f0f6fc; border-bottom:1px solid #30363d; padding-bottom:6px; }
+    p, li { color:#c9d1d9; font-size:15.5px; }
+    .meta { color:#8b949e; font-size:13.5px; margin-bottom:24px; }
+    pre { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; color:#e6edf3; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .callout { background:#161b22; border-left:3px solid #10b981; padding:14px 16px; border-radius:6px; margin:20px 0; }
+    .cta { margin-top:36px; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; All Engineering Articles</a> · <a href="../tools/ai-3d-mesh-audit-estimator.html">Open Free Zero-Upload Mesh Auditor</a></p>
+    <h1>Fixing Raw Tripo, Meshy &amp; Rodin AI 3D Meshes for UE5, Unity, WebGL &amp; Bambu 3D Printing</h1>
+    <div class="meta">By Yu Chen · 3D Technical Art &amp; Production Retopo · 6 min read</div>
+
+    <p>AI 3D generators like Tripo, Meshy, and Rodin cut concept blockout time from days to minutes—but dropping a raw 150,000-triangle soup straight into Unreal Engine 5, Unity, a Shopify WebGL viewer, or Bambu Studio breaks production fast. Baked-in directional shadows fight dynamic lighting, non-manifold internal shells crash slicers, and chaotic UV islands ruin mipmapping.</p>
+
+    <div class="callout">
+      <strong>Inspect Your Mesh Locally (Zero Upload):</strong> Drag any <code>.GLB</code>, <code>.OBJ</code>, or <code>.STL</code> into the free <a href="../tools/ai-3d-mesh-audit-estimator.html">AI 3D Mesh Topology Auditor</a> to check exact triangle count, non-manifold edges, open holes, UV channels, and rescue time in 3 seconds inside your browser.
+    </div>
+
+    <h2>1. The 4 Production Blockers Inside Every Raw AI Mesh</h2>
+    <ul>
+      <li><strong>Non-manifold internal pockets &amp; T-junctions:</strong> Marching-cubes reconstruction leaves floating interior triangles and edges shared by 3+ faces. Slicers flag floating regions or hollow out critical walls.</li>
+      <li><strong>Baked lighting inside Albedo:</strong> Raw AI diffuse maps paint harsh ambient occlusion and specular highlights directly into BaseColor, causing props to look plastic under dynamic UE5 Lumen or Unity URP lights.</li>
+      <li><strong>Unusable edge loops for hard-surface or rigging:</strong> Dense, uneven triangulated soup cannot hold crisp mechanical chamfers, UV seams, or clean skeletal weight painting.</li>
+      <li><strong>15–40 MB unoptimized glTF payloads:</strong> Oversized un-atlased textures stall mobile WebGL viewers and Shopify 3D embeds.</li>
+    </ul>
+
+    <h2>2. Deterministic 5-Step Production Rescue Pipeline</h2>
+    <ol>
+      <li><strong>Automated Intake Audit:</strong> Quantize-weld vertices and scan edge incidence in Python (<code>trimesh</code>) to isolate open boundary loops (<code>count == 1</code>) and non-manifold intersections (<code>count &gt; 2</code>).</li>
+      <li><strong>Hard-Surface vs. Organic Retopo Split:</strong> Rebuild mechanical flanges, cylinders, and bevels cleanly with quad/CAD precision while preserving organic hero silhouettes through controlled cage retopology (typically cutting 120k tris down to 4k–15k LOD0).</li>
+      <li><strong>Clean UV Packing &amp; Normal/AO Transfer:</strong> Unwrap to a single 78%+ utilization UV sheet per asset and bake crisp tangent-space Normal + Cavity/AO maps from the cleaned high-poly source.</li>
+      <li><strong>Albedo Delighting &amp; ORM Channel Packing:</strong> Strip directional shadow artifacts from the base color and author physically calibrated Roughness + Metallic maps packed into a single ORM texture.</li>
+      <li><strong>Target Export Gate:</strong> Verify UE5/Unity collision &amp; pivots, Draco+KTX2 sub-2MB <code>.GLB</code> for web, or 100% watertight <code>0.12 mm</code> Z-slice zero-floating-region <code>.STL/.3MF</code> for Bambu P2S / Resin SLA.</li>
+    </ol>
+
+<pre><code>import trimesh
+
+def verify_production_ready(path: str, max_tris: int = 18000, require_watertight: bool = False):
+    mesh = trimesh.load(path, force="mesh")
+    tris = len(mesh.faces)
+    watertight = bool(mesh.is_watertight)
+    assert tris &lt;= max_tris, f"Over budget: {tris} &gt; {max_tris} tris"
+    if require_watertight:
+        assert watertight, "FAIL: non-manifold or open boundary edges remain"
+    return {"tris": tris, "watertight": watertight, "extents": [round(x, 2) for x in mesh.extents]}
+</code></pre>
+
+    <div class="cta">
+      <strong>Have a batch of AI-generated props, game assets, or 3D-print minis that need production rescue?</strong>
+      <p style="margin:8px 0 12px;">Run a zero-upload check with the <a href="../tools/ai-3d-mesh-audit-estimator.html">AI 3D Mesh Auditor</a>, or book a <a href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">48-hour $450 Production Rescue Sprint on Contra (0% fee)</a>.</p>
+    </div>
+  </div>
+</body>
+</html>

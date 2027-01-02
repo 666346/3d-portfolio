@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Local AI 3D Mesh Auditor &amp; Cleanup Estimator (.GLB / .OBJ / .STL) | Yu Chen</title>
+  <meta name="description" content="100% client-side zero-upload 3D mesh inspector for Tripo, Meshy, and Rodin AI models. Check triangles, non-manifold edges, open holes, UVs, and instant cleanup pricing for UE5, Unity, WebGL, and Bambu 3D printing." />
+  <link rel="stylesheet" href="./dfm-style.css" />
+  <style>
+    .nda-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; color: #a7f3d0; background: var(--green-soft); border: 1px solid rgba(16,185,129,0.42); padding: 4px 10px; border-radius: 999px; }
+    .drop-zone { border: 2px dashed var(--border-hi); border-radius: 12px; padding: 22px 16px; text-align: center; background: var(--surface-2); cursor: pointer; transition: all 0.16s ease; margin-bottom: 12px; }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: var(--amber); background: rgba(245,158,11,0.08); }
+    .drop-zone strong { display: block; font-size: 14.5px; margin-bottom: 4px; color: var(--text); }
+    .drop-zone span { font-size: 12.5px; color: var(--muted); }
+    .sample-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .sample-btn { padding: 8px 10px; font-size: 12px; min-height: 38px; }
+    #meshCanvas { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); cursor: grab; background: #080c11; }
+    #meshCanvas:active { cursor: grabbing; }
+    .quote-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .grid-main > * { min-width: 0; max-width: 100%; }
+    .hero h1, .hero p, .proc-btn, .kpi-card { overflow-wrap: break-word; word-break: break-word; max-width: 100%; }
+    @media (max-width: 600px) { .sample-row, .quote-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Primary Navigation">
+      <div class="topbar-links">
+        <a href="../">&larr; Portfolio Home</a>
+        <a href="./index.html">All 4 Free Tools</a>
+        <a href="./dfm-tolerance-checklist.html">DFM Calculator</a>
+        <a href="../articles/fixing-tripo-meshy-ai-3d-meshes-for-ue5-unity-bambu.html">Read: Fixing Tripo/Meshy Meshes Guide</a>
+      </div>
+      <span class="nda-pill">100% Client-Side · Zero File Upload · NDA-Safe</span>
+    </nav>
+
+    <header class="hero">
+      <h1>AI 3D Mesh Topology Auditor &amp; Cleanup Estimator</h1>
+      <p>Drop any <code>.GLB</code>, <code>.OBJ</code>, or <code>.STL</code> (from Tripo, Meshy, Rodin, or CAD exports) to inspect triangle budget, non-manifold edges, open holes, UV channels, and transparent production rescue pricing in 3 seconds — without your file ever leaving your browser.</p>
+    </header>
+
+    <div class="process-tabs" id="profileTabs" role="tablist" aria-label="Target Pipeline"></div>
+
+    <main class="grid-main">
+      <!-- Left Dropzone + Local 3D Wireframe Viewport -->
+      <section class="panel" aria-label="Local Mesh Loader">
+        <h2 class="panel-title">01 · Drop Local Mesh (Zero Upload)</h2>
+
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drop GLB, OBJ, or STL file">
+          <strong>Drop .GLB / .OBJ / .STL here or click to browse</strong>
+          <span>Runs 100% locally in browser RAM · Zero server upload</span>
+          <input id="meshFileInput" type="file" accept=".glb,.obj,.stl" hidden />
+        </div>
+
+        <div class="sample-row">
+          <button type="button" class="btn sample-btn" id="btnSampleDirty">Load Dirty AI Sample</button>
+          <button type="button" class="btn sample-btn" id="btnSampleClean">Load Clean Retopo Sample</button>
+        </div>
+
+        <div id="dropStatus" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:12px;">Showing built-in Dirty Tripo/Meshy AI Prop sample. Drop your own file anytime.</div>
+
+        <canvas id="meshCanvas" width="320" height="240" aria-label="Interactive local 3D wireframe preview"></canvas>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;">
+          <span>DRAG TO ORBIT WIREFRAME</span>
+          <span>ZERO CLOUD UPLOAD</span>
+        </div>
+      </section>
+
+      <!-- Right Diagnostics + Cleanup Quote -->
+      <section class="panel" aria-label="Mesh Health Diagnostics">
+        <h2 class="panel-title">
+          <span>02 · Topology &amp; Pipeline Audit</span>
+          <span id="scoreBadge" style="color: var(--red);">HEALTH SCORE: 0 / 100</span>
+        </h2>
+
+        <div id="fileMeta" style="font-family:var(--mono);font-size:12px;color:var(--blue);margin-bottom:14px;"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Triangle Count</div>
+            <div class="kpi-val" id="kpiTris">118,420</div>
+            <div class="kpi-sub" id="kpiTrisSub">Budget check</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Manifold / Holes</div>
+            <div class="kpi-val" id="kpiTopo" style="font-size:16px;">37 NM / 148 Holes</div>
+            <div class="kpi-sub" id="kpiTopoSub">Exact edge map</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Materials &amp; UV</div>
+            <div class="kpi-val" id="kpiUv" style="font-size:16px;">6 Mat · No UV</div>
+            <div class="kpi-sub" id="kpiUvSub">Bounding Box</div>
+          </div>
+        </div>
+
+        <div class="risk-banner danger" id="auditBanner"></div>
+
+        <h3 class="panel-title" style="margin-top: 8px;">03 · Automated Production Rescue Estimate</h3>
+        <div class="quote-grid">
+          <div class="kpi-card" style="border-color: rgba(245,158,11,0.4);">
+            <div class="kpi-label">Single Hero Asset</div>
+            <div class="kpi-val" id="estSingle" style="color:#fde68a;">~$220</div>
+            <div class="kpi-sub" id="estSingleSub">48h Retopo + Bake</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">5-Asset Batch (15% Off)</div>
+            <div class="kpi-val" id="estPack5">~$940</div>
+            <div class="kpi-sub">Unified texel &amp; LOD0–2</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">10-Asset Pack (22% Off)</div>
+            <div class="kpi-val" id="estPack10">~$1,720</div>
+            <div class="kpi-sub">White-label QA sheet</div>
+          </div>
+        </div>
+
+        <h3 class="panel-title" style="margin-top: 8px;">04 · Exact Findings &amp; Remediation Plan</h3>
+        <ul class="checklist" id="findingsUl"></ul>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btnCopyAudit">Copy Markdown Audit Report</button>
+          <button type="button" class="btn" id="btnDownloadAudit">Download .md Report</button>
+          <span class="toast" id="copyToast" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cta-card" aria-label="AI Mesh Rescue Sprint">
+      <div class="cta-copy">
+        <div class="cta-kicker">Cad Crowd Top Designer · 1 Gold · Global Rank #354 / 166,128</div>
+        <h2>Need dirty Tripo / Meshy / scan meshes cleaned into production UE5, Unity, WebGL, or Bambu P2S assets?</h2>
+        <p>I clean raw AI meshes and scans asynchronously into quad-clean game topology, de-lit baked PBR atlases, sub-2MB Draco GLBs, or 100% watertight zero-floating-region 3D-print kits — backed by automated Python QA.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">Book $450 48h Rescue Sprint (Contra · 0% Fee)</a>
+        <a class="btn" href="mailto:ying103890@gmail.com?subject=AI%203D%20Mesh%20Cleanup%20%2F%20Retopo%20Sprint">Email Mesh Audit Report</a>
+      </div>
+    </aside>
+
+    <footer class="footer-note">
+      <span>Built by Yu Chen · 100% pure browser JS binary parsers (zero uploads, NDA-safe).</span>
+      <span><a href="./index.html">All 4 Free Engineering Tools</a> · <a href="../">Portfolio Home</a></span>
+    </footer>
+  </div>
+
+  <script src="./mesh-audit-engine.js"></script>
+</body>
+</html>
