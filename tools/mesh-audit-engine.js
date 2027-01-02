@@ -4,39 +4,37 @@
 
 const TARGET_PROFILES = {
   ue5_unity: {
-    name: "UE5 / Unity Real-Time Prop",
+    name: "Unity / UE5",
     maxTris: 25000,
     idealTris: 12000,
     maxMats: 2,
     needsUv: true,
     needsWatertight: false,
-    unitHint: "meters (game scale)",
     baseRate: 120
   },
   webgl_threejs: {
-    name: "Three.js / Shopify WebGL (<2MB)",
+    name: "Blender / WebGL",
     maxTris: 18000,
     idealTris: 8000,
     maxMats: 2,
     needsUv: true,
     needsWatertight: false,
-    unitHint: "meters (glTF 2.0 + Draco)",
     baseRate: 140
   },
   fdm_sla_print: {
-    name: "Bambu P2S FDM / Resin SLA Print",
+    name: "Bambu P2S / 3D Print",
     maxTris: 350000,
     idealTris: 120000,
     maxMats: 99,
     needsUv: false,
     needsWatertight: true,
-    unitHint: "millimeters (watertight STL/3MF)",
     baseRate: 135
   }
 };
 
 let currentProfile = "ue5_unity";
 let currentAudit = null;
+let unitScale = "auto";
 let previewState = { yaw: 0.55, pitch: 0.35, dragging: false, lastX: 0, lastY: 0, autoSpin: true };
 
 /* ---------- Binary & Text Mesh Parsers ---------- */
@@ -97,29 +95,36 @@ function parseOBJ(buffer, fileName) {
   const indices = [];
   const mats = new Set();
   let uvCount = 0;
+  let hasUv = true;
 
   const lines = text.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line || line.startsWith("#")) continue;
-    if (line.startsWith("v ")) {
+    const line = lines[i].replace(/#.*/, "").trim();
+    if (!line) continue;
+    if (/^v\s/.test(line)) {
       const p = line.split(/\s+/);
       if (p.length >= 4) verts.push(parseFloat(p[1]), parseFloat(p[2]), parseFloat(p[3]));
-    } else if (line.startsWith("vt ")) {
+    } else if (/^vt\s/.test(line)) {
       uvCount++;
     } else if (line.startsWith("usemtl ")) {
       mats.add(line.slice(7).trim());
-    } else if (line.startsWith("f ")) {
+    } else if (/^f\s/.test(line)) {
       const p = line.split(/\s+/).slice(1);
       const vTotal = verts.length / 3;
       const faceVerts = [];
+      let mapped = true;
       for (const tok of p) {
-        let idx = parseInt(tok.split("/")[0], 10);
-        if (!Number.isFinite(idx)) continue;
+        const [pos, uv] = tok.split("/");
+        let idx = Number(pos);
+        if (!Number.isInteger(idx)) continue;
         if (idx < 0) idx = vTotal + idx;
         else idx = idx - 1;
-        if (idx >= 0 && idx < vTotal) faceVerts.push(idx);
+        if (idx < 0 || idx >= vTotal) continue;
+        faceVerts.push(idx);
+        const textureIndex = Number(uv);
+        if (!Number.isInteger(textureIndex) || !textureIndex || Math.abs(textureIndex) > uvCount) mapped = false;
       }
+      if (faceVerts.length >= 3 && !mapped) hasUv = false;
       for (let k = 1; k + 1 < faceVerts.length; k++) {
         indices.push(faceVerts[0], faceVerts[k], faceVerts[k + 1]);
       }
@@ -132,7 +137,7 @@ function parseOBJ(buffer, fileName) {
     format: "OBJ",
     verts,
     indices,
-    hasUv: uvCount > 0,
+    hasUv,
     materialCount: Math.max(1, mats.size),
     textureCount: 0,
     embeddedImages: 0
@@ -166,8 +171,8 @@ function parseGLB(buffer, fileName) {
   const bufferViews = gltf.bufferViews || [];
   const verts = [];
   const indices = [];
-  let hasUv = false;
-  let dracoUsed = Boolean((gltf.extensionsUsed || []).includes("KHR_draco_mesh_compression"));
+  let hasUv = true;
+  let dracoUsed = false;
   let estimatedTris = 0;
 
   function readAccessor(accIdx) {
@@ -198,32 +203,34 @@ function parseGLB(buffer, fileName) {
 
   for (const mesh of (gltf.meshes || [])) {
     for (const prim of (mesh.primitives || [])) {
-      if (prim.attributes && prim.attributes.TEXCOORD_0 !== undefined) hasUv = true;
+      const mode = prim.mode ?? 4;
+      if (mode !== 4 && mode !== 5 && mode !== 6) continue;
       const posAcc = prim.attributes ? accessors[prim.attributes.POSITION] : null;
-      if (dracoUsed && prim.extensions && prim.extensions.KHR_draco_mesh_compression) {
-        const idxAcc = prim.indices !== undefined ? accessors[prim.indices] : null;
-        estimatedTris += idxAcc ? Math.floor(idxAcc.count / 3) : (posAcc ? Math.floor(posAcc.count / 3) : 0);
-        // Generate bounding box proxy vertices from accessor min/max for 3D wireframe preview
-        if (posAcc && posAcc.min && posAcc.max) {
-          addBoxProxy(verts, indices, posAcc.min, posAcc.max);
-        }
+      if (!posAcc) continue;
+      const uv = accessors[prim.attributes.TEXCOORD_0];
+      if (!uv || uv.type !== "VEC2" || uv.count !== posAcc.count) hasUv = false;
+      if (prim.extensions && prim.extensions.KHR_draco_mesh_compression) {
+        dracoUsed = true;
+        const count = prim.indices !== undefined ? accessors[prim.indices].count : posAcc.count;
+        estimatedTris += mode === 4 ? Math.floor(count / 3) : Math.max(0, count - 2);
+        if (posAcc.min && posAcc.max) addBoxProxy(verts, indices, posAcc.min, posAcc.max);
         continue;
       }
-      if (prim.attributes && prim.attributes.POSITION !== undefined) {
-        const baseVert = verts.length / 3;
-        const posArr = readAccessor(prim.attributes.POSITION);
-        if (posArr) {
-          for (let i = 0; i < posArr.length; i++) verts.push(posArr[i]);
-          if (prim.indices !== undefined) {
-            const idxArr = readAccessor(prim.indices);
-            if (idxArr) {
-              for (let i = 0; i < idxArr.length; i++) indices.push(baseVert + idxArr[i]);
-            }
-          } else {
-            for (let i = 0; i < posArr.length / 3; i++) indices.push(baseVert + i);
-          }
-        }
+      const baseVert = verts.length / 3;
+      const positions = readAccessor(prim.attributes.POSITION);
+      const indexed = prim.indices !== undefined;
+      const ids = indexed ? readAccessor(prim.indices) : null;
+      if (!positions || (indexed && !ids)) throw new Error("Unreadable GLB geometry.");
+      for (const value of positions) verts.push(value);
+      const count = indexed ? ids.length : positions.length / 3;
+      const vertex = i => baseVert + (indexed ? ids[i] : i);
+      const before = indices.length;
+      for (let i = 2; i < count; i += mode === 4 ? 3 : 1) {
+        // Strip triangles alternate their first two vertices to preserve front faces.
+        if (mode === 5 && i % 2) indices.push(vertex(i - 1), vertex(i - 2), vertex(i));
+        else indices.push(vertex(mode === 6 ? 0 : i - 2), vertex(i - 1), vertex(i));
       }
+      estimatedTris += (indices.length - before) / 3;
     }
   }
 
@@ -231,6 +238,7 @@ function parseGLB(buffer, fileName) {
     fileName,
     fileBytes: buffer.byteLength,
     format: dracoUsed ? "GLB (glTF 2.0 + Draco)" : "GLB (glTF 2.0)",
+    coordinateNote: "Mesh coordinates only. Scene transforms excluded.",
     verts,
     indices,
     overrideTris: dracoUsed && estimatedTris > 0 ? estimatedTris : null,
@@ -258,76 +266,185 @@ function addBoxProxy(verts, indices, mn, mx) {
 
 /* ---------- Core Topology Audit Engine ---------- */
 
+function computeMmDimensions(a, unitScale = a.unitScale || "auto") {
+  const { sizeX, sizeY, sizeZ } = a;
+  const unit = unitScale === "auto"
+    ? (Math.max(sizeX, sizeY, sizeZ) <= 10 ? "m" : "mm")
+    : unitScale;
+  const factor = { m: 1000, cm: 10, mm: 1 }[unit];
+  if (!Number.isFinite(factor)) throw new Error("Select Auto, m, cm or mm.");
+  return { x: sizeX * factor, y: sizeY * factor, z: sizeZ * factor, unit, factor };
+}
+
+// A signed half-edge index preserves its direction relative to the sorted vertex IDs.
+// Finalize incidence before linking faces: a third face invalidates a candidate pair.
+function auditWinding(verts, indices, welded, vertexCount, faceCount) {
+  const edges = new Map();
+  const neighbor = new Int32Array(3 * faceCount);
+  const polarity = new Int8Array(faceCount);
+  let openBoundaryEdges = 0, nonManifoldEdges = 0, degenerateTris = 0;
+  let invertedEdgeCount = 0, flippedTriCount = 0, windingConflicts = 0;
+  let insideOutShell = false, zeroVolumeShells = 0;
+
+  function addEdge(u, v, slot) {
+    const forward = u < v;
+    const key = forward ? u * vertexCount + v : v * vertexCount + u;
+    const halfEdge = forward ? slot + 1 : -(slot + 1);
+    const edge = edges.get(key);
+    if (edge) {
+      edge.second = halfEdge;
+      edge.count++;
+    } else {
+      edges.set(key, { first: halfEdge, second: 0, count: 1 });
+    }
+  }
+
+  for (let t = 0; t < faceCount; t++) {
+    const i = 3 * t;
+    const a = welded[indices[i]], b = welded[indices[i + 1]], c = welded[indices[i + 2]];
+    if (a === undefined || b === undefined || c === undefined) throw new Error("Invalid face index.");
+    const p = 3 * indices[i], q = 3 * indices[i + 1], r = 3 * indices[i + 2];
+    const ux = verts[q] - verts[p], uy = verts[q + 1] - verts[p + 1], uz = verts[q + 2] - verts[p + 2];
+    const vx = verts[r] - verts[p], vy = verts[r + 1] - verts[p + 1], vz = verts[r + 2] - verts[p + 2];
+    if (a === b || b === c || c === a ||
+        (uy * vz === uz * vy && uz * vx === ux * vz && ux * vy === uy * vx)) {
+      degenerateTris++;
+      polarity[t] = 2; // No winding or usable incident edges.
+      continue;
+    }
+    addEdge(a, b, i);
+    addEdge(b, c, i + 1);
+    addEdge(c, a, i + 2);
+  }
+
+  for (const { first, second, count } of edges.values()) {
+    if (count === 1) openBoundaryEdges++;
+    else if (count > 2) nonManifoldEdges++;
+    else {
+      const i = Math.abs(first) - 1, j = Math.abs(second) - 1;
+      const sign = (first > 0) === (second > 0) ? -1 : 1;
+      if (sign < 0) invertedEdgeCount++;
+      neighbor[i] = sign * (Math.floor(j / 3) + 1);
+      neighbor[j] = sign * (Math.floor(i / 3) + 1);
+    }
+  }
+
+  const queue = new Int32Array(faceCount);
+  for (let start = 0; start < faceCount; start++) {
+    if (polarity[start]) continue;
+    let count = 1, opposite = 0, unpaired = 0, conflicts = 0;
+    polarity[start] = 1;
+    queue[0] = start;
+    for (let head = 0; head < count; head++) {
+      const t = queue[head];
+      if (polarity[t] < 0) opposite++;
+      for (let i = t * 3; i < t * 3 + 3; i++) {
+        const link = neighbor[i];
+        if (!link) {
+          unpaired++;
+          continue;
+        }
+        const next = Math.abs(link) - 1;
+        const expected = link < 0 ? -polarity[t] : polarity[t];
+        if (!polarity[next]) {
+          polarity[next] = expected;
+          queue[count++] = next;
+        } else if (polarity[next] !== expected && t < next) {
+          conflicts++; // Count each contradictory cycle edge once.
+        }
+      }
+    }
+
+    windingConflicts += conflicts;
+    let flipped = Math.min(opposite, count - opposite);
+    // Unpaired sides include cuts at non-manifold edges, which split components.
+    const componentEdges = (3 * count + unpaired) / 2;
+    if (!conflicts && unpaired <= 0.05 * componentEdges) {
+      // Center the reference tetrahedra per component for far-from-origin geometry
+      // and to keep the near-closed volume independent of model translation.
+      let x = 0, y = 0, z = 0;
+      for (let j = 0; j < count; j++) {
+        for (let i = 3 * queue[j]; i < 3 * queue[j] + 3; i++) {
+          const p = 3 * indices[i];
+          x += verts[p]; y += verts[p + 1]; z += verts[p + 2];
+        }
+      }
+      x /= 3 * count; y /= 3 * count; z /= 3 * count;
+      let aligned = 0, original = 0, magnitude = 0, radius = 0;
+      for (let j = 0; j < count; j++) {
+        const t = queue[j];
+        const p = 3 * indices[3 * t], q = 3 * indices[3 * t + 1], r = 3 * indices[3 * t + 2];
+        const ax = verts[p] - x, ay = verts[p + 1] - y, az = verts[p + 2] - z;
+        const bx = verts[q] - x, by = verts[q + 1] - y, bz = verts[q + 2] - z;
+        const cx = verts[r] - x, cy = verts[r + 1] - y, cz = verts[r + 2] - z;
+        radius = Math.max(radius, Math.abs(ax), Math.abs(ay), Math.abs(az),
+          Math.abs(bx), Math.abs(by), Math.abs(bz), Math.abs(cx), Math.abs(cy), Math.abs(cz));
+        const volume = (ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)) / 6;
+        aligned += polarity[t] * volume;
+        original += volume;
+        magnitude += Math.abs(volume);
+      }
+      // Dense, flat sheets can pass the boundary ratio yet enclose only roundoff noise.
+      const epsilon = Math.max(magnitude * Number.EPSILON * 32, 1e-10 * radius ** 3);
+      if (Math.abs(aligned) > epsilon) {
+        flipped = aligned > 0 ? opposite : count - opposite;
+        if (!unpaired && original < -epsilon) insideOutShell = true;
+      } else if (!unpaired) {
+        zeroVolumeShells++;
+      }
+    }
+    flippedTriCount += flipped;
+  }
+  const valid = faceCount - degenerateTris;
+  const flippedNormalPct = valid ? Math.round(flippedTriCount * 1000 / valid) / 10 : 0;
+  return { openBoundaryEdges, nonManifoldEdges, degenerateTris, invertedEdgeCount,
+    flippedTriCount, flippedNormalPct, insideOutShell, zeroVolumeShells, windingConflicts };
+}
+
 function analyzeGeometry(meta) {
   const { verts, indices } = meta;
   const rawVertCount = Math.floor(verts.length / 3);
-  const triCount = meta.overrideTris || Math.floor(indices.length / 3);
+  const totalFaces = Math.floor(indices.length / 3);
+  const triCount = meta.overrideTris ?? totalFaces;
+  if (!triCount || (!totalFaces && !meta.dracoUsed)) throw new Error("No triangle faces found.");
 
-  // Bounding box + quantized vertex welding for true topology edge audit
   let minX = Infinity, minY = Infinity, minZ = Infinity;
   let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
   for (let i = 0; i < verts.length; i += 3) {
     const x = verts[i], y = verts[i + 1], z = verts[i + 2];
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) throw new Error("Invalid vertex coordinates.");
     if (x < minX) minX = x; if (x > maxX) maxX = x;
     if (y < minY) minY = y; if (y > maxY) maxY = y;
     if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
   }
-  if (!Number.isFinite(minX)) {
-    minX = minY = minZ = 0; maxX = maxY = maxZ = 1;
-  }
-  const sizeX = +(maxX - minX).toFixed(2);
-  const sizeY = +(maxY - minY).toFixed(2);
-  const sizeZ = +(maxZ - minZ).toFixed(2);
-  const maxSpan = Math.max(sizeX, sizeY, sizeZ, 1e-4);
-  const quant = 10000 / maxSpan; // 0.01% relative spatial weld tolerance
-
-  // Weld vertices & count exact edge incidence (cap topology pass at 160k tris for instant <150ms browser UX)
-  let openBoundaryEdges = 0;
-  let nonManifoldEdges = 0;
-  let degenerateTris = 0;
-  let uniqueVertCount = 0;
-  let sampledTopology = false;
-
-  if (!meta.dracoUsed && indices.length >= 3) {
+  if (!rawVertCount) throw new Error("No readable vertex positions or bounds.");
+  const sizeX = maxX - minX, sizeY = maxY - minY, sizeZ = maxZ - minZ;
+  const maxSpan = Math.max(sizeX, sizeY, sizeZ) || 1;
+  const unitScale = meta.unitScale || "auto";
+  const mmDimensions = computeMmDimensions({ sizeX, sizeY, sizeZ }, unitScale);
+  const auditedFaces = meta.dracoUsed ? 0 : Math.min(totalFaces, 160000);
+  const sampledTopology = !meta.dracoUsed && totalFaces > auditedFaces;
+  let uniqueVertCount = rawVertCount;
+  let topology = {};
+  if (auditedFaces) {
+    // Weld coincident vertices across STL facets and UV seams before comparing edges.
     const vMap = new Map();
     const welded = new Int32Array(rawVertCount);
+    const quant = 100000 / maxSpan;
     for (let i = 0; i < rawVertCount; i++) {
-      const key = `${Math.round(verts[i * 3] * quant)},${Math.round(verts[i * 3 + 1] * quant)},${Math.round(verts[i * 3 + 2] * quant)}`;
+      const x = Math.round((verts[i * 3] - minX) * quant);
+      const y = Math.round((verts[i * 3 + 1] - minY) * quant);
+      const z = Math.round((verts[i * 3 + 2] - minZ) * quant);
+      const key = (x * 100001 + y) * 100001 + z;
       let id = vMap.get(key);
       if (id === undefined) {
-        id = uniqueVertCount++;
+        id = vMap.size;
         vMap.set(key, id);
       }
       welded[i] = id;
     }
-
-    const maxAuditTris = Math.min(Math.floor(indices.length / 3), 160000);
-    sampledTopology = Math.floor(indices.length / 3) > maxAuditTris;
-    const edgeCounts = new Map();
-
-    for (let t = 0; t < maxAuditTris; t++) {
-      const a = welded[indices[t * 3]];
-      const b = welded[indices[t * 3 + 1]];
-      const c = welded[indices[t * 3 + 2]];
-      if (a === b || b === c || c === a) {
-        degenerateTris++;
-        continue;
-      }
-      const pairs = [[a, b], [b, c], [c, a]];
-      for (let e = 0; e < 3; e++) {
-        const u = pairs[e][0] < pairs[e][1] ? pairs[e][0] : pairs[e][1];
-        const v = pairs[e][0] < pairs[e][1] ? pairs[e][1] : pairs[e][0];
-        const ek = u * 2097152 + v;
-        edgeCounts.set(ek, (edgeCounts.get(ek) || 0) + 1);
-      }
-    }
-
-    edgeCounts.forEach(cnt => {
-      if (cnt === 1) openBoundaryEdges++;
-      else if (cnt > 2) nonManifoldEdges++;
-    });
-  } else {
-    uniqueVertCount = rawVertCount;
+    uniqueVertCount = vMap.size;
+    topology = auditWinding(verts, indices, welded, uniqueVertCount, auditedFaces);
   }
 
   // Extract up to 1,400 preview wireframe edges normalized to [-1, 1]
@@ -348,13 +465,22 @@ function analyzeGeometry(meta) {
     fileName: meta.fileName,
     fileBytes: meta.fileBytes,
     format: meta.format,
+    coordinateNote: meta.coordinateNote || "",
     triCount,
     rawVertCount,
     uniqueVertCount,
     sizeX, sizeY, sizeZ,
-    openBoundaryEdges: meta.overrideOpen ?? openBoundaryEdges,
-    nonManifoldEdges: meta.overrideNonManifold ?? nonManifoldEdges,
-    degenerateTris: meta.overrideDegen ?? degenerateTris,
+    unitScale, mmDimensions,
+    openBoundaryEdges: meta.overrideOpen ?? topology.openBoundaryEdges ?? 0,
+    nonManifoldEdges: meta.overrideNonManifold ?? topology.nonManifoldEdges ?? 0,
+    degenerateTris: meta.overrideDegen ?? topology.degenerateTris ?? 0,
+    invertedEdgeCount: meta.overrideInvertedEdges ?? topology.invertedEdgeCount ?? 0,
+    flippedNormalPct: meta.overrideFlippedPct ?? topology.flippedNormalPct ?? 0,
+    flippedTriCount: meta.overrideFlippedPct !== undefined
+      ? Math.round(triCount * meta.overrideFlippedPct / 100) : (topology.flippedTriCount ?? 0),
+    insideOutShell: meta.overrideInsideOut ?? topology.insideOutShell ?? false,
+    zeroVolumeShells: topology.zeroVolumeShells ?? 0,
+    windingConflicts: topology.windingConflicts ?? 0,
     sampledTopology,
     dracoUsed: !!meta.dracoUsed,
     hasUv: meta.hasUv,
@@ -398,6 +524,16 @@ function buildSampleMesh(kind) {
     }
   }
 
+  if (isDirty) {
+    for (const axis of [0, 2]) {
+      const values = verts.filter((_, i) => i % 3 === axis);
+      const min = Math.min(...values), span = Math.max(...values) - min;
+      for (let i = axis; i < verts.length; i += 3) {
+        verts[i] = ((verts[i] - min) / span - 0.5) * 0.92;
+      }
+    }
+  }
+
   return analyzeGeometry({
     fileName: isDirty ? "tripo_ai_scifi_turret_raw.glb (Sample)" : "clean_game_ready_prop_lod0.glb (Sample)",
     fileBytes: isDirty ? 14_820_000 : 1_420_000,
@@ -408,6 +544,9 @@ function buildSampleMesh(kind) {
     overrideOpen: isDirty ? 148 : 0,
     overrideNonManifold: isDirty ? 37 : 0,
     overrideDegen: isDirty ? 214 : 0,
+    overrideFlippedPct: isDirty ? 14.8 : 0.0,
+    overrideInvertedEdges: isDirty ? 412 : 0,
+    overrideInsideOut: false,
     hasUv: !isDirty,
     materialCount: isDirty ? 6 : 1,
     textureCount: isDirty ? 0 : 4,
@@ -445,6 +584,38 @@ function evaluateAudit(a, profileId) {
     fixes.push(`Cap open mesh holes, unify outward normals, and confirm 100% manifold solid volume.`);
   }
 
+  if (prof.needsWatertight && a.zeroVolumeShells) {
+    score -= 28;
+    issues.push(`Closed shells with no measurable volume: ${a.zeroVolumeShells}. These cannot form printable solids.`);
+    fixes.push("Remove coincident faces, add wall thickness and verify positive enclosed volume before slicing.");
+  }
+
+  if (a.dracoUsed || a.sampledTopology) {
+    score = Math.min(score, 81);
+    issues.push(a.dracoUsed ? "Draco geometry is compressed. Only metadata and bounds were inspected."
+      : "Topology and winding cover the first 160,000 triangles. Cut edges may appear open.");
+    fixes.push("Verify the full, uncompressed mesh before production.");
+  } else if (a.triCount > 0 && a.degenerateTris === a.triCount) {
+    score = 0;
+    issues.push("All triangles have zero area after welding.");
+    fixes.push("Re-export with valid, non-degenerate faces.");
+  }
+
+  if (a.flippedNormalPct >= 5 || a.insideOutShell) {
+    score -= prof.needsWatertight ? 22 : 24;
+    issues.push(`${a.flippedNormalPct.toFixed(1)}% flipped normals · ${a.invertedEdgeCount} same-direction shared edges.${a.insideOutShell ? " Inside-out shell detected." : ""}`);
+    fixes.push("Recalculate consistent outward normals, fix inside-out shells, and verify 0% backface culling artifacts.");
+  } else if (a.flippedNormalPct > 0 || a.flippedTriCount > 0) {
+    score -= 10;
+    issues.push(`Minor winding flips on ${a.flippedTriCount} triangles (${a.flippedNormalPct.toFixed(1)}%).`);
+    fixes.push("Align reversed faces with adjacent normals and inspect backface culling.");
+  }
+  if (a.windingConflicts) {
+    score = Math.min(score, 81);
+    issues.push(`${a.windingConflicts} orientation conflicts. Flipped counts are estimates on non-orientable patches.`);
+    fixes.push("Split conflicting seams, rebuild the patch and run the winding check again.");
+  }
+
   if (prof.needsUv && !a.hasUv) {
     score -= 22;
     issues.push(`Missing or unmapped TEXCOORD_0 UV channel — cannot hold clean baked PBR albedo/normal/roughness maps.`);
@@ -463,7 +634,29 @@ function evaluateAudit(a, profileId) {
     fixes.push(`Export Draco + Meshopt + KTX2/WebP compressed .GLB under 2.0 MB for instant mobile load.`);
   }
 
-  score = Math.max(8, Math.min(100, score));
+  score = Math.max(0, Math.min(100, score));
+  const blocker = prof.needsWatertight
+    ? (a.insideOutShell ? "Inside-out shell" : a.zeroVolumeShells ? "Zero-volume shell" :
+      a.nonManifoldEdges ? "Non-manifold edges" : a.openBoundaryEdges ? "Open boundaries" : "")
+    : (a.flippedNormalPct >= 8 ? "Excess winding flips" : !a.hasUv ? "Missing UVs" : "");
+  const light = blocker || score < 55 ? "RED" : score >= 82 ? "GREEN" : "AMBER";
+  const status = { RED: "FAIL · BLOCKED", AMBER: "WARN · CLEANUP", GREEN: "PASS · READY" }[light];
+  let verdict = blocker;
+  if (!verdict) {
+    if (a.dracoUsed) verdict = "Draco bounds only";
+    else if (a.sampledTopology) verdict = "Partial audit only";
+    else if (a.triCount > 0 && a.degenerateTris === a.triCount) verdict = "No usable faces";
+    else if (a.windingConflicts) verdict = "Winding conflict";
+    else if (a.flippedNormalPct >= 5) verdict = "Reversed faces";
+    else if (a.triCount > prof.maxTris) verdict = "Over triangle limit";
+    else if (a.nonManifoldEdges) verdict = "Non-manifold edges";
+    else if (a.openBoundaryEdges) verdict = "Open boundaries";
+    else if (a.materialCount > prof.maxMats) verdict = "Excess materials";
+    else if (profileId === "webgl_threejs" && a.fileBytes > 3_500_000) verdict = "Large web payload";
+    else if (a.flippedTriCount) verdict = "Minor winding flips";
+    else if (a.triCount > prof.idealTris) verdict = "Above ideal budget";
+    else verdict = prof.needsWatertight ? "Closed, outward shell" : "UVs and budget OK";
+  }
 
   // Transparent cleanup quote estimation
   const complexityMult = (a.triCount > 80000 ? 1.35 : a.triCount > 25000 ? 1.15 : 1.0)
@@ -480,7 +673,11 @@ function evaluateAudit(a, profileId) {
     fixes.push(`Optional final pass: LOD chain generation, collision hull export, or Draco/KTX2 web packaging.`);
   }
 
-  return { prof, score, issues, fixes, singleEst, pack5Est, pack10Est, turnaround };
+  return { prof, score, light, status, verdict, issues, fixes, singleEst, pack5Est, pack10Est, turnaround };
+}
+
+function evaluateAllPipelines(audit) {
+  return Object.fromEntries(Object.keys(TARGET_PROFILES).map(id => [id, evaluateAudit(audit, id)]));
 }
 
 /* ---------- 3D Canvas Wireframe Previewer ---------- */
@@ -523,8 +720,8 @@ function drawPreview() {
   }
 
   // Mesh wireframe edges
-  const ev = evaluateAudit(currentAudit, currentProfile);
-  ctx.strokeStyle = ev.score >= 80 ? "rgba(16, 185, 129, 0.72)" : ev.score >= 55 ? "rgba(245, 158, 11, 0.75)" : "rgba(239, 68, 68, 0.72)";
+  const light = evaluateAudit(currentAudit, currentProfile).light;
+  ctx.strokeStyle = light === "GREEN" ? "rgba(16, 185, 129, 0.72)" : light === "AMBER" ? "rgba(245, 158, 11, 0.75)" : "rgba(239, 68, 68, 0.72)";
   ctx.lineWidth = 1;
   ctx.beginPath();
   const edges = currentAudit.previewEdges;
@@ -546,71 +743,121 @@ function drawPreview() {
 
 /* ---------- UI Render & Export ---------- */
 
+function displayDimensions(a) {
+  const mm = computeMmDimensions(a, unitScale);
+  const format = (...values) => values.map(n => Number(n.toPrecision(7))).join(" × ");
+  return {
+    raw: `${format(a.sizeX, a.sizeY, a.sizeZ)} ${mm.unit}`,
+    calibrated: `${format(mm.x, mm.y, mm.z)} mm`,
+    hint: `${unitScale === "auto" ? "Auto assumes" : "Using"} ${mm.unit} · ×${mm.factor} to mm`
+  };
+}
+
 function buildAuditMarkdown() {
   const a = currentAudit;
-  const ev = evaluateAudit(a, currentProfile);
+  const pipelines = evaluateAllPipelines(a);
+  const ev = pipelines[currentProfile];
+  const dims = displayDimensions(a);
+  const topology = a.dracoUsed ? ["- Draco bounds only. Topology and winding not inspected."] : [
+    `- **Non-manifold edges**: ${a.nonManifoldEdges} | **Open boundary edges**: ${a.openBoundaryEdges} | **Degenerate triangles**: ${a.degenerateTris}`,
+    `- **Flipped normals**: ${a.flippedNormalPct.toFixed(1)}% (${a.flippedTriCount} triangles) | **Inverted shared edges**: ${a.invertedEdgeCount} | **Inside-out shell**: ${a.insideOutShell ? "Yes" : "No"}`,
+    ...(a.sampledTopology ? ["- Partial topology and winding audit (first 160,000 triangles)."] : [])
+  ];
   return [
-    `# AI 3D Mesh Topology Audit & Cleanup Estimate`,
-    ``,
+    "# AI 3D Mesh Topology Audit & Cleanup Estimate",
+    "",
     `- **File**: ${a.fileName} (${(a.fileBytes / 1048576).toFixed(2)} MB · ${a.format})`,
     `- **Target Pipeline**: ${ev.prof.name}`,
-    `- **Production Health Score**: ${ev.score} / 100`,
-    `- **Triangles**: ${a.triCount.toLocaleString()} | **Unique Vertices**: ${a.uniqueVertCount.toLocaleString()}`,
-    `- **Non-Manifold Edges**: ${a.nonManifoldEdges} | **Open Holes / Boundary Edges**: ${a.openBoundaryEdges}`,
-    `- **Bounding Box**: ${a.sizeX} × ${a.sizeY} × ${a.sizeZ} (${ev.prof.unitHint})`,
+    `- **Production Health Score**: ${ev.score} / 100 · ${ev.status}`,
+    `- **Triangles**: ${a.triCount.toLocaleString()}` +
+      (a.dracoUsed ? " (estimated)" : ` | **Unique Vertices**: ${a.uniqueVertCount.toLocaleString()}`),
+    ...topology,
+    `- **Bounding box (X × Y × Z)**: ${dims.calibrated} | **Raw**: ${dims.raw} (${dims.hint})`,
+    ...(a.coordinateNote ? [`- ${a.coordinateNote}`] : []),
     `- **Materials**: ${a.materialCount} | **UV Channel**: ${a.hasUv ? "Present" : "Missing"}`,
-    ``,
-    `## Findings`,
+    "",
+    "## Pipeline readiness",
+    ...Object.values(pipelines).map(p => `- **${p.prof.name}**: ${p.light} · ${p.status} · ${p.score} / 100 · ${p.verdict}`),
+    "",
+    "## Findings",
     ...ev.issues.map(i => `- ${i}`),
-    ``,
-    `## Recommended Production Rescue Scope`,
+    "",
+    "## Recommended Production Rescue Scope",
     ...ev.fixes.map(f => `- ${f}`),
-    ``,
-    `## Transparent Estimate`,
+    "",
+    "## Transparent Estimate",
     `- **Single Asset Cleanup**: ~$${ev.singleEst} (${ev.turnaround})`,
     `- **5-Asset Batch Pack (15% off)**: ~$${ev.pack5Est}`,
     `- **10-Asset Series Pack (22% off)**: ~$${ev.pack10Est}`,
-    ``,
-    `Book a $450 48h Rescue Sprint (Contra 0% fee): https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint`,
-    `Audited locally (zero upload) at: https://666346.github.io/3d-portfolio/tools/ai-3d-mesh-audit-estimator.html`
+    "",
+    "Book a $450 48h Rescue Sprint (Contra 0% fee): https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint",
+    "Audited locally (zero upload) at: https://666346.github.io/3d-portfolio/tools/ai-3d-mesh-audit-estimator.html"
   ].join("\n");
+}
+
+function renderDimensions() {
+  const dims = displayDimensions(currentAudit);
+  document.querySelectorAll("#unitScale [data-unit]").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.unit === unitScale);
+  });
+  document.getElementById("kpiMm").textContent = dims.calibrated;
+  document.getElementById("kpiUvSub").textContent = `Raw: ${dims.raw}` +
+    (currentAudit.coordinateNote ? ` · ${currentAudit.coordinateNote}` : "");
+  document.getElementById("unitHint").textContent = dims.hint;
 }
 
 function renderAudit() {
   if (!currentAudit) return;
   const a = currentAudit;
-  const ev = evaluateAudit(a, currentProfile);
+  const pipelines = evaluateAllPipelines(a);
+  const ev = pipelines[currentProfile];
 
-  document.querySelectorAll(".proc-btn").forEach(b => b.classList.toggle("active", b.dataset.prof === currentProfile));
+  document.querySelectorAll("#profileTabs .proc-btn").forEach(b => {
+    const active = b.dataset.prof === currentProfile;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active);
+  });
+  document.querySelectorAll("#pipelineMatrix .pipeline-card").forEach(card => {
+    const result = pipelines[card.dataset.prof];
+    card.dataset.light = result.light;
+    card.setAttribute("aria-pressed", card.dataset.prof === currentProfile);
+    card.querySelector(".pipeline-status").textContent = result.status;
+    card.querySelector(".pipeline-score").textContent = `${result.score} / 100`;
+    card.querySelector(".pipeline-verdict").textContent = result.verdict;
+  });
 
   document.getElementById("fileMeta").textContent = `${a.fileName} · ${(a.fileBytes / 1048576).toFixed(2)} MB · ${a.format}`;
   const scoreEl = document.getElementById("scoreBadge");
-  scoreEl.textContent = `HEALTH SCORE: ${ev.score} / 100`;
-  scoreEl.style.color = ev.score >= 80 ? "var(--green)" : ev.score >= 55 ? "var(--amber)" : "var(--red)";
-
+  scoreEl.textContent = `Health score: ${ev.score} / 100`;
+  scoreEl.dataset.light = ev.light;
   document.getElementById("kpiTris").textContent = a.triCount.toLocaleString();
-  document.getElementById("kpiTrisSub").textContent = `Target <= ${ev.prof.idealTris.toLocaleString()} tris`;
+  document.getElementById("kpiTrisSub").textContent = `Target ≤ ${ev.prof.idealTris.toLocaleString()} tris`;
 
-  const topoTotal = a.nonManifoldEdges + a.openBoundaryEdges;
-  document.getElementById("kpiTopo").textContent = topoTotal === 0 ? "0 Errors" : `${a.nonManifoldEdges} NM / ${a.openBoundaryEdges} Holes`;
-  document.getElementById("kpiTopo").style.color = topoTotal === 0 ? "var(--green)" : "var(--red)";
-  document.getElementById("kpiTopoSub").textContent = a.dracoUsed ? "Draco stream (bbox inspected)" : (a.sampledTopology ? "First 160k tris audited" : "100% exact edge map");
+  const topo = document.getElementById("kpiTopo");
+  topo.textContent = a.dracoUsed ? "Not inspected" : `${a.nonManifoldEdges} NM · ${a.openBoundaryEdges} open edges`;
+  topo.dataset.light = a.dracoUsed || a.sampledTopology ? "AMBER" :
+    a.nonManifoldEdges || a.openBoundaryEdges || a.zeroVolumeShells || a.degenerateTris === a.triCount ? "RED" : "GREEN";
+  document.getElementById("kpiTopoSub").textContent = a.dracoUsed ? "Draco bounds only"
+    : `${a.degenerateTris} degenerate tris · ${a.sampledTopology ? "First 160k only" : "NM = non-manifold"}` +
+      (a.zeroVolumeShells ? ` · Zero-volume shells: ${a.zeroVolumeShells}` : "");
 
-  document.getElementById("kpiUv").textContent = `${a.materialCount} Mat · ${a.hasUv ? "UV OK" : "No UV"}`;
-  document.getElementById("kpiUv").style.color = (ev.prof.needsUv && !a.hasUv) ? "var(--red)" : "var(--text)";
-  document.getElementById("kpiUvSub").textContent = `BBox: ${a.sizeX}×${a.sizeY}×${a.sizeZ}`;
+  const normals = document.getElementById("kpiFlipped");
+  normals.textContent = a.dracoUsed ? "Not inspected" : `${a.flippedNormalPct.toFixed(1)}%`;
+  normals.dataset.light = a.insideOutShell || a.flippedNormalPct >= 5 ? "RED" :
+    a.dracoUsed || a.sampledTopology || a.windingConflicts || a.flippedTriCount ? "AMBER" : "GREEN";
+  document.getElementById("kpiFlippedSub").textContent = a.dracoUsed ? "Requires uncompressed geometry" :
+    [`${a.flippedTriCount.toLocaleString()} flipped tris`, `${a.invertedEdgeCount} inverted edges`,
+      a.insideOutShell && "Inside-out shell", a.windingConflicts > 0 && "Orientation conflict",
+      a.sampledTopology && "First 160k only"].filter(Boolean).join(" · ");
+
+  const uv = document.getElementById("kpiUv");
+  uv.textContent = `${a.materialCount} Mat · ${a.hasUv ? "UV OK" : "No UV"}`;
+  uv.dataset.light = ev.prof.needsUv && !a.hasUv ? "RED" : a.materialCount > ev.prof.maxMats ? "AMBER" : "GREEN";
+  renderDimensions();
 
   const rb = document.getElementById("auditBanner");
-  if (ev.score >= 80) {
-    rb.className = "risk-banner";
-    rb.textContent = `ENGINE-READY (${ev.score}/100): Clean mesh topology for ${ev.prof.name}. Optional polish or LOD/Draco packaging ~$${ev.singleEst}.`;
-  } else if (ev.score >= 55) {
-    rb.className = "risk-banner warn";
-    rb.textContent = `CLEANUP RECOMMENDED (${ev.score}/100): Detectable topology/budget overhead. Estimated rescue ~$${ev.singleEst} (${ev.turnaround}).`;
-  } else {
-    rb.className = "risk-banner danger";
-    rb.textContent = `DIRTY AI MESH DETECTED (${ev.score}/100): Will spike draw calls or fail slicing/rigging. Full retopo + PBR rescue ~$${ev.singleEst} (${ev.turnaround}).`;
-  }
+  rb.className = "risk-banner" + (ev.light === "RED" ? " danger" : ev.light === "AMBER" ? " warn" : "");
+  rb.textContent = `${ev.prof.name} · ${ev.status} — ${ev.verdict}. ${ev.turnaround} · ~$${ev.singleEst}.`;
 
   document.getElementById("estSingle").textContent = `~$${ev.singleEst}`;
   document.getElementById("estSingleSub").textContent = ev.turnaround;
@@ -618,17 +865,15 @@ function renderAudit() {
   document.getElementById("estPack10").textContent = `~$${ev.pack10Est}`;
 
   const ul = document.getElementById("findingsUl");
-  ul.innerHTML = "";
+  ul.replaceChildren();
+  ul.dataset.light = ev.light;
   ev.issues.forEach((msg, idx) => {
     const li = document.createElement("li");
     li.className = "chk-item";
-    li.innerHTML = `
-      <span style="font-family:var(--mono);font-size:12px;color:${ev.score >= 80 ? "var(--green)" : "var(--amber)"};font-weight:700;">0${idx + 1}</span>
-      <div>
-        <div class="chk-title">${msg}</div>
-        <div class="chk-desc">Fix: ${ev.fixes[idx] || "Standardized Python QA + clean export."}</div>
-      </div>
-    `;
+    li.innerHTML = '<span class="chk-index"></span><div><div class="chk-title"></div><div class="chk-desc"></div></div>';
+    li.querySelector(".chk-index").textContent = String(idx + 1).padStart(2, "0");
+    li.querySelector(".chk-title").textContent = msg;
+    li.querySelector(".chk-desc").textContent = `Fix: ${ev.fixes[idx]}`;
     ul.appendChild(li);
   });
 
@@ -647,7 +892,7 @@ async function handleFile(file) {
     else if (ext === "obj") currentAudit = parseOBJ(buf, name);
     else if (ext === "stl") currentAudit = parseSTL(buf, name);
     else throw new Error("Unsupported extension. Please drop a .GLB, .OBJ, or .STL file.");
-    status.textContent = `Audited locally in 0 uploads: ${name}`;
+    status.textContent = `Audited locally: ${name}`;
     renderAudit();
   } catch (err) {
     status.textContent = `Audit error: ${err.message}`;
@@ -666,6 +911,13 @@ function init() {
     tabs.appendChild(b);
   });
 
+  document.querySelectorAll("#pipelineMatrix .pipeline-card").forEach(card => {
+    card.addEventListener("click", () => { currentProfile = card.dataset.prof; renderAudit(); });
+  });
+  document.querySelectorAll("#unitScale [data-unit]").forEach(button => {
+    button.addEventListener("click", () => { unitScale = button.dataset.unit; renderDimensions(); });
+  });
+
   const dz = document.getElementById("dropZone");
   const fileInp = document.getElementById("meshFileInput");
   dz.addEventListener("click", () => fileInp.click());
@@ -682,20 +934,24 @@ function init() {
 
   document.getElementById("btnSampleDirty").addEventListener("click", () => {
     currentAudit = buildSampleMesh("dirty_ai");
-    document.getElementById("dropStatus").textContent = "Loaded built-in Dirty Tripo/Meshy AI Prop sample (100% local)";
+    document.getElementById("dropStatus").textContent = "Showing the dirty AI sample with simulated audit results.";
     renderAudit();
   });
   document.getElementById("btnSampleClean").addEventListener("click", () => {
     currentAudit = buildSampleMesh("clean_game");
-    document.getElementById("dropStatus").textContent = "Loaded built-in Clean Production Retopo sample (100% local)";
+    document.getElementById("dropStatus").textContent = "Showing the clean retopo sample with simulated audit results.";
     renderAudit();
   });
 
   document.getElementById("btnCopyAudit").addEventListener("click", async () => {
     const md = buildAuditMarkdown();
-    try { await navigator.clipboard.writeText(md); } catch {}
     const t = document.getElementById("copyToast");
-    t.textContent = "Copied Markdown audit report!";
+    try {
+      await navigator.clipboard.writeText(md);
+      t.textContent = "Copied Markdown audit report!";
+    } catch {
+      t.textContent = "Clipboard unavailable. Download the .md report instead.";
+    }
     setTimeout(() => { t.textContent = ""; }, 2600);
   });
   document.getElementById("btnDownloadAudit").addEventListener("click", () => {
@@ -731,4 +987,12 @@ function init() {
   renderAudit();
 }
 
-document.addEventListener("DOMContentLoaded", init);
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", init);
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    TARGET_PROFILES, parseSTL, parseOBJ, parseGLB, analyzeGeometry, evaluateAudit,
+    evaluateAllPipelines, buildSampleMesh, computeMmDimensions
+  };
+}
