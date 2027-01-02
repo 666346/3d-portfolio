@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 24-Month SaaS Runway &amp; Investor Stress-Test Matrix | Yu Chen</title>
+  <meta name="description" content="Interactive 24-month SaaS cash runway simulator, growth-vs-churn sensitivity heatmap, break-even predictor, and 5 core investor stress-test metrics (LTV:CAC, CAC Payback, Burn Multiple, Rule of 40)." />
+  <link rel="stylesheet" href="./dfm-style.css" />
+  <style>
+    input[type="range"] { width: 100%; max-width: 100%; accent-color: var(--amber); cursor: pointer; }
+    .range-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .range-val { font-family: var(--mono); font-size: 13px; color: #fde68a; font-weight: 700; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stress-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .hm-wrap { width: 100%; max-width: 100%; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; background: #090d12; }
+    .grid-main > * { min-width: 0; max-width: 100%; }
+    .hm-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; min-width: 480px; }
+    .hm-table th, .hm-table td { padding: 9px 8px; text-align: center; border: 1px solid #1e293b; }
+    .hm-table th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+    .hm-base-hdr { color: #fde68a !important; background: rgba(245,158,11,0.14) !important; }
+    .hm-green { background: rgba(16,185,129,0.18); color: #a7f3d0; font-weight: 700; }
+    .hm-amber { background: rgba(56,189,248,0.14); color: #bae6fd; }
+    .hm-warn { background: rgba(245,158,11,0.18); color: #fde68a; }
+    .hm-red { background: rgba(239,68,68,0.20); color: #fecaca; }
+    .hm-center { outline: 2px solid #f59e0b; outline-offset: -2px; }
+    .hero h1, .hero p, .proc-btn, .kpi-card { overflow-wrap: break-word; word-break: break-word; max-width: 100%; }
+    @media (max-width: 980px) { .stress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .two-col, .stress-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Primary Navigation">
+      <div class="topbar-links">
+        <a href="../">&larr; Portfolio Home</a>
+        <a href="./index.html">All Free Micro-Tools</a>
+        <a href="./dfm-tolerance-checklist.html">CAD/DFM Calculator</a>
+        <a href="./automation-roi-estimator.html">Automation ROI</a>
+        <a href="../articles/auditing-excel-financial-models-python-openpyxl.html">Read: Python Excel Model Audit</a>
+      </div>
+      <span class="badge-spec">Free FP&amp;A Micro-Tool · Zero Login</span>
+    </nav>
+
+    <header class="hero">
+      <h1>24-Month SaaS Cash Runway &amp; Investor Sensitivity Matrix</h1>
+      <p>Stress-test your starting MRR, growth, logo churn, gross margin, and monthly burn to generate a live 24-month cash curve, a 5×5 survival heatmap, and the 5 unit-economics metrics every investor asks first.</p>
+    </header>
+
+    <div class="process-tabs" id="presetTabs" role="tablist" aria-label="Business Model Presets"></div>
+
+    <main class="grid-main">
+      <!-- Left Inputs Panel -->
+      <section class="panel" aria-label="Financial Model Inputs">
+        <h2 class="panel-title">01 · Core Assumptions</h2>
+
+        <div class="field-group two-col">
+          <div>
+            <label for="inpCash">Cash on Hand ($)</label>
+            <input id="inpCash" type="number" step="10000" min="0" value="650000" />
+          </div>
+          <div>
+            <label for="inpMrr">Starting MRR ($)</label>
+            <input id="inpMrr" type="number" step="1000" min="0" value="28000" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="inpBurn">Monthly OpEx Burn ($/mo)</label>
+          <input id="inpBurn" type="number" step="1000" min="100" value="62000" />
+        </div>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngGrowth" style="margin:0;">Monthly New MRR Growth</label><span class="range-val" id="valGrowth">9% / mo</span></div>
+          <input id="rngGrowth" type="range" min="0" max="25" step="1" value="9" />
+        </div>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngChurn" style="margin:0;">Monthly Logo Churn</label><span class="range-val" id="valChurn">3.0% / mo</span></div>
+          <input id="rngChurn" type="range" min="0.5" max="12" step="0.5" value="3" />
+        </div>
+
+        <div class="field-group">
+          <div class="range-hdr"><label for="rngGm" style="margin:0;">Gross Margin (%)</label><span class="range-val" id="valGm">82%</span></div>
+          <input id="rngGm" type="range" min="30" max="95" step="1" value="82" />
+        </div>
+
+        <div class="field-group two-col">
+          <div>
+            <label for="inpArpa">Avg ARPA ($/mo)</label>
+            <input id="inpArpa" type="number" step="25" min="1" value="450" />
+          </div>
+          <div>
+            <label for="inpCac">Blended CAC ($)</label>
+            <input id="inpCac" type="number" step="100" min="0" value="1800" />
+          </div>
+        </div>
+
+        <p id="presetNote" style="font-size: 13px; color: var(--muted); margin: 12px 0 0; border-top: 1px solid var(--border); padding-top: 12px;"></p>
+      </section>
+
+      <!-- Right Forecast & Heatmap Panel -->
+      <section class="panel" aria-label="Forecast Outputs">
+        <h2 class="panel-title"><span>02 · 24-Month Cash &amp; Break-Even Trajectory</span></h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Runway Verdict</div>
+            <div class="kpi-val" id="kpiRunway">Default Alive</div>
+            <div class="kpi-sub" id="kpiRunwaySub">Buffer intact</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Break-Even Month</div>
+            <div class="kpi-val" id="kpiBe">Month 17</div>
+            <div class="kpi-sub" id="kpiBeSub">GP &gt;= OpEx</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Month-24 Projected ARR</div>
+            <div class="kpi-val" id="kpiArr24">$1.36M</div>
+            <div class="kpi-sub" id="kpiArr24Sub">Ending Cash</div>
+          </div>
+        </div>
+
+        <div class="risk-banner" id="runwayBanner"></div>
+
+        <div class="diagram-wrap">
+          <svg id="runwaySvg" viewBox="0 0 540 205" role="img" aria-label="24-month cash balance and ARR curve"></svg>
+          <div class="diagram-caption">
+            <span style="color:#6ee7b7;">■ SOLID: CASH BALANCE ($)</span>
+            <span style="color:#7dd3fc;">--- DASHED: ANNUALIZED ARR ($)</span>
+          </div>
+        </div>
+
+        <h3 class="panel-title" style="margin-top: 8px;">03 · Growth vs. Churn Runway Heatmap (5×5)</h3>
+        <div class="hm-wrap">
+          <table class="hm-table" id="heatmapTable" aria-label="Runway Sensitivity Matrix"></table>
+        </div>
+
+        <h3 class="panel-title" style="margin-top: 8px;">04 · 5 Core Investor Stress-Test Metrics</h3>
+        <div class="stress-grid" id="stressGrid"></div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="btnCopyBoard">Copy Board Summary (Markdown)</button>
+          <button type="button" class="btn" id="btnPrintPdf">Print / Save PDF</button>
+          <span class="toast" id="copyToast" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cta-card" aria-label="Financial Modeling & Pitch Deck Offer">
+      <div class="cta-copy">
+        <div class="cta-kicker">Investor-Grade 3-Statement Excel Models + Pitch Decks (Python QA Audited)</div>
+        <h2>Raising Seed / Series A and need a zero-error 3-statement Excel model + board Pitch Deck in 48 hours?</h2>
+        <p>I build dynamic, scenario-driven Excel financial models (audited via automated Python openpyxl checks for zero #REF! or formula drift) paired with high-conversion investor Pitch Decks and BI dashboards.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://contra.com/payment-link/UKcVPoUq-commercial-3-dcad-and-web3-d-discovery-sprint" target="_blank" rel="noopener">Book $450 48h Model/Deck Sprint (Contra · 0% Fee)</a>
+        <a class="btn" href="mailto:ying103890@gmail.com?subject=Financial%20Model%20%2F%20Pitch%20Deck%20Sprint">Email Fundraising Brief</a>
+      </div>
+    </aside>
+
+    <footer class="footer-note">
+      <span>Built by Yu Chen · Pure client-side HTML/JS (zero telemetry, zero financial data leaves your browser).</span>
+      <span><a href="./index.html">All Free Engineering Tools</a> · <a href="../">Portfolio Home</a></span>
+    </footer>
+  </div>
+
+  <script src="./runway-engine.js"></script>
+</body>
+</html>
